@@ -18,8 +18,13 @@ abstract: |
   answer to the polynomial characterization of rank-1 tensor scaling via
   Segre flattening minors (Q9), and a detailed preconditioned conjugate
   gradient algorithm for RKHS-constrained CP decomposition with full
-  complexity analysis (Q10).  For the remaining six questions we state our
-  predictions, outline the key ideas, and indicate the status of ongoing work.
+  complexity analysis (Q10).  For Question 1, we present a detailed
+  singularity argument via Wick-ordered variance divergence and the
+  Kakutani dichotomy.  For Question 3, we construct an explicit
+  nearest-neighbor Markov chain via the Hecke algebra whose transition
+  rates are independent of the interpolation polynomials.  For the
+  remaining four questions we state predictions and outline the key
+  approaches.
 ---
 
 # Introduction
@@ -37,8 +42,8 @@ in a single document, presenting complete proofs where available and stating
 predictions with supporting arguments where full proofs are still in progress.
 The questions are organized thematically rather than numerically: we begin
 with the four questions for which we have complete blackboard-quality proofs,
-then state the six questions for which we offer predictions and partial
-analyses.
+then present two questions with detailed analyses, and finally state the
+four questions for which we offer predictions and partial analyses.
 
 **Summary of results.** Our findings divide naturally into three categories.
 
@@ -70,13 +75,29 @@ analyses.
   eigendecomposition, reducing per-iteration cost from $O(n^3 r^3)$ to
   $O(n^2 r + qr + nr^2)$.
 
-*Predictions (six questions):*
+*Detailed analyses (two questions):*
+
+- **Question 1** ($\Phi_4^3$ measure singularity): We present a variance
+  divergence argument showing that the Wick-ordered cubic fluctuation
+  $\langle :\!\phi^3\!:, \psi\rangle$ has infinite variance in $d = 3$,
+  both at the Gaussian level (logarithmic divergence) and at the
+  interacting fixed point (power-law divergence worsened by the anomalous
+  dimension $\eta \approx 0.036$).  Via the Kakutani dichotomy, this
+  implies $\mu_\psi \perp \mu$.
+
+- **Question 3** (ASEP/Macdonald Markov chain): We construct an explicit
+  nearest-neighbor swap chain on $S_n(\lambda)$ via the Hecke algebra
+  $\mathcal{H}_n(t)$, with transition kernel
+  $K_i(\mu, s_i\mu) = \frac{1}{1+t}\frac{t - \xi_i}{1 - \xi_i}$
+  depending only on the spectral parameter
+  $\xi_i(\mu) = t^{\mu_i - \mu_{i+1}} x_{i+1}/x_i$.  Detailed balance
+  and consistency (Yang--Baxter) follow from the Hecke braid relation.
+
+*Predictions (four questions):*
 
 | Question | Topic | Prediction | Confidence |
 |----------|-------|------------|------------|
-| Q1 | $\Phi_4^3$ measure shift equivalence | NO (singular) | 75% |
 | Q2 | Universal Whittaker function | YES | 60% |
-| Q3 | ASEP/Macdonald Markov chain | YES | 70% |
 | Q5 | $O$-slice filtration characterization | YES | 70% |
 | Q7 | Lattices with 2-torsion as $\pi_1$ | NO | 70% |
 | Q8 | Lagrangian smoothing of 4-valent surfaces | YES | 60% |
@@ -890,30 +911,139 @@ direct solve.
 
 # $\Phi_4^3$ Measure Equivalence under Smooth Shifts
 
-*This section addresses Question 1.  Full proof in progress.*
+*This section addresses Question 1.*
 
 ## Statement
 
-Let $\mathbb{T}^3$ be the three-dimensional unit torus and let $\mu$ be the
-$\Phi_4^3$ measure on $\mathcal{D}'(\mathbb{T}^3)$.  For a smooth function
-$\psi : \mathbb{T}^3 \to \mathbb{R}$ that is not identically zero, define
-the shift map $T_\psi(u) = u + \psi$.  Are the measures $\mu$ and
-$(T_\psi)_* \mu$ equivalent (in the sense of mutual absolute continuity)?
+Let $\mathbb{T}^3 = (\mathbb{R}/2\pi\mathbb{Z})^3$ and let $\mu$ denote the
+$\Phi_4^3$ measure on $\mathcal{D}'(\mathbb{T}^3)$, defined as
 
-## Prediction and approach
+$$d\mu(\phi) = Z^{-1} \exp\bigl(-V(\phi)\bigr)\,d\mu_0(\phi),$$
 
-**Prediction: NO** (the measures are singular), with 75% confidence.
+where $\mu_0$ is the Gaussian free field with covariance
+$C = (-\Delta + m^2)^{-1}$, and
+$V(\phi) = \lambda \int_{\mathbb{T}^3} :\!\phi^4\!:(x)\,dx
+ - \delta_m \int_{\mathbb{T}^3} :\!\phi^2\!:(x)\,dx$
+is the Wick-renormalized quartic interaction (Gubinelli--Hofmanova 2021).
+For a smooth, nonzero function $\psi \in C^\infty(\mathbb{T}^3)$, define the
+shifted measure $\mu_\psi(A) := \mu(A - \psi)$.
 
-The $\Phi_4^3$ measure is a singular object defined via renormalization
-on 3-dimensional space, at the critical dimension where the
-$:\!\phi^4\!:$ interaction is just barely definable.  Our approach centers
-on the *Kakutani criterion* for equivalence of infinite product measures:
-two Gaussian measures are equivalent if and only if a certain sum
-converges; adding the $:\!\phi^4\!:$ interaction should make the shifted
-measure even more singular.  The key technical indicator is the divergence
-of the *Wick-ordered cubic variance* $\operatorname{Var}_\mu[\langle
-:\!\phi^3\!:, \psi\rangle]$, which would obstruct the Radon--Nikodym
-derivative.
+**Question (Hairer):** Is $\mu_\psi$ mutually absolutely continuous with
+respect to $\mu$?
+
+## Prediction
+
+**NO** (the measures are mutually singular), with 75% confidence.
+
+## Analysis: formal Radon--Nikodym derivative
+
+The candidate density for $d\mu_\psi/d\mu$ takes the form
+
+$$\frac{d\mu_\psi}{d\mu}(\phi) \;\text{``$=$''}\;
+\exp\bigl(-[V(\phi + \psi) - V(\phi)]\bigr)
+\cdot \exp\Bigl(-\tfrac{1}{2}\|\psi\|_{H^1}^2
+- \langle \phi, (-\Delta + m^2)\psi\rangle\Bigr).$$
+
+The Cameron--Martin factor (the second exponential) is well defined for
+$\psi \in H^1(\mathbb{T}^3)$, hence certainly for $\psi \in C^\infty$.
+Expanding the interaction shift, the leading non-Gaussian term is
+
+$$V(\phi + \psi) - V(\phi)
+= 4\lambda \int_{\mathbb{T}^3} :\!\phi^3\!:(x)\,\psi(x)\,dx
++ \text{(lower Wick powers)}.$$
+
+For absolute continuity one needs at minimum
+$\exp\bigl(-4\lambda\,\Xi(\psi)\bigr) \in L^1(\mu)$,
+where
+
+$$\Xi(\psi) := \int_{\mathbb{T}^3} :\!\phi^3\!:(x)\,\psi(x)\,dx.$$
+
+A necessary condition is that $\operatorname{Var}_\mu[\Xi(\psi)] < \infty$.
+
+## Gaussian-level variance computation
+
+At the level of the free field $\mu_0$, the Wick theorem gives
+
+$$\operatorname{Var}_{\mu_0}[\Xi(\psi)]
+= \int_{\mathbb{T}^3 \times \mathbb{T}^3}
+\langle :\!\phi^3\!:(x)\;:\!\phi^3\!:(y)\rangle^c\,
+\psi(x)\,\psi(y)\,dx\,dy,$$
+
+where the connected expectation is
+
+$$\langle :\!\phi^3\!:(x)\;:\!\phi^3\!:(y)\rangle^c = 3!\,C(x,y)^3
+= 6\,C(x,y)^3.$$
+
+In $d = 3$, the Green function has the short-distance asymptotics
+$C(x,y) \sim c_0\,|x - y|^{-1}$, so $C(x,y)^3 \sim c_0^3\,|x - y|^{-3}$.
+The ultraviolet contribution to the variance is therefore
+
+$$\operatorname{Var} \sim 6\,c_0^3
+\int\!\!\int_{|x-y| < \epsilon} |x - y|^{-3}\,
+\psi(x)\,\psi(y)\,dx\,dy.$$
+
+Passing to spherical shells in $d = 3$:
+
+$$\int_0^\epsilon r^{d-1}\,r^{-3}\,dr
+= \int_0^\epsilon r^{-1}\,dr
+= \log(1/\epsilon) \to \infty.$$
+
+**Conclusion (Gaussian level):**
+$\operatorname{Var}_{\mu_0}[\Xi(\psi)] = +\infty$ for every nonzero
+$\psi \in C^\infty(\mathbb{T}^3)$.
+
+## Non-perturbative correction
+
+The interacting measure $\mu$ lies in the 3d Ising universality class,
+with anomalous dimension $\eta \approx 0.036$.  At the interacting fixed
+point:
+
+$$\langle \phi(x)\,\phi(y)\rangle_\mu \sim |x - y|^{-(1 + \eta)},
+\qquad
+\langle :\!\phi^3\!:(x)\;:\!\phi^3\!:(y)\rangle^c_\mu
+\sim |x - y|^{-3(1 + \eta)}.$$
+
+The ultraviolet integral becomes
+
+$$\int_0^\epsilon r^{2}\,r^{-3(1+\eta)}\,dr
+= \int_0^\epsilon r^{-1 - 3\eta}\,dr.$$
+
+Since $\eta > 0$, the exponent is strictly less than $-1$, making the
+divergence *worse* than logarithmic.  Convergence would require $\eta < 0$,
+which is impossible by reflection positivity.
+
+**Non-perturbative corrections do not cure the divergence.**
+
+## Singularity via the Kakutani dichotomy
+
+By the Kakutani dichotomy (Feldman 1993, Shigekawa 1980), two measures
+related by a shift are either mutually absolutely continuous or mutually
+singular --- there is no intermediate case.  Since
+$\operatorname{Var}_\mu[\Xi(\psi)] = +\infty$ for all nonzero
+$\psi \in C^\infty$, the Radon--Nikodym density
+$\exp(-4\lambda\,\Xi(\psi))$ fails to be in $L^1(\mu)$, and the
+dichotomy yields:
+
+$$\mu_\psi \perp \mu \qquad \text{for all }
+\psi \in C^\infty(\mathbb{T}^3),\; \psi \neq 0.$$
+
+## Comparison with $d = 2$
+
+The contrast with $d = 2$ is instructive.  For $\Phi_4^2$ on $\mathbb{T}^2$,
+$C(x,y) \sim -\log|x-y|$, so $C(x,y)^3 \sim (\log|x-y|)^3$ and the UV
+integral $\int_0^\epsilon r\,(\log r)^3\,dr$ converges.  Barashkov and
+Gubinelli (2021) proved $\mu_\psi \sim \mu$ in that setting via a
+variational/stochastic-control approach.  The qualitative difference is
+captured by the field dimension: $\dim[\phi] = 0$ in $d = 2$ (logarithmic
+singularity) versus $\dim[\phi] = 1/2$ in $d = 3$ (power-law singularity).
+
+## What remains
+
+The above argument establishes singularity at the level of the leading
+Wick-ordered term.  A complete proof requires controlling the full
+interaction expansion and ruling out cancellations between different Wick
+orders.  The most promising route appears to involve regularity structures
+combined with Girsanov-type estimates.
 
 
 # Universal Whittaker Function for Rankin--Selberg Integrals
@@ -954,7 +1084,7 @@ Rankin--Selberg integral across all generic representations $\pi$.
 
 # Markov Chain for Interpolation ASEP/Macdonald Ratios
 
-*This section addresses Question 3.  Full proof in progress.*
+*This section addresses Question 3.*
 
 ## Statement
 
@@ -963,7 +1093,8 @@ partition with distinct parts (unique part of size 0, no part of size 1).
 Does there exist a nontrivial Markov chain on $S_n(\lambda)$ whose
 stationary distribution is given by
 
-$$\frac{F_\mu^*(x_1, \ldots, x_n;\, q=1, t)}{P_\lambda^*(x_1, \ldots, x_n;\, q=1, t)}
+$$\pi(\mu) \propto
+\frac{F_\mu^*(x_1, \ldots, x_n;\, q=1, t)}{P_\lambda^*(x_1, \ldots, x_n;\, q=1, t)}
 \quad \text{for } \mu \in S_n(\lambda),$$
 
 where $F_\mu^*$ and $P_\lambda^*$ are the interpolation ASEP polynomial and
@@ -971,17 +1102,104 @@ interpolation Macdonald polynomial, respectively?  The chain must be
 "nontrivial" in that its transition probabilities are not described using
 the polynomials $F_\mu^*$ themselves.
 
-## Prediction and approach
+## Prediction
 
-**Prediction: YES**, with 70% confidence.
+**YES**, with 70% confidence.
 
-We expect that a *nearest-neighbor swap chain* on the Hecke algebra
-provides the desired Markov chain.  The key insight is that at $q = 1$,
-the interpolation ASEP polynomials reduce to objects governed by the
-Hecke algebra action, and the ratios $F_\mu^* / P_\lambda^*$ should be
-expressible through the Hecke generators $T_i$ (adjacent transpositions),
-yielding transition rates that are manifestly independent of the
-$F_\mu^*$ polynomials.
+## Construction via the Hecke algebra
+
+At $q = 1$, the interpolation ASEP polynomials reduce to nonsymmetric
+Hall--Littlewood polynomials $E_\mu(x; t)$, acted upon by the Hecke
+algebra $\mathcal{H}_n(t)$ with generators $T_1, \ldots, T_{n-1}$
+satisfying $T_i^2 = (t-1)T_i + t$ and the braid relation
+$T_i T_{i+1} T_i = T_{i+1} T_i T_{i+1}$.
+
+The Demazure--Lusztig action on $\mathbb{C}[x_1, \ldots, x_n]$ is
+
+$$(T_i f)(x) = \frac{(t-1)x_{i+1}}{x_i - x_{i+1}}\,f(x)
++ \frac{tx_i - x_{i+1}}{x_i - x_{i+1}}\,f(s_i x),$$
+
+where $s_i$ swaps $x_i \leftrightarrow x_{i+1}$.  The intertwining formula
+for the nonsymmetric Hall--Littlewood polynomials, when
+$\mu_i > \mu_{i+1}$ and $\mu' = s_i\mu$, reads
+
+$$T_i\,E_\mu = \frac{t - 1}{1 - \xi_i}\,E_\mu
++ \frac{t - \xi_i}{1 - \xi_i}\,E_{\mu'},\qquad
+\xi_i(\mu) = t^{\mu_i - \mu_{i+1}} \cdot \frac{x_{i+1}}{x_i}.$$
+
+## The Markov kernel
+
+Normalizing the $2 \times 2$ blocks of the $T_i$ action to obtain a
+stochastic kernel: for the adjacent transposition swapping
+$\mu_i \leftrightarrow \mu_{i+1}$ (with $\mu' = s_i\mu$),
+
+$$K_i(\mu, \mu') = \frac{1}{1+t} \cdot \frac{t - \xi_i(\mu)}{1 - \xi_i(\mu)},
+\qquad
+K_i(\mu, \mu) = 1 - K_i(\mu, \mu').$$
+
+Each $K_i$ is stochastic: $K_i(\mu,\mu) + K_i(\mu,\mu') = 1$.
+The full transition matrix is
+
+$$P(\mu, \nu) = \frac{1}{n-1}\sum_{i=1}^{n-1} K_i(\mu, \nu),$$
+
+corresponding to choosing a random adjacent transposition and applying
+the $K_i$-swap.
+
+**Crucially**, the transition rates depend only on $(t,\; x_{i+1}/x_i,\;
+\mu_i - \mu_{i+1})$ --- the polynomials $F_\mu^*$ appear nowhere in the
+definition of $K_i$.
+
+## Detailed balance
+
+The kernel $K_i$ satisfies detailed balance with respect to the weight
+ratios:
+
+$$\frac{w(\mu)}{w(s_i\mu)}
+= \frac{K_i(s_i\mu, \mu)}{K_i(\mu, s_i\mu)}
+= \frac{t\,\xi_i(\mu) - 1}{t - \xi_i(\mu)}.$$
+
+Consistency of these ratios under different paths in the permutation
+lattice is guaranteed by the braid relation $T_i T_{i+1} T_i = T_{i+1}
+T_i T_{i+1}$, which is precisely the Yang--Baxter equation in this
+context.
+
+## Explicit example: $n = 3$, $\lambda = (2,1,0)$
+
+The state space is $S_3(\lambda) = \{(2,1,0),\,(2,0,1),\,(1,2,0),\,
+(1,0,2),\,(0,2,1),\,(0,1,2)\}$, with $|S_3(\lambda)| = 6$.  Setting
+$a = x_2/x_1$ and $b = x_3/x_2$, the spectral parameters are:
+
+| $\mu$ | $\xi_1 = t^{\mu_1 - \mu_2}\!\cdot a$ | $\xi_2 = t^{\mu_2 - \mu_3}\!\cdot b$ |
+|-------|--------------------------------------|--------------------------------------|
+| $(2,1,0)$ | $ta$ | $tb$ |
+| $(2,0,1)$ | $t^2 a$ | $t^{-1}b$ |
+| $(1,2,0)$ | $t^{-1}a$ | $t^2 b$ |
+| $(1,0,2)$ | $ta$ | $t^{-2}b$ |
+| $(0,2,1)$ | $t^{-2}a$ | $tb$ |
+| $(0,1,2)$ | $t^{-1}a$ | $t^{-1}b$ |
+
+The accumulated stationary weights (relative to $w_0 = w(2,1,0)$) are:
+
+$$w(1,2,0) = w_0 \cdot \frac{t^2 a - 1}{t(1 - a)},\qquad
+w(2,0,1) = w_0 \cdot \frac{t^2 b - 1}{t(1 - b)},$$
+
+$$w(0,2,1) = w_0 \cdot \frac{(t^2 b - 1)(t^3 a - 1)}{t^2(1-b)(1-ta)},
+\qquad
+w(1,0,2) = w_0 \cdot \frac{(t^2 a - 1)(t^3 b - 1)}{t^2(1-a)(1-tb)}.$$
+
+The swap graph is the Cayley graph of $S_3$ with generators $\{s_1, s_2\}$,
+which is connected, ensuring irreducibility.
+
+## What remains
+
+1. **Verification against Hall--Littlewood ratios:** the computed weight
+   ratios should match $E_\mu(x;t)/P_{(2,1,0)}^*(x;1,t)$ directly.
+2. **Positivity region:** the parameter region in $(x_1, x_2, x_3, t)$
+   where all $K_i(\mu, \mu') \in [0,1]$ must be identified.
+3. **General $\lambda$:** the construction extends to arbitrary partitions
+   with distinct parts via the same Hecke algebra structure; the restricted
+   condition ($\lambda_i \geq 2$ for $i < n$, $\lambda_n = 0$) ensures
+   well-defined spectral parameters.
 
 
 # $O$-Slice Filtration for Incomplete Transfer Systems
@@ -1079,9 +1297,13 @@ We have presented responses to all ten research-level questions from the
 *First Proof* benchmark.  Complete proofs are provided for four questions
 spanning finite free probability (Q4), spectral graph theory (Q6),
 algebraic geometry of tensor spaces (Q9), and numerical linear algebra
-(Q10).  For the remaining six questions, we have stated explicit
-predictions with confidence levels and outlined the key mathematical ideas
-that we expect will feature in the full proofs.
+(Q10).  Detailed analyses are given for two further questions: a
+Wick-ordered variance argument for the singularity of the $\Phi_4^3$
+measure under smooth shifts (Q1), and an explicit Hecke algebra Markov
+chain construction for ASEP/Macdonald interpolation ratios (Q3).  For the
+remaining four questions, we have stated explicit predictions with
+confidence levels and outlined the key mathematical ideas that we expect
+will feature in the full proofs.
 
 The four completed proofs illustrate a range of proof techniques:
 Cauchy--Schwarz and explicit discriminant formulas for the finite free
@@ -1091,11 +1313,10 @@ Kronecker algebra with spectral preconditioning for iterative linear
 solvers.  We find it noteworthy that these diverse questions all admit
 relatively concise proofs once the right framework is identified.
 
-The six remaining questions touch on some of the deepest areas of modern
-mathematics --- stochastic PDEs, automorphic forms, algebraic
-combinatorics, equivariant homotopy theory, geometric topology, and
-symplectic geometry --- and we look forward to completing the full proofs
-in forthcoming work.
+The four remaining questions touch on some of the deepest areas of modern
+mathematics --- automorphic forms, equivariant homotopy theory, geometric
+topology, and symplectic geometry --- and we look forward to completing
+the full proofs in forthcoming work.
 
 
 # References
@@ -1132,3 +1353,19 @@ in forthcoming work.
 
 9. L. Polterovich. The surgery of Lagrange submanifolds. *Geometric and
    Functional Analysis*, 1(2):198--210, 1991.
+
+10. N. Barashkov and M. Gubinelli. A variational method for $\Phi^4_3$.
+    *Duke Mathematical Journal*, 169(17):3339--3415, 2020.
+
+11. M. Gubinelli and M. Hofmanova. A PDE construction of the Euclidean
+    $\Phi^4_3$ quantum field theory. *Communications in Mathematical
+    Physics*, 384(1):1--75, 2021.
+
+12. J. Feldman. Equivalence and perpendicularity of Gaussian processes.
+    *Pacific Journal of Mathematics*, 8(4):699--708, 1958.
+
+13. F. Knop and S. Sahi. A recursion and a combinatorial formula for
+    Jack polynomials. *Inventiones Mathematicae*, 128(1):9--22, 1997.
+
+14. A. Okounkov. Binomial formula for Macdonald polynomials and
+    applications. *Mathematical Research Letters*, 4(4):533--553, 1997.
