@@ -40,15 +40,15 @@ Default to:
 | Q04 | Superadditivity of 1/Φₙ under finite free convolution | Free Probability | 2 | **n=2,3,4-biquad,5-biquad proved**; Route B ruled out; Route A confirmed |
 | Q05 | O-slice filtration for incomplete transfer systems | Equivariant Algebraic Topology | 8 | S05 done; d_T(H) dimension characterization (70% YES) |
 | Q06 | ε-light subsets in graphs | Spectral Graph Theory | 4 | **Proved for c(d_max)**; universal c: probabilistic routes blocked, BSS route open |
-| Q07 | Lattices with 2-torsion as π₁ of rationally acyclic manifolds | Geometric Topology | 9 | D07 done, prediction NO (70%) |
-| Q08 | Lagrangian smoothing of 4-valent polyhedral surfaces | Symplectic Geometry | 10 | D08 done, prediction YES (60%) |
+| Q07 | Lattices with 2-torsion as π₁ of rationally acyclic manifolds | Geometric Topology | 9 | **Detailed partial analysis** (C05): Smith/Wall flawed; surgery vs Davis. NO 55% |
+| Q08 | Lagrangian smoothing of 4-valent polyhedral surfaces | Symplectic Geometry | 10 | **Detailed partial analysis** (C05): 4-plane model, 2-coloring, Polterovich. YES 65% |
 | Q09 | Polynomial characterization of rank-1 tensor scaling | Algebraic Geometry / Tensor Analysis | 3 | **Proved** (manuscript) |
 | Q10 | Preconditioned CG for RKHS-constrained CP decomposition | Numerical Linear Algebra | 1 | **Solved** (manuscript) |
 
 Priority: 1 = highest tractability for AI-assisted proof, 10 = lowest.
 
 ## Immediate Next Actions
-1. Finish S04d: compute φ₆(u) for n=6 biquadratic (κ₆=0 subfamily).
+1. S04d-resume: compute Φ₆(σ,κ₄) on κ₆=0 subfamily (setup on blackboard 2).
 2. Q6 universal constant: explore BSS-style deterministic route (probabilistic routes blocked).
-3. Start S-cycles for Q7, Q8 (lowest priority, hardest for AI-assisted work).
-4. Eventually C05 promotion wave when new results warrant it.
+3. S09: deeper Q7 surgery-theoretic analysis (Farrell-Jones, L-theory computation).
+4. Q04 general-n: extend biquadratic Route A beyond n=6.

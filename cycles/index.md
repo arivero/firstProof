@@ -8,7 +8,7 @@
 
 | Track | Count | Range |
 |-------|-------|-------|
-| Content (`Cnn`) | 4 | C01, C02, C03, C04 |
+| Content (`Cnn`) | 5 | C01, C02, C03, C04, C05 |
 | Bibliography (`Bnn`) | 0 | — |
 | Study (`Snn`) | 12 | S01, S02, S03, S04, S04c, S05, S06, S06b, S07, S08, S09, S10 |
 | Quality (`Qnn`) | 3 | Q01, Q02, Q03 |
@@ -20,12 +20,11 @@
 
 | ID | Target | Status |
 |----|--------|--------|
-| S07 | Q7 lattices with 2-torsion | Complete |
-| S08 | Q8 Lagrangian smoothing 4-valent | Complete |
+| (none) | — | — |
 
 ## Queued
 
-(Q03 and S06b complete. Next: S04d Q4 general-n computation, then S-cycles for Q7/Q8.)
+(C05 complete. Next: S04d-resume Φ₆ computation, or S09 deeper Q7 surgery theory.)
 
 ## Answer Predictions Summary
 
@@ -56,9 +55,9 @@
 
 ## Next Action
 
-S07 complete: Q7 D07 arguments (Smith theory + Wall finiteness) found flawed; prediction revised to NO (55%).
-S08 complete: Q8 Lagrangian smoothing studied. Manuscript claim "4-valent => two-plane cross" corrected to
-"4 distinct Lagrangian planes, smoothable via immersed-surface decomposition + Polterovich surgery."
-2-colorability of faces (even-sided dual) gives global decomposition. No obstruction found. YES 65%.
-Next: S04d (n=6 phi computation), then C05 promotion wave.
+C05 complete: Q7 and Q8 manuscript sections promoted from stubs to detailed partial analyses.
+Q7: Smith theory + Wall finiteness debunked; surgery-theoretic and Davis-type routes identified. Refs [23-25] added.
+Q8: Correct local model (4 planes), 2-coloring, Polterovich surgery, tropical parallel. Ref [26] added.
+Abstract, introduction, conclusion updated. Predictions: Q7 NO 55%, Q8 YES 65%.
+Next candidates: S04d-resume (Φ₆ explicit computation), S09 (deeper Q7 surgery/L-theory), Q04 general-n.
 Active slots: 1 (Q4 proofs), 2 (Q4 Route A), 3 (Q6 universal), 4 (Q7 analysis), 5 (Q8 Lagrangian).

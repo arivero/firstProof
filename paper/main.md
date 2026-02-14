@@ -27,8 +27,9 @@ abstract: |
   candidate universal Whittaker function for Rankin--Selberg integrals
   (Q2), and a conjectured characterization of $O$-slice connectivity via the
   $\mathcal{T}$-dimension function and geometric fixed points (Q5).
-  For the remaining two questions we state predictions and outline the
-  key approaches.
+  For the remaining two questions --- lattices with 2-torsion (Q7) and
+  Lagrangian smoothing (Q8) --- we present detailed partial analyses,
+  identifying the correct mathematical landscape and remaining gaps.
 ---
 
 # Introduction
@@ -46,8 +47,8 @@ in a single document, presenting complete proofs where available and stating
 predictions with supporting arguments where full proofs are still in progress.
 The questions are organized thematically rather than numerically: we begin
 with the four questions for which we have complete blackboard-quality proofs,
-then present four questions with detailed analyses, and finally state the
-two questions for which we offer predictions and partial approaches.
+then present four questions with detailed analyses, and finally present
+two questions with detailed partial analyses and explicit predictions.
 
 **Summary of results.** Our findings divide naturally into three categories.
 
@@ -1531,21 +1532,70 @@ universal cover is acyclic over $\mathbb{Q}$?
 
 ## Prediction and approach
 
-**Prediction: NO**, with 70% confidence.
+**Prediction: NO**, with 55% confidence.
 
-Our approach combines two classical tools:
+### Key reformulation
 
-1. *Smith theory:* If $\Gamma$ contains an element of order 2, Smith
-   theory constrains the rational homology of the fixed-point set of the
-   involution acting on the universal cover.  When the universal cover is
-   rationally acyclic, these constraints become particularly restrictive.
+The question asks whether $\Gamma$ can act *freely* on a compact manifold
+$\tilde{M}$ that is rationally acyclic.  If $\tilde{M}$ were contractible,
+$M$ would be aspherical and hence a model for $B\Gamma$, which is impossible
+when $\Gamma$ has torsion (since $B\Gamma$ is then infinite-dimensional
+[8]).  The rational-acyclicity relaxation removes this elementary obstruction:
+$M$ need not be aspherical, and higher homotopy groups $\pi_n(M)$ ($n \geq 2$)
+may be nontrivial.
 
-2. *Wall finiteness obstruction:* The existence of a compact manifold model
-   for $B\Gamma$ (the classifying space) is obstructed by Wall's finiteness
-   obstruction in $\tilde{K}_0(\mathbb{Z}[\Gamma])$.  The combination of
-   2-torsion in $\Gamma$ with the rational acyclicity of the universal
-   cover should force a nontrivial obstruction, precluding the existence
-   of such a manifold.
+### Analysis of initially proposed arguments
+
+Two natural approaches turn out to be weaker than they first appear:
+
+*Smith theory:* Since $\Gamma$ acts freely on $\tilde{M}$, every element
+$\sigma \in \Gamma$ of order 2 also acts freely; the fixed-point set
+$\tilde{M}^{\langle\sigma\rangle}$ is empty.  Smith theory constrains the
+topology of fixed-point sets, but for a *free* action the conclusion
+(empty fixed set on a rationally acyclic space) is vacuous --- no
+contradiction arises.
+
+*Wall finiteness:* The finiteness obstruction $\sigma_W \in
+\tilde{K}_0(\mathbb{Z}[\Gamma])$ governs whether $B\Gamma$ has the
+homotopy type of a finite CW-complex.  But $M$ is *not* $B\Gamma$
+(its universal cover is only $\mathbb{Q}$-acyclic, not contractible),
+so $M$ being a compact manifold (hence automatically finite CW) does not
+contradict a nontrivial Wall obstruction for $B\Gamma$.
+
+### Arguments favoring NO
+
+The most promising obstruction route is *surgery-theoretic*:
+
+1. The *Farrell--Jones conjecture* (known for lattices in real semisimple
+   Lie groups by Bartels--Lück--Reich [23]) constrains the $L$-theory
+   $L_*(\mathbb{Z}[\Gamma])$ and could obstruct the existence of the
+   required normal invariant and surgery problem.
+
+2. The *Novikov conjecture* (also known for such $\Gamma$) constrains
+   higher signatures of any manifold with fundamental group $\Gamma$;
+   these constraints interact with the rational acyclicity of $\tilde{M}$
+   to restrict the structure set $\mathcal{S}^{\mathrm{TOP}}(M)$.
+
+3. A *mod-2 Borel-type rigidity* argument: the interaction of 2-torsion
+   with orientation data may force an obstruction in $L$-theory with
+   $\mathbb{F}_2$ coefficients.
+
+### Arguments favoring YES
+
+Davis-type constructions [24] provide flexible tools for building manifolds
+with prescribed fundamental groups:
+
+1. Any finitely presented group is $\pi_1$ of a closed 4-manifold, so
+   torsion in $\pi_1$ is not obstructive per se.
+
+2. The rational cohomological dimension $\mathrm{cd}_{\mathbb{Q}}(\Gamma)
+   = \mathrm{vcd}(\Gamma) = \dim(G/K)$ is finite, so no homological
+   obstruction over $\mathbb{Q}$ prevents a finite-dimensional free
+   $\Gamma$-complex.
+
+3. Bestvina--Brady groups [25] demonstrate the distinction between type FL
+   and type FP: the relaxation from contractible to $\mathbb{Q}$-acyclic
+   universal covers enlarges the class of admissible $\Gamma$ considerably.
 
 
 # Lagrangian Smoothing of 4-Valent Polyhedral Surfaces
@@ -1566,19 +1616,59 @@ Lagrangian smoothing?
 
 ## Prediction and approach
 
-**Prediction: YES**, with 60% confidence.
+**Prediction: YES**, with 65% confidence.
 
-The 4-valent condition is the minimal valence for a polyhedral surface in
-$\mathbb{R}^4$ (below 4-valent, the local model degenerates).  Our
-expected approach proceeds through *Polterovich surgery*: at each vertex,
-the four Lagrangian faces meeting in a cone-like singularity can be
-resolved by a local Hamiltonian isotopy that replaces the singular vertex
-with a smooth Lagrangian neck.  The 4-valent condition ensures that the
-local model at each vertex is a standard Lagrangian cross (two transverse
-Lagrangian planes), for which the smoothing is well understood.  The
-global smoothing is then obtained by performing these local surgeries
-simultaneously, using the compactness of $K$ to control the Hamiltonian
-isotopy.
+### Local model at a 4-valent vertex
+
+At each vertex $v$, four Lagrangian half-planes meet along four edge rays
+$e_1, e_2, e_3, e_4$ (cyclically ordered), with face $F_i =
+\operatorname{span}\{e_i, e_{i+1}\}$.  The Lagrangian condition
+$\omega(e_i, e_{i+1}) = 0$ for all $i$ leaves two symplectic pairings
+$\omega(e_1, e_3)$ and $\omega(e_2, e_4)$ unconstrained.  When
+$\operatorname{span}\{e_1, \ldots, e_4\} = \mathbb{R}^4$,
+non-degeneracy of $\omega$ forces $\omega(e_1, e_3) \cdot \omega(e_2,
+e_4) \neq 0$, so opposite faces $F_1, F_3$ (resp.\ $F_2, F_4$) span
+transverse Lagrangian planes.  In the generic case these are *four
+distinct* Lagrangian planes (not two as one might initially expect),
+paired into two transverse pairs.
+
+### Global 2-coloring decomposition
+
+The 4-valent condition implies a global decomposition.  In a polyhedral
+surface with all vertices 4-valent, the dual 1-skeleton has all faces
+even-sided (each face of $K$ contributes two edges to the dual at each
+of its vertices), so the face complex admits a proper 2-coloring.
+Coloring the faces into classes $\mathcal{A}$ (color 0) and $\mathcal{B}$
+(color 1) yields two piecewise-Lagrangian immersed surfaces whose
+intersection consists precisely of the vertex set of $K$, with each
+intersection point a transverse double point.
+
+### Smoothing via Polterovich surgery
+
+Each vertex is now a transverse intersection of two Lagrangian sheets.
+Polterovich [9] provides a local surgery replacing each such intersection
+with a smooth Lagrangian neck: for two transverse Lagrangian planes in
+$\mathbb{R}^4$, the model $\{(z_1, z_2) \in \mathbb{C}^2 : z_1 z_2 =
+\varepsilon\}$ yields a Lagrangian handle attachment.  Applied
+simultaneously at all vertices (possible by compactness), this produces
+a smooth Lagrangian surface $K_\varepsilon$.
+
+### Tropical Lagrangian parallel
+
+The approach has a natural parallel in the tropical-to-Lagrangian
+correspondence of Mikhalkin [26] and Matessi--Mikhalkin: tropical
+Lagrangian surfaces in $\mathbb{R}^4$ are piecewise-linear Lagrangians
+with controlled vertex types, and their systematic smoothing provides
+independent evidence that the 4-valent polyhedral case is smoothable.
+
+### Remaining gaps
+
+No obstruction from Maslov indices, flux, exactness, or topology has been
+identified.  The principal gaps are: (1) rigorous simultaneous surgery at
+all vertices with Hamiltonian (not just Lagrangian) isotopy control, (2)
+$C^0$-convergence $K_\varepsilon \to K$ as $\varepsilon \to 0$, and
+(3) degenerate vertices where $\operatorname{span}\{e_1, \ldots, e_4\}
+\subsetneq \mathbb{R}^4$.
 
 
 # Conclusion
@@ -1594,8 +1684,8 @@ as a universal Whittaker function for Rankin--Selberg integrals (Q2),
 an explicit Hecke algebra Markov chain construction for ASEP/Macdonald
 interpolation ratios (Q3), and a conjectured $\mathcal{T}$-dimension
 characterization of $O$-slice connectivity via geometric fixed points (Q5).  For the
-remaining two questions, we have stated explicit predictions with
-confidence levels and outlined the key mathematical ideas.
+remaining two questions, we present detailed partial analyses with
+explicit predictions and identify the key mathematical obstacles.
 
 The four completed proofs illustrate a range of proof techniques:
 Cauchy--Schwarz and explicit discriminant formulas (with convexity of
@@ -1608,10 +1698,15 @@ Kakutani dichotomy (Q1), the JPSS newform and test vector theory (Q2),
 the Hecke algebra and nonsymmetric interpolation polynomials (Q3), and
 transfer systems with $N_\infty$ operads (Q5).
 
-The two remaining questions --- lattices with 2-torsion (Q7) and
-Lagrangian smoothing (Q8) --- touch on the deepest areas of geometric
-topology and symplectic geometry, and we look forward to completing the
-full analyses in forthcoming work.
+For the two remaining questions --- lattices with 2-torsion (Q7) and
+Lagrangian smoothing (Q8) --- we present detailed partial analyses.  For
+Q7, we show that two initially promising obstruction arguments (Smith
+theory and Wall finiteness) are weaker than they appear, leaving the
+problem in a delicate balance between surgery-theoretic obstructions and
+Davis-type constructions.  For Q8, we identify the correct local model
+at 4-valent vertices (four distinct Lagrangian planes, paired into two
+transverse pairs), establish a global 2-coloring decomposition, and
+outline a Polterovich surgery strategy with no identified obstruction.
 
 
 # References
@@ -1694,3 +1789,17 @@ full analyses in forthcoming work.
 22. J. Rubin. Characterizations of equivariant Steiner and linear
     isometries operads. *Algebraic \& Geometric Topology*, 21(4):1627--1668,
     2021.
+
+23. A. Bartels, W. Lück, and H. Reich. The $K$-theoretic Farrell--Jones
+    conjecture for hyperbolic groups. *Inventiones Mathematicae*,
+    172(1):29--70, 2008.
+
+24. M. W. Davis. Groups generated by reflections and aspherical manifolds
+    not covered by Euclidean space. *Annals of Mathematics*,
+    117(2):293--324, 1983.
+
+25. M. Bestvina and N. Brady. Morse theory and finiteness properties of
+    groups. *Inventiones Mathematicae*, 129(3):445--470, 1997.
+
+26. G. Mikhalkin. Decomposition into pairs-of-pants for complex algebraic
+    hypersurfaces. *Topology*, 43(5):1035--1065, 2004.
