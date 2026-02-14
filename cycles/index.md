@@ -11,7 +11,7 @@
 | Content (`Cnn`) | 3 | C01, C02, C03 |
 | Bibliography (`Bnn`) | 0 | — |
 | Study (`Snn`) | 6 | S01, S03, S04, S06, S09, S10 |
-| Quality (`Qnn`) | 1 | Q01 |
+| Quality (`Qnn`) | 2 | Q01, Q02 |
 | Discovery triage (`Dnn`) | 11 | D00–D10 (all) |
 | Discovery explore (`DXnn`) | 0 | — |
 | Publication (`Pnn`) | 0 | — |
