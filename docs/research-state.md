@@ -38,9 +38,9 @@ Default to:
 | Q02 | Universal Whittaker function for Rankin-Selberg integrals | Representation Theory / Number Theory | 6 | S02 done; JPSS newform as universal Whittaker (80% YES) |
 | Q03 | Markov chain for interpolation ASEP/Macdonald ratios | Algebraic Combinatorics | 5 | **Detailed analysis** in manuscript (C03): Hecke chain construction |
 | Q04 | Superadditivity of 1/Φₙ under finite free convolution | Free Probability | 2 | **n=2,3,4,5-biquad proved; n=6 computed**; a_n=C(n-2,2) conjectured |
-| Q05 | O-slice filtration for incomplete transfer systems | Equivariant Algebraic Topology | 8 | S05 done; d_T(H) dimension characterization (70% YES) |
+| Q05 | O-slice filtration for incomplete transfer systems | Equivariant Algebraic Topology | 8 | **S11 deepening**: lattice-theoretic proof of filtration existence; C_4/V_4 verified (80% YES) |
 | Q06 | ε-light subsets in graphs | Spectral Graph Theory | 4 | **Proved for c(d_max)**; universal c: probabilistic routes blocked, BSS route open |
-| Q07 | Lattices with 2-torsion as π₁ of rationally acyclic manifolds | Geometric Topology | 9 | **Detailed partial analysis** (C05): Smith/Wall flawed; surgery vs Davis. NO 55% |
+| Q07 | Lattices with 2-torsion as π₁ of rationally acyclic manifolds | Geometric Topology | 9 | **S09 deepening**: PD obstruction (finite NO); equivariant surgery (d≥5 YES). YES 70% |
 | Q08 | Lagrangian smoothing of 4-valent polyhedral surfaces | Symplectic Geometry | 10 | **Detailed partial analysis** (C05): 4-plane model, 2-coloring, Polterovich. YES 65% |
 | Q09 | Polynomial characterization of rank-1 tensor scaling | Algebraic Geometry / Tensor Analysis | 3 | **Proved** (manuscript) |
 | Q10 | Preconditioned CG for RKHS-constrained CP decomposition | Numerical Linear Algebra | 1 | **Solved** (manuscript) |
@@ -48,7 +48,7 @@ Default to:
 Priority: 1 = highest tractability for AI-assisted proof, 10 = lowest.
 
 ## Immediate Next Actions
-1. C06: full promotion of n=6 results + a_n=C(n-2,2) pattern to manuscript.
+1. C07: promote S09 (Q7 surgery) + S11 (Q5 filtration) results to manuscript.
 2. Q6 universal constant: explore BSS-style deterministic route (probabilistic routes blocked).
-3. S09: deeper Q7 surgery-theoretic analysis (Farrell-Jones, L-theory computation).
-4. Q04 general-n: extend beyond n=6 (n=7 computation, prove a_n conjecture).
+3. Q04 general-n: extend beyond n=6 (n=7 computation, prove a_n conjecture).
+4. Q2/Q8: further deepening of less-explored questions.
