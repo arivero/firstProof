@@ -10,7 +10,7 @@
 |-------|-------|-------|
 | Content (`Cnn`) | 2 | C01, C02 |
 | Bibliography (`Bnn`) | 0 | — |
-| Study (`Snn`) | 4 | S04, S06, S09, S10 |
+| Study (`Snn`) | 6 | S01, S03, S04, S06, S09, S10 |
 | Quality (`Qnn`) | 1 | Q01 |
 | Discovery triage (`Dnn`) | 11 | D00–D10 (all) |
 | Discovery explore (`DXnn`) | 0 | — |
@@ -49,11 +49,12 @@
 | 1 | Q4 | Finite free Stam, n=2,3 proofs (complete) |
 | 2 | Q9 | Rank-1 tensor scaling (complete) |
 | 3 | Q6 | ε-light vertex sampling proof (complete) |
-| 4 | (available) | — |
-| 5 | (available) | — |
+| 4 | Q3 | ASEP/Macdonald Markov chain (n=3, Hecke) |
+| 5 | Q1 | Φ⁴₃ measure singularity (variance computation) |
 | 6 | (available) | — |
 
 ## Next Action
 
 C01 + Q01 + C02 complete. Manuscript: 1134 lines, 4.5 proofs (Q4 n=2,3,4-biquad; Q6; Q9; Q10).
-Next: deepen remaining questions via S-cycles, especially Q3 (Markov chain witness).
+Next: promote Q3 and Q1 into manuscript stubs → full sections (C03).
+6 of 7 blackboard slots used. Slot 6 available for Q2 or Q5.
