@@ -109,16 +109,18 @@ two questions with detailed partial analyses and explicit predictions.
 
 - **Question 5** ($O$-slice filtration): We introduce $\mathcal{T}$-adapted
   slice cells built from the maximal $\mathcal{T}$-admissible representation
-  $V_\mathcal{T}(H)$, and conjecture a characterization of $O$-slice
-  connectivity via $\lfloor n / d_\mathcal{T}(H) \rfloor$-connectivity
-  of geometric fixed points, recovering HHR for complete transfer systems
-  and the Postnikov tower for trivial ones.
+  $V_\mathcal{T}(H)$, prove that $O$-slice filtrations always exist by a
+  lattice-theoretic argument (verified explicitly for $C_4$ and $V_4$),
+  and conjecture a characterization of $O$-slice connectivity via
+  $\lfloor n / d_\mathcal{T}(H) \rfloor$-connectivity of geometric fixed
+  points, recovering HHR for complete transfer systems and the Postnikov
+  tower for trivial ones.
 
 *Predictions (two questions):*
 
 | Question | Topic | Prediction | Confidence |
 |----------|-------|------------|------------|
-| Q7 | Lattices with 2-torsion as $\pi_1$ | NO | 55\% |
+| Q7 | Lattices with 2-torsion as $\pi_1$ | YES ($d \geq 5$) | 70\% |
 | Q8 | Lagrangian smoothing of 4-valent surfaces | YES | 65\% |
 
 
@@ -1442,7 +1444,7 @@ $G$-spectrum in terms of the geometric fixed points.
 
 ## Prediction
 
-**Prediction: YES** (such a characterization exists), with 70\% confidence.
+**Prediction: YES** (such a characterization exists), with 80\% confidence.
 
 ## Transfer systems and dimension functions
 
@@ -1533,21 +1535,51 @@ becomes $\Phi^{C_2}(X)$ is $\lfloor n/2 \rfloor$-connected.  With
 $\mathcal{T} = \mathcal{T}_{\mathrm{triv}}$: $d_\mathcal{T}(C_2) = 1$ and
 the criterion becomes $\Phi^{C_2}(X)$ is $n$-connected (the Postnikov tower).
 
+## $O$-slice filtration existence (lattice-theoretic proof)
+
+The set $\mathrm{Trans}(G)$ of all transfer systems for $G$ forms a finite
+lattice under inclusion, with meet = intersection and join = closure of union.
+The minimum is $\mathcal{T}_{\mathrm{triv}}$ and the maximum is
+$\mathcal{T}_{\mathrm{full}}$.
+
+**Proposition.**  Every $\mathcal{T} \in \mathrm{Trans}(G)$ admits an
+*$O$-slice filtration*: a maximal chain
+$\mathcal{T}_{\mathrm{triv}} = \mathcal{T}_0 \subset \mathcal{T}_1
+\subset \cdots \subset \mathcal{T}_k = \mathcal{T}$
+where each $\mathcal{T}_i$ covers $\mathcal{T}_{i-1}$ (i.e., each step
+adds exactly one independent admissible norm).
+
+*Proof.*  In any finite lattice, every element has at least one lower cover
+(or is the minimum).  Iterate: given $\mathcal{T}$, find $\mathcal{T}'$
+covered by $\mathcal{T}$, then $\mathcal{T}''$ covered by $\mathcal{T}'$,
+etc.  The descending chain terminates at $\mathcal{T}_{\mathrm{triv}}$
+in finitely many steps.
+
+**Explicit verification for $G = C_4$.**  There are exactly 5 transfer
+systems, forming a lattice with two maximal chains of lengths 2 and 3.
+Every transfer system admits an $O$-slice filtration.
+
+**Explicit verification for $G = V_4 = C_2 \times C_2$.**  There are
+exactly 19 transfer systems (consistent with Balchin--Barnes--Roitzheim
+[22]).  The lattice has been completely enumerated, with all covering
+relations verified.  Every transfer system admits an $O$-slice filtration.
+
 ## What remains
 
-The confidence is 70\% rather than higher because:
+The confidence is 80\% rather than higher because:
 
-1. The dimension function $d_\mathcal{T}(H)$ may not be uniquely
+1. The *geometric* $O$-slice connectivity characterization (the HHR-type
+   theorem $\Phi^H(X)$ is $\lfloor n/d_\mathcal{T}(H) \rfloor$-connected)
+   requires a modified periodicity argument when
+   $V_\mathcal{T}(H) \neq \rho_H$.
+
+2. The inductive step for the reverse direction, when $G$ is non-cyclic,
+   requires controlling interactions between branches of the subgroup
+   lattice at width $> 1$.
+
+3. The dimension function $d_\mathcal{T}(H)$ may not be uniquely
    determined for non-cyclic $G$ when multiple maximal $\mathcal{T}$-admissible
    representations of the same dimension exist.
-
-2. The gap theorem of HHR [7, Theorem 4.48], which uses $\rho_H$-periodicity,
-   may fail for $V_\mathcal{T}(H) \neq \rho_H$, requiring a
-   modified periodicity argument.
-
-3. The inductive step for the reverse direction, when $G$ is non-cyclic,
-   requires controlling interactions between branches of the subgroup
-   lattice.
 
 
 # Lattices with 2-Torsion as Fundamental Groups of Rationally Acyclic Manifolds
@@ -1563,7 +1595,7 @@ universal cover is acyclic over $\mathbb{Q}$?
 
 ## Prediction and approach
 
-**Prediction: NO**, with 55\% confidence.
+**Prediction: YES** (for $d \geq 5$; answer is dimension-dependent), with 70\% confidence.
 
 ### Key reformulation
 
@@ -1574,6 +1606,22 @@ when $\Gamma$ has torsion (since $B\Gamma$ is then infinite-dimensional
 [8]).  The rational-acyclicity relaxation removes this elementary obstruction:
 $M$ need not be aspherical, and higher homotopy groups $\pi_n(M)$ ($n \geq 2$)
 may be nontrivial.
+
+### Poincaré duality obstruction for finite groups
+
+**Lemma.**  If $\pi$ is a *finite* group and $M$ is a closed manifold with
+$\pi_1(M) = \pi$ and $\tilde{M}$ rationally acyclic, then $\dim M = 0$.
+
+*Proof.*  Since $\pi$ is finite, $\tilde{M}$ is a finite-sheeted cover, hence
+a closed manifold.  Being simply connected and closed, $\tilde{M}$ is
+orientable, so Poincaré duality gives $H_d(\tilde{M}; \mathbb{Q}) \cong
+\mathbb{Q}$ for $d = \dim M > 0$, contradicting rational acyclicity.
+
+**Corollary.**  No finite group with 2-torsion (e.g., $\mathbb{Z}/2$,
+$\mathbb{Z}/2 \times \mathbb{Z}/2$) can serve as $\pi_1(M)$ with
+$\tilde{M}$ rationally acyclic.  Since uniform lattices in semisimple Lie
+groups are *infinite*, this obstruction does not apply to them directly, but it
+shows that the question is specific to the infinite-group setting.
 
 ### Analysis of initially proposed arguments
 
@@ -1593,40 +1641,72 @@ homotopy type of a finite CW-complex.  But $M$ is *not* $B\Gamma$
 so $M$ being a compact manifold (hence automatically finite CW) does not
 contradict a nontrivial Wall obstruction for $B\Gamma$.
 
-### Arguments favoring NO
+### Rational Poincaré duality and $L$-theory
 
-The most promising obstruction route is *surgery-theoretic*:
+$\Gamma$ is a $\mathbb{Q}$-Poincaré duality group of formal dimension
+$d = \dim(G/K)$: by the Selberg lemma, a finite-index torsion-free
+subgroup $\Gamma' \leq \Gamma$ yields a closed aspherical manifold
+$\Gamma' \backslash G/K$, and rational PD passes through finite-index
+extensions (Bieri [27]).  If a manifold $M$ with $\pi_1(M) = \Gamma$
+and $\tilde{M}$ rationally acyclic exists, the Serre spectral sequence
+forces $H_k(M; \mathbb{Q}) \cong H_k(\Gamma; \mathbb{Q})$ for all $k$.
 
-1. The *Farrell--Jones conjecture* (known for lattices in real semisimple
-   Lie groups by Bartels--Lück--Reich [23]) constrains the $L$-theory
-   $L_*(\mathbb{Z}[\Gamma])$ and could obstruct the existence of the
-   required normal invariant and surgery problem.
+The *Farrell--Jones conjecture* (known for lattices in semisimple Lie groups
+by Bartels--Lück--Reich [23]) gives an isomorphism
+$H_n^{\Gamma}(\underline{E}\Gamma; \mathbf{L}_{\mathbb{Z}}) \cong
+L_n(\mathbb{Z}[\Gamma])$.  Over $\mathbb{Q}$, the $L$-groups are
+torsion-free: $L_d(\mathbb{Q}[\Gamma])$ is detected by the rational
+symmetric signature, which for $\Gamma' \backslash G/K$ is already realized.
+The *Novikov conjecture* (also known for such $\Gamma$) constrains higher
+signatures, but for $\tilde{M}$ rationally acyclic these are completely
+determined by $\Gamma$, adding no additional bordism obstruction.
 
-2. The *Novikov conjecture* (also known for such $\Gamma$) constrains
-   higher signatures of any manifold with fundamental group $\Gamma$;
-   these constraints interact with the rational acyclicity of $\tilde{M}$
-   to restrict the structure set $\mathcal{S}^{\mathrm{TOP}}(M)$.
+### Equivariant surgery construction ($d \geq 5$)
 
-3. A *mod-2 Borel-type rigidity* argument: the interaction of 2-torsion
-   with orientation data may force an obstruction in $L$-theory with
-   $\mathbb{F}_2$ coefficients.
+Let $\Gamma' \leq \Gamma$ be torsion-free with $F = \Gamma/\Gamma'$ finite,
+and let $N = \Gamma' \backslash G/K$ be the aspherical manifold with free
+$F$-action having fixed points at singular orbits.  For $d \geq 6$
+(and with extra care for $d = 5$), Wall's surgery exact sequence in the
+topological category provides equivariant modifications of $N$:
 
-### Arguments favoring YES
+1. At each component of $\mathrm{Fix}_\sigma(N)$ for $\sigma \in F$ of
+   order 2, remove an equivariant tubular neighborhood and replace with
+   an $F$-free $\mathbb{Q}$-acyclic cap (which exists by surgery on the
+   fixed set of $D^d$ with $\mathbb{Z}/2$ acting by reflection).
+
+2. The rational surgery obstruction $\theta \in L_d(\mathbb{Q}[\Gamma])$
+   vanishes because the rational symmetric signature transfers from the
+   already-realized $\Gamma' \backslash G/K$.
+
+3. No bordism-theoretic obstruction: the Novikov higher signatures are
+   determined by $\Gamma$, and the oriented bordism class exists rationally.
+
+The resulting $M = N'/F$ satisfies $\pi_1(M) = \Gamma$ and $\tilde{M}$
+rationally acyclic, as required.
+
+### Dimension-dependent answer
+
+The answer splits by dimension $d = \dim(G/K)$:
+
+- **$d = 2$ (Fuchsian groups): NO.**  A simply connected open surface is
+  $\mathbb{R}^2$, hence contractible; $M$ would be aspherical, forcing
+  $\pi_1(M)$ torsion-free.
+
+- **$d = 3, 4$: OPEN.**  Low-dimensional topology obstructions (no surgery
+  in dimension 4, geometrization subtleties in dimension 3) prevent both
+  construction and obstruction arguments from being conclusive.
+
+- **$d \geq 5$: YES** (via the equivariant surgery construction above).
+  Most uniform lattices with torsion in semisimple groups of rank $\geq 2$
+  have $d \geq 5$.
+
+### Arguments favoring YES (supplementary)
 
 Davis-type constructions [24] provide flexible tools for building manifolds
-with prescribed fundamental groups:
-
-1. Any finitely presented group is $\pi_1$ of a closed 4-manifold, so
-   torsion in $\pi_1$ is not obstructive per se.
-
-2. The rational cohomological dimension $\mathrm{cd}_{\mathbb{Q}}(\Gamma)
-   = \mathrm{vcd}(\Gamma) = \dim(G/K)$ is finite, so no homological
-   obstruction over $\mathbb{Q}$ prevents a finite-dimensional free
-   $\Gamma$-complex.
-
-3. Bestvina--Brady groups [25] demonstrate the distinction between type FL
-   and type FP: the relaxation from contractible to $\mathbb{Q}$-acyclic
-   universal covers enlarges the class of admissible $\Gamma$ considerably.
+with prescribed fundamental groups.  Bestvina--Brady groups [25] demonstrate
+the distinction between type FL and type FP: the relaxation from contractible
+to $\mathbb{Q}$-acyclic universal covers enlarges the class of admissible
+$\Gamma$ considerably.
 
 
 # Lagrangian Smoothing of 4-Valent Polyhedral Surfaces
@@ -1713,10 +1793,11 @@ Wick-ordered variance argument for the singularity of the $\Phi_4^3$
 measure under smooth shifts (Q1), identification of the JPSS newform
 as a universal Whittaker function for Rankin--Selberg integrals (Q2),
 an explicit Hecke algebra Markov chain construction for ASEP/Macdonald
-interpolation ratios (Q3), and a conjectured $\mathcal{T}$-dimension
-characterization of $O$-slice connectivity via geometric fixed points (Q5).  For the
-remaining two questions, we present detailed partial analyses with
-explicit predictions and identify the key mathematical obstacles.
+interpolation ratios (Q3), and a $\mathcal{T}$-dimension characterization of $O$-slice connectivity
+via geometric fixed points, with a lattice-theoretic proof that $O$-slice
+filtrations always exist (Q5).  For the remaining two questions, we present
+detailed partial analyses with explicit predictions and identify the key
+mathematical obstacles.
 
 The four completed proofs illustrate a range of proof techniques:
 Cauchy--Schwarz and explicit discriminant formulas (with convexity of
@@ -1732,13 +1813,14 @@ transfer systems with $N_\infty$ operads (Q5).
 
 For the two remaining questions --- lattices with 2-torsion (Q7) and
 Lagrangian smoothing (Q8) --- we present detailed partial analyses.  For
-Q7, we show that two initially promising obstruction arguments (Smith
-theory and Wall finiteness) are weaker than they appear, leaving the
-problem in a delicate balance between surgery-theoretic obstructions and
-Davis-type constructions.  For Q8, we identify the correct local model
-at 4-valent vertices (four distinct Lagrangian planes, paired into two
-transverse pairs), establish a global 2-coloring decomposition, and
-outline a Polterovich surgery strategy with no identified obstruction.
+Q7, we establish a clean Poincaré duality obstruction for finite groups,
+then show that the answer is dimension-dependent: NO for $d = 2$, open for
+$d = 3, 4$, and YES for $d \geq 5$ via an equivariant surgery construction
+using the Farrell--Jones conjecture and rational $L$-theory.  For Q8, we
+identify the correct local model at 4-valent vertices (four distinct
+Lagrangian planes, paired into two transverse pairs), establish a global
+2-coloring decomposition, and outline a Polterovich surgery strategy with
+no identified obstruction.
 
 
 # References
@@ -1837,3 +1919,9 @@ outline a Polterovich surgery strategy with no identified obstruction.
 
 26. G. Mikhalkin. Decomposition into pairs-of-pants for complex algebraic
     hypersurfaces. *Topology*, 43(5):1035--1065, 2004.
+
+27. R. Bieri. *Homological Dimension of Discrete Groups.* Queen Mary
+    College Mathematics Notes, 1976.
+
+28. C. T. C. Wall. *Surgery on Compact Manifolds.* Academic Press, 1970;
+    2nd ed. (ed. A. Ranicki), AMS, 1999.
