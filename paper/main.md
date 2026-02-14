@@ -1672,8 +1672,8 @@ universal cover is acyclic over $\mathbb{Q}$?
 The question asks whether $\Gamma$ can act *freely* on a compact manifold
 $\tilde{M}$ that is rationally acyclic.  If $\tilde{M}$ were contractible,
 $M$ would be aspherical and hence a model for $B\Gamma$, which is impossible
-when $\Gamma$ has torsion (since $B\Gamma$ is then infinite-dimensional
-[8]).  The rational-acyclicity relaxation removes this elementary obstruction:
+when $\Gamma$ has torsion (since $\operatorname{cd}(\Gamma) = \infty$
+over $\mathbb{Z}$, making $B\Gamma$ infinite-dimensional).  The rational-acyclicity relaxation removes this elementary obstruction:
 $M$ need not be aspherical, and higher homotopy groups $\pi_n(M)$ ($n \geq 2$)
 may be nontrivial.
 
@@ -1735,8 +1735,9 @@ determined by $\Gamma$, adding no additional bordism obstruction.
 
 Let $\Gamma' \trianglelefteq \Gamma$ be a normal torsion-free subgroup of finite index
 (which exists by the Selberg lemma), with $F = \Gamma/\Gamma'$ finite,
-and let $N = \Gamma' \backslash G/K$ be the aspherical manifold with free
-$F$-action having fixed points at singular orbits.  For $d \geq 6$
+and let $N = \Gamma' \backslash G/K$ be the aspherical manifold with
+$F$-action by deck transformations (which has fixed points when $\Gamma$
+has torsion).  For $d \geq 6$
 (and with extra care for $d = 5$), Wall's surgery exact sequence in the
 topological category provides equivariant modifications of $N$:
 
@@ -1752,8 +1753,9 @@ topological category provides equivariant modifications of $N$:
 3. No bordism-theoretic obstruction: the Novikov higher signatures are
    determined by $\Gamma$, and the oriented bordism class exists rationally.
 
-The resulting $M = N'/F$ satisfies $\pi_1(M) = \Gamma$ and $\tilde{M}$
-rationally acyclic, as required.
+Let $N'$ denote the manifold obtained from $N$ after these equivariant
+modifications.  The resulting $M = N'/F$ satisfies $\pi_1(M) = \Gamma$ and
+$\tilde{M}$ rationally acyclic, as required.
 
 ### Dimension-dependent answer
 
@@ -1816,10 +1818,10 @@ paired into two transverse pairs.
 
 ### Global 2-coloring decomposition
 
-The 4-valent condition implies a global decomposition.  In a polyhedral
-surface with all vertices 4-valent, the dual 1-skeleton has all faces
-even-sided (each face of $K$ contributes two edges to the dual at each
-of its vertices), so the face complex admits a proper 2-coloring.
+The 4-valent condition implies a global decomposition.  In the dual graph
+of the face complex, each vertex of $K$ of valence 4 corresponds to a face
+with 4 sides.  Since all faces are even-sided, the dual graph is bipartite,
+so the face complex admits a proper 2-coloring.
 Coloring the faces into classes $\mathcal{A}$ (color 0) and $\mathcal{B}$
 (color 1) yields two piecewise-Lagrangian immersed surfaces whose
 intersection consists precisely of the vertex set of $K$, with each
@@ -1835,9 +1837,10 @@ $\mathbb{R}^4$, the model $\{(z_1, z_2) \in \mathbb{C}^2 : z_1 z_2 =
 each surgery handle is supported in an $\varepsilon$-ball around its
 vertex, and these balls are pairwise disjoint for sufficiently small
 $\varepsilon$ by compactness, the surgeries at all vertices can be
-performed simultaneously with no interaction between handles.  The
-resulting isotopy is Hamiltonian, producing a smooth Lagrangian surface
-$K_\varepsilon$.
+performed simultaneously with no interaction between handles, producing a
+smooth Lagrangian surface $K_\varepsilon$.  Upgrading this Lagrangian
+surgery to a Hamiltonian isotopy (as required by the problem statement)
+requires an additional Moser-type argument.
 
 ### Tropical Lagrangian parallel
 

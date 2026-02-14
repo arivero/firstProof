@@ -10,8 +10,8 @@
 |-------|-------|-------|
 | Content (`Cnn`) | 8 | C01, C02, C03, C04, C05, C06, C07, C08 |
 | Bibliography (`Bnn`) | 0 | — |
-| Study (`Snn`) | 20 | S01–S13, S14, S15, S16, S17 |
-| Quality (`Qnn`) | 6 | Q01, Q02, Q03, Q04, Q05, Q06 |
+| Study (`Snn`) | 21 | S01–S13, S14, S15, S16, S17, S18 |
+| Quality (`Qnn`) | 7 | Q01, Q02, Q03, Q04, Q05, Q06, Q07 |
 | Discovery triage (`Dnn`) | 11 | D00–D10 (all) |
 | Discovery explore (`DXnn`) | 0 | — |
 | Publication (`Pnn`) | 0 | — |
@@ -24,7 +24,7 @@
 
 ## Queued
 
-(S16 done, Q06 done. Q3 salvage fails (35%). Q9 necessity gap found (55%). Q1 intro hedged.)
+(S17 done, S18 done, Q07 done. Q7/Q8 quality fixes applied. Q6 BSS route closed.)
 
 ## Answer Predictions Summary
 
@@ -55,8 +55,9 @@
 
 ## Next Action
 
-S17: elimination theory confirms equations exist but likely growing degree. Q9 → 40% (probably NO).
-  Paper: 3 proofs (Q4,Q6,Q10), 5 analyses (Q1,Q2,Q3,Q5,Q9), 2 predictions (Q7,Q8).
-Next: Q6 BSS route, Q3 non-reversible chain, or quality passes.
-Active slots: 0 (Q2 S15), 1 (Q4), 2 (Q4 n=6,7), 3 (Q6), 4 (Q7), 5 (Q8), 6 (Q5).
+S18: BSS route for Q6 universal constant closed (8 routes total closed).
+Q07: Q7 critical fixes (F-action oxymoron, Wall citation, N' defined); Q8 fixes
+  (2-coloring, Hamiltonian isotopy caveat). All quality sweeps done.
+Next: C09 consolidation, Q3 non-reversible chain, or publication prep.
+Active slots: 0 (Q2 S15), 1 (Q4), 2 (Q4 n=6,7), 3 (Q6 S18), 4 (Q7), 5 (Q8), 6 (Q5).
 Slot 7: Q9 elimination theory (S17).
