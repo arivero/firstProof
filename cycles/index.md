@@ -8,7 +8,7 @@
 
 | Track | Count | Range |
 |-------|-------|-------|
-| Content (`Cnn`) | 1 | C01 |
+| Content (`Cnn`) | 2 | C01, C02 |
 | Bibliography (`Bnn`) | 0 | — |
 | Study (`Snn`) | 4 | S04, S06, S09, S10 |
 | Quality (`Qnn`) | 1 | Q01 |
@@ -33,7 +33,7 @@
 | Q1 | Φ₄³ measure shift | NO (singular) | 75% |
 | Q2 | Universal Whittaker function | YES | 60% |
 | Q3 | ASEP/Macdonald Markov chain | YES | 70% |
-| Q4 | Finite free Stam inequality | YES (n=2,3 proved) | 90% |
+| Q4 | Finite free Stam inequality | YES (n=2,3,4-biquad proved) | 90% |
 | Q5 | O-slice filtration | YES | 70% |
 | Q6 | ε-light subsets | YES (c exists) | 75% |
 | Q7 | Lattices with 2-torsion | NO | 70% |
@@ -55,7 +55,5 @@
 
 ## Next Action
 
-C01 + Q01 complete. Q4 n=4 biquadratic proved (blackboard). Next steps:
-1. Promote Q4 n=4 result into manuscript (C02)
-2. Start S-cycles for remaining questions (Q1, Q2, Q3, Q5, Q7, Q8)
-3. Deepen Q6 toward universal constant
+C01 + Q01 + C02 complete. Manuscript: 1134 lines, 4.5 proofs (Q4 n=2,3,4-biquad; Q6; Q9; Q10).
+Next: deepen remaining questions via S-cycles, especially Q3 (Markov chain witness).
