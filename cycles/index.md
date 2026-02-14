@@ -8,7 +8,7 @@
 
 | Track | Count | Range |
 |-------|-------|-------|
-| Content (`Cnn`) | 0 | — |
+| Content (`Cnn`) | 1 | C01 |
 | Bibliography (`Bnn`) | 0 | — |
 | Study (`Snn`) | 4 | S04, S06, S09, S10 |
 | Quality (`Qnn`) | 0 | — |
@@ -55,5 +55,7 @@
 
 ## Next Action
 
-Start C-cycle to promote the four completed blackboard proofs (Q4, Q6, Q9, Q10) into the manuscript.
-C-launch gate satisfied: ≥1D (11 complete) + ≥2S (4 complete).
+C01 complete. Next steps:
+1. Run Q01 referee pass on the C01 promotion wave
+2. Deepen the four complete proofs (Q4 general n, Q6 universal constant)
+3. Start S-cycles for remaining questions (Q1, Q2, Q3, Q5, Q7, Q8)
