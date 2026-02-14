@@ -91,21 +91,23 @@ two questions with detailed partial analyses and explicit predictions.
   implies $\mu_\psi \perp \mu$.
 
 - **Question 2** (Universal Whittaker function): We identify the JPSS
-  newform $W^\circ_\Pi$ as the candidate universal Whittaker function, with
-  the conductor-dependent matrix $u_Q$ serving as the matching mechanism.
-  The test vector theorem shows that the Rankin--Selberg integral with
-  newforms computes $L(s, \Pi \times \pi)$ up to explicit nonzero factors;
-  pole avoidance is expected to follow from spanning the full fractional
-  ideal, pending verification of the surjectivity in the conductor-mismatch
-  regime.
+  newform $W^\circ_\Pi$ as the candidate universal Whittaker function for
+  $n \geq 2$, with the conductor-dependent matrix $u_Q$ as the matching
+  mechanism.  For $n = 1$ ($\mathrm{GL}_2 \times \mathrm{GL}_1$), we show
+  the answer is NO: the one-dimensional Whittaker space of $\mathrm{GL}_1$
+  cannot cancel poles of $L(s, \Pi \otimes \chi)$.  For $n \geq 2$, the
+  conductor mismatch case $c(\pi) > c(\Pi)$ is resolved (generically
+  $L = 1$); the remaining gap is a surjectivity argument for multi-pole
+  $L$-functions.
 
-- **Question 3** (ASEP/Macdonald Markov chain): We construct an explicit
+- **Question 3** (ASEP/Macdonald Markov chain): We construct a
   nearest-neighbor swap chain on $S_n(\lambda)$ via the Hecke algebra
   $\mathcal{H}_n(t)$, with transition kernel
   $K_i(\mu, s_i\mu) = \frac{1}{1+t}\frac{t - \xi_i}{1 - \xi_i}$
   depending only on the spectral parameter
-  $\xi_i(\mu) = t^{\mu_i - \mu_{i+1}} x_{i+1}/x_i$.  Detailed balance
-  and consistency (Yang--Baxter) follow from the Hecke braid relation.
+  $\xi_i(\mu) = t^{\mu_i - \mu_{i+1}} x_{i+1}/x_i$.  Pairwise detailed
+  balance holds, but the Kolmogorov cycle condition fails for generic
+  $x$-parameters; it succeeds when $x_i$ form a geometric sequence.
 
 - **Question 5** ($O$-slice filtration): We introduce $\mathcal{T}$-adapted
   slice cells built from the maximal $\mathcal{T}$-admissible representation
@@ -1209,7 +1211,8 @@ $c(\pi)$ is the conductor exponent of $\pi$.
 
 ## Prediction
 
-**Prediction: YES**, with 80\% confidence.
+**Prediction: NO** for $n = 1$ (85\% confidence); **YES** for $n \geq 2$
+(80\% confidence).
 
 ## The JPSS newform as candidate
 
@@ -1265,10 +1268,17 @@ principal gap.
 
 ## Verified cases
 
-**$\mathrm{GL}_2 \times \mathrm{GL}_1$:** The integral reduces to a twisted
-Tate integral.  The newform $W^\circ_\Pi$ with $u_Q$ recovers the standard
-Atkin--Lehner theory: for any character $\chi$ of $F^\times$ (including
-ramified), the integral is nonzero.
+**$\mathrm{GL}_2 \times \mathrm{GL}_1$ ($n = 1$):** The integral reduces to a
+twisted Tate integral.  When $c(\chi) > 0$, the additive twist from $u_Q$
+collapses the Mellin integral to a Gauss sum, which is a nonzero constant
+--- entire and nonzero as required.  However, when $\chi$ is unramified
+and $\Pi$ is non-supercuspidal, $u_Q = I_2$ and the integral equals
+$L(s, \Pi \otimes \chi)$, which has poles.  Since $\mathcal{W}(\chi, \psi)$
+is one-dimensional ($\mathrm{GL}_1$ has no room to vary $V$), there is no
+way to cancel these poles.  This is a genuine counterexample: **the answer
+to Question 2 is NO for $n = 1$** unless $\Pi$ is supercuspidal.  For
+$n \geq 2$, the Whittaker space of $\mathrm{GL}_n$ is infinite-dimensional,
+so this obstruction does not arise.
 
 **Unramified case ($\Pi$, $\pi$ both unramified):** Here $u_Q = I_{n+1}$ and
 the Shintani--Casselman--Shalika formula gives
@@ -1284,12 +1294,18 @@ automatically entire and nonzero.
 
 ## What remains
 
-The confidence is 80\% rather than higher because a complete proof requires:
+For $n = 1$, the answer is NO (see the $\mathrm{GL}_2 \times \mathrm{GL}_1$
+counterexample above).  For $n \geq 2$, the confidence is 80\% rather than
+higher because a complete proof requires:
 
-1. Verifying the surjectivity claim
+1. **Surjectivity of the fractional ideal:** verifying that
    $\{\Psi(s; R(u_Q)W^\circ_\Pi, V)\}_V = L(s, \Pi \times \pi) \cdot
-   \mathbb{C}[q_F^{-s}, q_F^s]$ for all generic $\pi$, including the
-   case where $c(\pi) > c(\Pi)$ (conductor mismatch).
+   \mathbb{C}[q_F^{-s}, q_F^s]$ for all generic $\pi$.  The conductor
+   mismatch case $c(\pi) > c(\Pi)$ is resolved: generically
+   $L(s, \Pi \times \pi) = 1$, and the integral is a nonzero Gauss sum.
+   The remaining gap is the case $c(\pi) \leq c(\Pi)$ with multi-pole
+   $L$-functions, where a linear independence argument for oldform-shifted
+   test vectors is needed.
 
 2. Handling supercuspidal pairs where the test vector theory, while
    guaranteeing existence, does not provide fully explicit formulas.
@@ -1321,7 +1337,7 @@ the polynomials $F_\mu^*$ themselves.
 
 ## Prediction
 
-**YES**, with 70\% confidence.
+**YES**, with 45\% confidence (revised down from 70\%).
 
 ## Construction via the Hecke algebra
 
@@ -1371,17 +1387,23 @@ definition of $K_i$.
 
 ## Detailed balance
 
-The kernel $K_i$ satisfies detailed balance with respect to the weight
-ratios:
+Each individual kernel $K_i$ satisfies pairwise detailed balance with
+respect to the weight ratios:
 
 $$\frac{w(\mu)}{w(s_i\mu)}
 = \frac{K_i(s_i\mu, \mu)}{K_i(\mu, s_i\mu)}
 = \frac{t\,\xi_i(\mu) - 1}{t - \xi_i(\mu)}.$$
 
-Consistency of these ratios under different paths in the permutation
-lattice is guaranteed by the braid relation $T_i T_{i+1} T_i = T_{i+1}
-T_i T_{i+1}$, which is precisely the Yang--Baxter equation in this
-context.
+**Kolmogorov cycle obstruction.** Although the Hecke algebra satisfies the
+braid relation $T_i T_{i+1} T_i = T_{i+1} T_i T_{i+1}$, this operator
+identity does *not* imply the Kolmogorov cycle condition for the
+normalized kernel $K_i$.  For the $n = 3$ example below, the product of
+transition-probability ratios around the hexagonal Cayley graph of $S_3$
+is a nontrivial rational function of $(a, b, t)$, not identically 1.
+Consequently, the accumulated weight ratios are path-dependent for generic
+$(x_1, x_2, x_3)$.  However, when $x_2/x_1 = x_3/x_2$ (geometric
+$x$-sequence), the cycle product is identically 1 and the construction
+yields a valid stationary distribution.
 
 ## Explicit example: $n = 3$, $\lambda = (2,1,0)$
 
@@ -1398,7 +1420,8 @@ $a = x_2/x_1$ and $b = x_3/x_2$, the spectral parameters are:
 | $(0,2,1)$ | $t^{-2}a$ | $tb$ |
 | $(0,1,2)$ | $t^{-1}a$ | $t^{-1}b$ |
 
-The accumulated stationary weights (relative to $w_0 = w(2,1,0)$) are:
+The accumulated weight ratios (relative to $w_0 = w(2,1,0)$), computed
+along a specific path, are:
 
 $$w(1,2,0) = w_0 \cdot \frac{t^2 a - 1}{t(1 - a)},\qquad
 w(2,0,1) = w_0 \cdot \frac{t^2 b - 1}{t(1 - b)},$$
@@ -1409,26 +1432,36 @@ w(1,0,2) = w_0 \cdot \frac{(t^2 a - 1)(t^3 b - 1)}{t^2(1-a)(1-tb)},$$
 
 $$w(0,1,2) = w_0 \cdot \frac{(t^2 a - 1)^2(t^3 b - 1)}{t^3(1-a)^2(1-tb)}.$$
 
+These weights are computed along the path $s_1, s_2, s_1$; the alternative
+path $s_2, s_1, s_2$ yields a different expression for $w(0,1,2)$ when
+$a \neq b$, confirming the Kolmogorov cycle failure noted above.
+
 The swap graph is the Cayley graph of $S_3$ with generators $\{s_1, s_2\}$,
 which is connected, ensuring irreducibility.
 
 ## What remains
 
-The construction above defines a Markov chain and derives weight ratios
-from the Hecke intertwining relations.  The key unverified step ---
-essential for answering Question 3 --- is that these weights match the
-target stationary distribution:
+The Hecke-normalized kernel $K_i$ satisfies pairwise detailed balance
+but fails the Kolmogorov cycle condition for generic $x$-parameters,
+meaning the accumulated weight ratios are path-dependent and do not
+define a consistent stationary distribution.  This is the principal
+obstacle to answering Question 3 via this approach.
 
-1. **Verification against Hall--Littlewood ratios:** the accumulated
-   weight ratios $w(\mu)/w_0$ must be shown to equal
-   $E_\mu(x;t)/P_{(2,1,0)}^*(x;1,t)$ for all $\mu \in S_3(\lambda)$.
-   This should be checkable by direct computation for $n = 3$.
-2. **Positivity region:** the parameter region in $(x_1, x_2, x_3, t)$
-   where all $K_i(\mu, \mu') \in [0,1]$ must be identified explicitly.
-3. **General $\lambda$:** the construction extends to arbitrary partitions
-   with distinct parts via the same Hecke algebra structure; the restricted
-   condition ($\lambda_i \geq 2$ for $i < n$, $\lambda_n = 0$) ensures
-   well-defined spectral parameters.
+1. **Kolmogorov cycle failure:** for $n = 3$ and $\lambda = (2,1,0)$,
+   the product of transition-probability ratios around the hexagonal
+   Cayley graph is a nontrivial rational function of $(a, b, t)$,
+   equaling 1 only when $a = b$ (geometric $x$-sequence).
+2. **Geometric specialization:** when $x_i = x_1 \cdot r^{i-1}$ (i.e.,
+   $a = b$), the construction does yield a valid Markov chain with the
+   correct stationary distribution.  This is a codimension-1 success.
+3. **Possible salvage routes:** (a) restrict to geometric $x$-sequences;
+   (b) use a different normalization of the Hecke action (e.g., the full
+   symmetrizer or the Yang--Baxter transfer matrix); (c) use ASEP-style
+   $R$-matrix rates instead of the $T_i$-block normalization;
+   (d) explore the $q \neq 1$ deformation, where additional spectral
+   parameters may restore cycle consistency.
+4. **Positivity region:** even when $a = b$, the parameter region where
+   all $K_i(\mu, \mu') \in [0,1]$ must be identified.
 
 
 # $O$-Slice Filtration for Incomplete Transfer Systems
@@ -1822,10 +1855,12 @@ spanning finite free probability (Q4), spectral graph theory (Q6),
 algebraic geometry of tensor spaces (Q9), and numerical linear algebra
 (Q10).  Detailed analyses are given for four further questions: a
 Wick-ordered variance argument for the singularity of the $\Phi_4^3$
-measure under smooth shifts (Q1), identification of the JPSS newform
-as a universal Whittaker function for Rankin--Selberg integrals (Q2),
-an explicit Hecke algebra Markov chain construction for ASEP/Macdonald
-interpolation ratios (Q3), and a $\mathcal{T}$-dimension characterization of $O$-slice connectivity
+measure under smooth shifts (Q1), identification of the JPSS newform as a candidate universal Whittaker
+function for Rankin--Selberg integrals, with a counterexample at $n = 1$
+and a surjectivity argument for $n \geq 2$ (Q2), a Hecke algebra Markov
+chain construction for ASEP/Macdonald interpolation ratios that succeeds
+for geometric $x$-sequences but encounters a Kolmogorov cycle obstruction
+in general (Q3), and a $\mathcal{T}$-dimension characterization of $O$-slice connectivity
 via geometric fixed points, with a lattice-theoretic proof that $O$-slice
 filtrations always exist (Q5).  For the remaining two questions, we present
 detailed partial analyses with explicit predictions and identify the key
@@ -1851,8 +1886,9 @@ $d = 3, 4$, and YES for $d \geq 5$ via an equivariant surgery construction
 using the Farrell--Jones conjecture and rational $L$-theory.  For Q8, we
 identify the correct local model at 4-valent vertices (four distinct
 Lagrangian planes, paired into two transverse pairs), establish a global
-2-coloring decomposition, and outline a Polterovich surgery strategy with
-no identified obstruction.
+2-coloring decomposition, and carry out a Polterovich surgery strategy
+with simultaneous surgery justified by disjoint support and degenerate
+vertices resolved by generic Hamiltonian perturbation.
 
 
 # References

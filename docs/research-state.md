@@ -35,8 +35,8 @@ Default to:
 | Thread | Question | Field | Priority | Status |
 |--------|----------|-------|----------|--------|
 | Q01 | Φ₄³ measure equivalence under smooth shifts | Stochastic Analysis / QFT | 7 | **Detailed analysis** in manuscript (C03): variance divergence + Kakutani |
-| Q02 | Universal Whittaker function for Rankin-Selberg integrals | Representation Theory / Number Theory | 6 | S02 done; JPSS newform as universal Whittaker (80% YES) |
-| Q03 | Markov chain for interpolation ASEP/Macdonald ratios | Algebraic Combinatorics | 5 | **Detailed analysis** in manuscript (C03): Hecke chain construction |
+| Q02 | Universal Whittaker function for Rankin-Selberg integrals | Representation Theory / Number Theory | 6 | **S15**: GL₁ counterexample (n=1 NO 85%); conductor mismatch resolved; n≥2 YES 80% |
+| Q03 | Markov chain for interpolation ASEP/Macdonald ratios | Algebraic Combinatorics | 5 | **S14**: Kolmogorov cycle failure for generic x; works for geometric x only. 45% YES |
 | Q04 | Superadditivity of 1/Φₙ under finite free convolution | Free Probability | 2 | **n=2,3,4,5-biquad proved; n=6,7 computed**; a_n=C(n-2,2) verified n≤7 (93% YES) |
 | Q05 | O-slice filtration for incomplete transfer systems | Equivariant Algebraic Topology | 8 | **S11 deepening**: lattice-theoretic proof of filtration existence; C_4/V_4 verified (80% YES) |
 | Q06 | ε-light subsets in graphs | Spectral Graph Theory | 4 | **Proved for c(d_max)**; universal c: probabilistic routes blocked, BSS route open |
@@ -48,7 +48,7 @@ Default to:
 Priority: 1 = highest tractability for AI-assisted proof, 10 = lowest.
 
 ## Immediate Next Actions
-1. C08: promote S12 (Q8 surgery resolution) + S13 (Q4 n=7) results to manuscript.
-2. Q3 deepening (70%): Hecke chain reversibility, spectral gap, or explicit construction.
-3. Q6 universal constant: explore BSS-style deterministic route (probabilistic routes blocked).
-4. Q2 deepening: automorphic representation theory, explicit test vectors.
+1. Q3 salvage: explore R-matrix rates, transfer matrix, or q≠1 deformation for Kolmogorov consistency.
+2. Q6 universal constant: explore BSS-style deterministic route (probabilistic routes blocked).
+3. Q06 quality sweep: review Q3 section after S14 corrections.
+4. General quality pass on weakest predictions (Q3 at 45%, Q7/Q8 at 70%).
