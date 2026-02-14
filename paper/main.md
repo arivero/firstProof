@@ -960,7 +960,7 @@ reusing $P$ from Step 1 at cost $O(nr)$.
 **Step 6: Combine.**
 
 $$\mathcal{A}\,\operatorname{vec}(\tilde{W})
-= \operatorname{vec}(K \cdot UZ + \lambda P).$$
+= \operatorname{vec}(K\,UZ + \lambda P).$$
 
 **Total matvec cost: $O(n^2 r + qr)$.**
 
@@ -1705,7 +1705,7 @@ topology of fixed-point sets, but for a *free* action the conclusion
 contradiction arises.
 
 *Wall finiteness:* The finiteness obstruction $\sigma_W \in
-\tilde{K}_0(\mathbb{Z}[\Gamma])$ governs whether $B\Gamma$ has the
+\tilde{K}_0(\mathbb{Z}[\Gamma])$ [8] governs whether $B\Gamma$ has the
 homotopy type of a finite CW-complex.  But $M$ is *not* $B\Gamma$
 (its universal cover is only $\mathbb{Q}$-acyclic, not contractible),
 so $M$ being a compact manifold (hence automatically finite CW) does not
@@ -1738,7 +1738,7 @@ Let $\Gamma' \trianglelefteq \Gamma$ be a normal torsion-free subgroup of finite
 and let $N = \Gamma' \backslash G/K$ be the aspherical manifold with
 $F$-action by deck transformations (which has fixed points when $\Gamma$
 has torsion).  For $d \geq 6$
-(and with extra care for $d = 5$), Wall's surgery exact sequence in the
+(and with extra care for $d = 5$), Wall's surgery exact sequence [28] in the
 topological category provides equivariant modifications of $N$:
 
 1. At each component of $\mathrm{Fix}_\sigma(N)$ for $\sigma \in F$ of
