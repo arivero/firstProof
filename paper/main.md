@@ -12,8 +12,8 @@ abstract: |
   geometry, representation theory, geometric topology, tensor analysis,
   and numerical linear algebra.  We present complete proofs or solutions
   for four of the ten questions: a proof of the finite free Stam inequality
-  for $n = 2$, $3$, and the biquadratic cases $n = 4, 5$, with a universal
-  Cauchy--Schwarz bound and structural observations for general $n$ (Q4),
+  for $n = 2$, $3$, and the biquadratic cases $n = 4, 5, 6$, with a universal
+  Cauchy--Schwarz bound and a conjectural pattern for general $n$ (Q4),
   an existence proof for $\varepsilon$-light subsets of linear size via
   random vertex sampling and matrix concentration (Q6), an affirmative
   answer to the polynomial characterization of rank-1 tensor scaling via
@@ -118,8 +118,8 @@ two questions with detailed partial analyses and explicit predictions.
 
 | Question | Topic | Prediction | Confidence |
 |----------|-------|------------|------------|
-| Q7 | Lattices with 2-torsion as $\pi_1$ | NO | 55% |
-| Q8 | Lagrangian smoothing of 4-valent surfaces | YES | 65% |
+| Q7 | Lattices with 2-torsion as $\pi_1$ | NO | 55\% |
+| Q8 | Lagrangian smoothing of 4-valent surfaces | YES | 65\% |
 
 
 # Superadditivity of $1/\Phi_n$ under Finite Free Convolution
@@ -1061,7 +1061,7 @@ respect to $\mu$?
 
 ## Prediction
 
-**NO** (the measures are mutually singular), with 75% confidence.
+**NO** (the measures are mutually singular), with 75\% confidence.
 
 ## Analysis: formal Radon--Nikodym derivative
 
@@ -1318,7 +1318,7 @@ the polynomials $F_\mu^*$ themselves.
 
 ## Prediction
 
-**YES**, with 70% confidence.
+**YES**, with 70\% confidence.
 
 ## Construction via the Hecke algebra
 
@@ -1563,7 +1563,7 @@ universal cover is acyclic over $\mathbb{Q}$?
 
 ## Prediction and approach
 
-**Prediction: NO**, with 55% confidence.
+**Prediction: NO**, with 55\% confidence.
 
 ### Key reformulation
 
@@ -1647,7 +1647,7 @@ Lagrangian smoothing?
 
 ## Prediction and approach
 
-**Prediction: YES**, with 65% confidence.
+**Prediction: YES**, with 65\% confidence.
 
 ### Local model at a 4-valent vertex
 
@@ -1720,7 +1720,8 @@ explicit predictions and identify the key mathematical obstacles.
 
 The four completed proofs illustrate a range of proof techniques:
 Cauchy--Schwarz and explicit discriminant formulas (with convexity of
-rational correction functions) for the finite free Stam inequality,
+rational correction functions and a conjectural $\binom{n-2}{2}$ pattern)
+for the finite free Stam inequality,
 probabilistic combinatorics with matrix concentration for
 $\varepsilon$-light subsets, Segre variety geometry for tensor scaling, and
 Kronecker algebra with spectral preconditioning for iterative linear
@@ -1784,6 +1785,8 @@ outline a Polterovich surgery strategy with no identified obstruction.
 
 12. J. Feldman. Equivalence and perpendicularity of Gaussian processes.
     *Pacific Journal of Mathematics*, 8(4):699--708, 1958.
+    J. H\'ajek. On a property of normal distributions of any stochastic
+    process. *Czechoslovak Mathematical Journal*, 8(4):610--618, 1958.
 
 13. I. Shigekawa. Derivatives of Wiener functionals and absolute
     continuity of induced measures. *Journal of Mathematics of Kyoto
