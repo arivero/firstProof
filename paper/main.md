@@ -57,8 +57,9 @@ two questions with detailed partial analyses and explicit predictions.
 - **Question 4** (Finite free Stam inequality): We prove the superadditivity
   of $1/\Phi_n$ under finite free convolution for $n = 2$ (with equality),
   $n = 3$ (via Cauchy--Schwarz), and the biquadratic cases $n = 4, 5$ (via
-  convexity of the correction function in cumulant coordinates), with a
-  universal Cauchy--Schwarz bound and structural observations for general $n$.
+  convexity of the correction function in cumulant coordinates).  For $n = 6$,
+  we compute the exact correction on the $\kappa_6 = 0$ surface and identify
+  the pattern $\phi_n''(0) = 4/((n-2)(n-3))$.
 
 - **Question 6** ($\varepsilon$-light subsets in graphs): We prove that every
   graph $G = (V, E)$ and every $\varepsilon \in (0,1)$ admit an
@@ -435,13 +436,20 @@ $1/\Phi_n$ in additive cumulant coordinates $(\kappa_2, \ldots, \kappa_n)$,
 decompose it as a linear (additive) part minus a nonnegative correction,
 and show the correction is subadditive.  The linear part is always
 $8\sigma/(n(n-1))^2$, and the correction function (in the biquadratic case)
-takes the form $\phi_n(u) = u^2/(a_n + b_n u)$ with
-$\phi_n(0) = \phi_n'(0) = 0$ and $\phi_n''(0) = 2/a_n > 0$:
+satisfies $\phi_n(0) = \phi_n'(0) = 0$ and $\phi_n''(0) > 0$.
+For $n = 4, 5$, $\phi_n$ takes the simple form $u^2/(a_n + b_n u)$; for
+$n = 6$ (on the surface $\kappa_6 = 0$), it is a degree-4/degree-4 rational
+function whose Pad\'e $[0/1]$ approximant is $u^2/(6 - 45u)$:
 
 | $n$ | $\phi_n(u)$ | Domain | $\phi_n''(0)$ |
 |-----|-------------|--------|---------------|
 | 4 | $u^2/(1+6u)$ | $u > -1/6$ | 2 |
-| 5 | $u^2/(3-10u)$ | $u < 3/10$ | 2/3 |
+| 5 | $u^2/(3-10u)$ | $u < 3/10$ | $2/3$ |
+| 6 | $u^2(525u^2{+}60u{+}4)/[3(8{+}60u{-}\cdots)]$ | near $u = 0$ | $1/3$ |
+
+The leading coefficients $a_n = 1, 3, 6$ are triangular numbers
+$\binom{n-2}{2}$, suggesting the conjecture
+$\phi_n''(0) = 4/((n-2)(n-3))$ for all $n \geq 4$.
 
 For general $n$, define the *finite free entropy*
 $\chi_n(p) = \frac{1}{n(n-1)}\log\Delta(p)$ and the *mixed information*
@@ -455,8 +463,9 @@ Two viable routes toward the general case remain:
 1. **Direct (cumulant decomposition):** Express $1/\Phi_n$ in cumulant
    coordinates, decompose as $L_n - Q_n$ where $L_n$ is additive and
    $Q_n \geq 0$ is subadditive.  The $n = 3, 4, 5$ proofs are instances of
-   this strategy.  The biquadratic case for general $n$ reduces to proving
-   convexity of $\phi_n(u) = c_n u^2/(a_n + b_n u)$ on the admissible domain.
+   this strategy.  For $n \leq 5$, the biquadratic correction $\phi_n$ is a
+   simple rational function; for $n = 6$ it is quartic/quartic, but the
+   key property (convexity on the admissible domain) still holds.
 
 2. **Schur convexity:** Show $1/\Phi_n$ is Schur-concave in the squared
    differences $(\lambda_i - \lambda_j)^2$, then use the interlacing

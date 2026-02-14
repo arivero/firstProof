@@ -37,7 +37,7 @@ Default to:
 | Q01 | Φ₄³ measure equivalence under smooth shifts | Stochastic Analysis / QFT | 7 | **Detailed analysis** in manuscript (C03): variance divergence + Kakutani |
 | Q02 | Universal Whittaker function for Rankin-Selberg integrals | Representation Theory / Number Theory | 6 | S02 done; JPSS newform as universal Whittaker (80% YES) |
 | Q03 | Markov chain for interpolation ASEP/Macdonald ratios | Algebraic Combinatorics | 5 | **Detailed analysis** in manuscript (C03): Hecke chain construction |
-| Q04 | Superadditivity of 1/Φₙ under finite free convolution | Free Probability | 2 | **n=2,3,4-biquad,5-biquad proved**; Route B ruled out; Route A confirmed |
+| Q04 | Superadditivity of 1/Φₙ under finite free convolution | Free Probability | 2 | **n=2,3,4,5-biquad proved; n=6 computed**; a_n=C(n-2,2) conjectured |
 | Q05 | O-slice filtration for incomplete transfer systems | Equivariant Algebraic Topology | 8 | S05 done; d_T(H) dimension characterization (70% YES) |
 | Q06 | ε-light subsets in graphs | Spectral Graph Theory | 4 | **Proved for c(d_max)**; universal c: probabilistic routes blocked, BSS route open |
 | Q07 | Lattices with 2-torsion as π₁ of rationally acyclic manifolds | Geometric Topology | 9 | **Detailed partial analysis** (C05): Smith/Wall flawed; surgery vs Davis. NO 55% |
@@ -48,7 +48,7 @@ Default to:
 Priority: 1 = highest tractability for AI-assisted proof, 10 = lowest.
 
 ## Immediate Next Actions
-1. S04d-resume: compute Φ₆(σ,κ₄) on κ₆=0 subfamily (setup on blackboard 2).
+1. C06: full promotion of n=6 results + a_n=C(n-2,2) pattern to manuscript.
 2. Q6 universal constant: explore BSS-style deterministic route (probabilistic routes blocked).
 3. S09: deeper Q7 surgery-theoretic analysis (Farrell-Jones, L-theory computation).
-4. Q04 general-n: extend biquadratic Route A beyond n=6.
+4. Q04 general-n: extend beyond n=6 (n=7 computation, prove a_n conjecture).
