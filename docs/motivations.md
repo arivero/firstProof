@@ -5,22 +5,23 @@ every session to orient work toward genuine research goals, not just mechanical
 expansion.
 
 ## Overarching Thesis
-<!-- Replace with your project's central thesis -->
-(To be defined — state the main claim or research question here.)
+Address the ten research-level mathematics questions posed in
+*First Proof* (Abouzaid, Blumberg, Hairer, Kileel, Kolda, Nelson,
+Spielman, Srivastava, Ward, Weinberger, Williams; arXiv:2602.05192).
 
 ## Foundational Goals
-<!-- What is the deepest ambition of this project? -->
-(To be defined.)
+Produce correct, proof-level answers to each of the ten questions.
 
-## Open Questions (prioritized)
-<!-- List concrete open questions that drive the research. -->
-
-### 1. (First open question)
-(To be defined.)
+## Paper Architecture
+- **Main paper** (`paper/main.md`): a survey/review paper that frames
+  all ten questions and connects their answers.
+- **Ten satellite papers** (`papers/q01/` through `papers/q10/`): one
+  independent letter per question, each containing a self-contained
+  proof or solution.
 
 ## Satellite Paper Status and Aims
 <!-- Track status of companion papers here. -->
-(No satellites yet.)
+(No satellites created yet — one will be spawned per question as work begins.)
 
 ## Lifecycle Rule
 Every satellite paper must end in one of two states:

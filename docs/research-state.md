@@ -6,8 +6,9 @@ It is **not** a citable source.
 Date: (update at each session)
 
 ## North Star (Current Paper)
-- Manuscript: `paper/main.md` (publishable artifact).
-- Thesis: (to be defined)
+- Manuscript: `paper/main.md` (survey connecting all ten questions).
+- Thesis: Prove/answer the ten research-level questions from *First Proof* (arXiv:2602.05192).
+- Source material: `sources/2602-38b7ffb1.md`
 
 ## Hard Guardrails
 1. Do not put cycle IDs in rendered manuscript content.
@@ -30,13 +31,12 @@ Default to:
 6. **Content-cycle accountability:** for every `Cnn` cycle, record the diffstat.
 
 ## Active Threads (Pick One)
-<!-- List your active research threads here. -->
+Ten threads, one per question in *First Proof*. Each thread maps to a
+satellite paper (`papers/q01/` … `papers/q10/`).
 
-### 1) (First thread)
-- Goal: (to be defined)
-- Typical deliverable: (to be defined)
+(Threads not yet scoped — run a D-cycle on the source to enumerate them.)
 
 ## Immediate Next Actions
 1. Append a log entry via `scripts/log-entry.sh` at the start of each session.
-2. Fill in `docs/motivations.md` with research goals.
-3. Run a `D00` discovery cycle to scope the first novelty target.
+2. Run a `D00` discovery cycle to read and scope the ten questions.
+3. Create satellite paper directories as questions are picked up.
