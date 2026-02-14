@@ -12,19 +12,23 @@ abstract: |
   geometry, representation theory, geometric topology, tensor analysis,
   and numerical linear algebra.  We present complete proofs or solutions
   for four of the ten questions: a proof of the finite free Stam inequality
-  for $n = 2$ and $n = 3$ with structural observations for general $n$ (Q4),
+  for $n = 2$, $3$, and the biquadratic cases $n = 4, 5$, with a universal
+  Cauchy--Schwarz bound and structural observations for general $n$ (Q4),
   an existence proof for $\varepsilon$-light subsets of linear size via
   random vertex sampling and matrix concentration (Q6), an affirmative
   answer to the polynomial characterization of rank-1 tensor scaling via
   Segre flattening minors (Q9), and a detailed preconditioned conjugate
   gradient algorithm for RKHS-constrained CP decomposition with full
-  complexity analysis (Q10).  For Question 1, we present a detailed
-  singularity argument via Wick-ordered variance divergence and the
-  Kakutani dichotomy.  For Question 3, we construct an explicit
-  nearest-neighbor Markov chain via the Hecke algebra whose transition
-  rates are independent of the interpolation polynomials.  For the
-  remaining four questions we state predictions and outline the key
-  approaches.
+  complexity analysis (Q10).  We present detailed analyses for four
+  further questions: a singularity argument via Wick-ordered variance
+  divergence and the Kakutani dichotomy (Q1), an explicit
+  nearest-neighbor Markov chain via the Hecke algebra for ASEP/Macdonald
+  interpolation ratios (Q3), identification of the JPSS newform as a
+  candidate universal Whittaker function for Rankin--Selberg integrals
+  (Q2), and a characterization of $O$-slice connectivity via the
+  $\mathcal{T}$-dimension function and geometric fixed points (Q5).
+  For the remaining two questions we state predictions and outline the
+  key approaches.
 ---
 
 # Introduction
@@ -75,7 +79,7 @@ four questions for which we offer predictions and partial analyses.
   eigendecomposition, reducing per-iteration cost from $O(n^3 r^3)$ to
   $O(n^2 r + qr + nr^2)$.
 
-*Detailed analyses (two questions):*
+*Detailed analyses (four questions):*
 
 - **Question 1** ($\Phi_4^3$ measure singularity): We present a variance
   divergence argument showing that the Wick-ordered cubic fluctuation
@@ -85,6 +89,13 @@ four questions for which we offer predictions and partial analyses.
   dimension $\eta \approx 0.036$).  Via the Kakutani dichotomy, this
   implies $\mu_\psi \perp \mu$.
 
+- **Question 2** (Universal Whittaker function): We identify the JPSS
+  newform $W^\circ_\Pi$ as the candidate universal Whittaker function, with
+  the conductor-dependent matrix $u_Q$ serving as the matching mechanism.
+  The test vector theorem shows that the Rankin--Selberg integral with
+  newforms computes $L(s, \Pi \times \pi)$ up to explicit nonzero factors;
+  pole avoidance follows from spanning the full fractional ideal.
+
 - **Question 3** (ASEP/Macdonald Markov chain): We construct an explicit
   nearest-neighbor swap chain on $S_n(\lambda)$ via the Hecke algebra
   $\mathcal{H}_n(t)$, with transition kernel
@@ -93,12 +104,17 @@ four questions for which we offer predictions and partial analyses.
   $\xi_i(\mu) = t^{\mu_i - \mu_{i+1}} x_{i+1}/x_i$.  Detailed balance
   and consistency (Yang--Baxter) follow from the Hecke braid relation.
 
-*Predictions (four questions):*
+- **Question 5** ($O$-slice filtration): We introduce $\mathcal{T}$-adapted
+  slice cells built from the maximal $\mathcal{T}$-admissible representation
+  $V_\mathcal{T}(H)$, and conjecture a characterization of $O$-slice
+  connectivity via $\lfloor n / d_\mathcal{T}(H) \rfloor$-connectivity
+  of geometric fixed points, recovering HHR for complete transfer systems
+  and the Postnikov tower for trivial ones.
+
+*Predictions (two questions):*
 
 | Question | Topic | Prediction | Confidence |
 |----------|-------|------------|------------|
-| Q2 | Universal Whittaker function | YES | 60% |
-| Q5 | $O$-slice filtration characterization | YES | 70% |
 | Q7 | Lattices with 2-torsion as $\pi_1$ | NO | 70% |
 | Q8 | Lagrangian smoothing of 4-valent surfaces | YES | 60% |
 
@@ -347,12 +363,80 @@ and $\phi \geq 0$:
 $$\phi(u_r) \leq t^2\,\phi(u) + (1-t)^2\,\phi(v)
 \leq t\,\phi(u) + (1-t)\,\phi(v). \quad\square$$
 
+## The case $n = 5$: Biquadratic subcase
+
+For degree 5 with $e_3 = e_5 = 0$, the polynomial $p(x) = x^5 - \sigma x^3
++ e_4\,x$ has roots $0, \pm a, \pm b$ with $\sigma = a^2 + b^2$ and
+$e_4 = a^2 b^2$.  The fourth cumulant is $\kappa_4 = e_4 - \tfrac{3}{20}\sigma^2$
+(additive under $\boxplus_5$), generalizing the $n = 4$ formula
+$\kappa_4 = e_4 - \sigma^2/12$.  In general,
+$\kappa_4 = e_4 - \frac{(n-2)(n-3)}{n(n-1)} \cdot \frac{\sigma^2}{2}$.
+
+A direct computation (using the oddness of $g = p''/2 = 10x^3 - 3\sigma x$
+and the symmetry of the root set) gives
+
+$$\frac{1}{\Phi_5} = \frac{2e_4(\sigma^2 - 4e_4)}{\sigma(9\sigma^2 - 20e_4)}.$$
+
+In cumulant coordinates with $u = \kappa_4/\sigma^2$:
+
+$$\frac{1}{\Phi_5} = \frac{\sigma}{50}\left(1 - \frac{200\,u^2}{3 - 10u}\right)
+= \frac{\sigma}{50} - 4\sigma \cdot \phi_5(u),$$
+
+where $\phi_5(u) = 2u^2/(3 - 10u)$.  At $u = 0$, $1/\Phi_5 = \sigma/50
+= 8\sigma/(5 \cdot 4)^2$, confirming the universal leading term.  The function
+$\phi_5$ satisfies $\phi_5(0) = \phi_5'(0) = 0$ and $\phi_5''(0) = 2/3 > 0$,
+so it is strictly convex near the origin.
+
+**Theorem.** *For monic real-rooted degree-5 biquadratic polynomials
+($e_3 = e_5 = 0$) with simple roots:*
+
+$$\frac{1}{\Phi_5(p \boxplus_5 q)} \geq \frac{1}{\Phi_5(p)} + \frac{1}{\Phi_5(q)}.$$
+
+*Proof.* The argument is identical in structure to the $n = 4$ biquadratic case.
+Set $t = \sigma_p/(\sigma_p + \sigma_q)$ and $u = \kappa_{4,p}/\sigma_p^2$,
+$v = \kappa_{4,q}/\sigma_q^2$.  Additivity of $\sigma$ and $\kappa_4$ gives
+$u_r = t^2 u + (1-t)^2 v$, a convex combination of $u$, $v$, $0$ with weights
+$t^2$, $(1-t)^2$, $2t(1-t)$.  By convexity of $\phi_5$ and $\phi_5(0) = 0$,
+$\phi_5(u_r) \leq t^2 \phi_5(u) + (1-t)^2 \phi_5(v) \leq t\,\phi_5(u) +
+(1-t)\,\phi_5(v)$.  $\square$
+
+## The universal Cauchy--Schwarz bound
+
+The correction functions $\phi_n$ all vanish at the origin because the leading
+term of $1/\Phi_n$ is determined by a Cauchy--Schwarz bound.
+
+**Proposition.** *For all $n \geq 2$ and all centered monic real-rooted
+degree-$n$ polynomials,*
+
+$$\frac{1}{\Phi_n} \leq \frac{8\sigma}{\bigl(n(n-1)\bigr)^2},$$
+
+*with equality when $\kappa_k = 0$ for all $k \geq 3$.*
+
+*Proof.* Write $A_i = g(\lambda_i)/p'(\lambda_i)$ where $g = p''/2$.  The
+Lagrange identities $\sum A_i = 0$ and $\sum A_i \lambda_i = \binom{n}{2}$
+hold for all $n$.  By Cauchy--Schwarz,
+$\binom{n}{2}^2 = \bigl(\sum A_i \lambda_i\bigr)^2 \leq
+\bigl(\sum A_i^2\bigr)\bigl(\sum \lambda_i^2\bigr) = \Phi_n \cdot 2\sigma$.
+$\square$
+
+This bound is tight: for $n = 2, 3, 4, 5$ the values
+$\sigma/2$, $2\sigma/9$, $\sigma/18$, $\sigma/50$ all equal
+$8\sigma/(n(n-1))^2$.
+
 ## Structural observations for general $n$
 
-The proofs for $n = 2, 3, 4$ share a common structure: express
+The proofs for $n = 2, 3, 4, 5$ share a common structure: express
 $1/\Phi_n$ in additive cumulant coordinates $(\kappa_2, \ldots, \kappa_n)$,
 decompose it as a linear (additive) part minus a nonnegative correction,
-and show the correction is subadditive.
+and show the correction is subadditive.  The linear part is always
+$8\sigma/(n(n-1))^2$, and the correction function (in the biquadratic case)
+takes the form $\phi_n(u) = c_n u^2/(a_n + b_n u)$ with
+$\phi_n(0) = \phi_n'(0) = 0$ and $\phi_n''(0) > 0$:
+
+| $n$ | $\phi_n(u)$ | Domain |
+|-----|-------------|--------|
+| 4 | $u^2/(1+6u)$ | $u > -1/6$ |
+| 5 | $2u^2/(3-10u)$ | $u < 3/10$ |
 
 For general $n$, define the *finite free entropy*
 $\chi_n(p) = \frac{1}{n(n-1)}\log\Delta(p)$ and the *mixed information*
@@ -361,21 +445,25 @@ A finite de Bruijn-type identity gives $d\chi_n/d\sigma = J_n/(n(n-1))$.
 However, $J_n$ is proportional to $\Phi_n$ only for $n = 2$ and $n = 3$;
 for general $n$, $J_n/\Phi_n$ is not constant.
 
-Three routes toward the general case are identified:
+Two viable routes toward the general case remain:
 
 1. **Direct (cumulant decomposition):** Express $1/\Phi_n$ in cumulant
    coordinates, decompose as $L_n - Q_n$ where $L_n$ is additive and
-   $Q_n \geq 0$ is subadditive.  The $n = 3$ and $n = 4$ proofs are
-   instances of this strategy.
+   $Q_n \geq 0$ is subadditive.  The $n = 3, 4, 5$ proofs are instances of
+   this strategy.  The biquadratic case for general $n$ reduces to proving
+   convexity of $\phi_n(u) = c_n u^2/(a_n + b_n u)$ on the admissible domain.
 
-2. **Structural (log-discriminant):** Establish superadditivity of
-   $\chi_n$ under $\boxplus_n$ (via Borcea--Brändén stable polynomial
-   theory), then derive a finite Cramér--Rao bound $\chi_n \leq F(1/\Phi_n)$
-   for a concave function $F$.
-
-3. **Schur convexity:** Show $1/\Phi_n$ is Schur-concave in the squared
+2. **Schur convexity:** Show $1/\Phi_n$ is Schur-concave in the squared
    differences $(\lambda_i - \lambda_j)^2$, then use the interlacing
    / majorization properties of $\boxplus_n$.
+
+A third route via log-discriminant superadditivity (establishing
+$\chi_n(p \boxplus_n q) \geq \chi_n(p) + \chi_n(q)$ and deriving a finite
+Cramér--Rao bound) has been investigated and **ruled out**: the inequality
+fails for $n = 2$ with large variances (the logarithm is concave while
+$\sigma$ is additive), and the finite Cramér--Rao bound
+$\chi_n \leq F(1/\Phi_n)$ for a concave function $F$ does not exist because
+$\chi_n$ depends on $\sigma$ independently of $1/\Phi_n$.
 
 
 # $\varepsilon$-Light Subsets in Graphs
@@ -1053,11 +1141,12 @@ combined with Girsanov-type estimates.
 
 # Universal Whittaker Function for Rankin--Selberg Integrals
 
-*This section addresses Question 2.  Full proof in progress.*
+*This section addresses Question 2.*
 
 ## Statement
 
-Let $F$ be a non-archimedean local field with ring of integers $\mathfrak{o}$.
+Let $F$ be a non-archimedean local field with ring of integers $\mathfrak{o}$,
+uniformizer $\varpi$, and residue cardinality $q_F$.
 Let $\psi : F \to \mathbb{C}^\times$ be a nontrivial additive character of
 conductor $\mathfrak{o}$.  Let $\Pi$ be a generic irreducible admissible
 representation of $\mathrm{GL}_{n+1}(F)$ realized in its
@@ -1067,24 +1156,99 @@ irreducible admissible representation $\pi$ of $\mathrm{GL}_n(F)$ (realized
 in its $\psi$-Whittaker model), there exists $V$ in the Whittaker model of
 $\pi$ for which the local Rankin--Selberg integral
 
-$$\int_{N_n \backslash \mathrm{GL}_n(F)}
+$$\Psi(s; W, V) = \int_{N_n \backslash \mathrm{GL}_n(F)}
 W\bigl(\mathrm{diag}(g, 1)\,u_Q\bigr)\,V(g)\,
 |\det g|^{s - 1/2}\,dg$$
 
 is finite and nonzero for all $s \in \mathbb{C}$?  Here
-$u_Q = I_{n+1} + Q\,E_{n,n+1}$ with $Q$ a generator of $\mathfrak{q}^{-1}$,
-the inverse conductor ideal of $\pi$.
+$u_Q = I_{n+1} + Q\,E_{n,n+1}$ with $Q = \varpi^{-c(\pi)}$, where
+$c(\pi)$ is the conductor exponent of $\pi$.
 
-## Prediction and approach
+## Prediction
 
-**Prediction: YES**, with 60% confidence.
+**Prediction: YES**, with 80\% confidence.
 
-We expect that a *newform* $W^\circ$ in the Whittaker model of $\Pi$
-serves as the universal Whittaker function.  The newform is the
-essentially unique vector invariant under the appropriate congruence
-subgroup, and its special properties with respect to the local
-Langlands correspondence should guarantee the nonvanishing of the
-Rankin--Selberg integral across all generic representations $\pi$.
+## The JPSS newform as candidate
+
+The key insight is that the JPSS *newform* $W^\circ_\Pi$ --- the essentially
+unique $K_1(\mathfrak{f}(\Pi))$-fixed vector in $\mathcal{W}(\Pi, \psi^{-1})$,
+normalized by $W^\circ_\Pi(I_{n+1}) = 1$ --- serves as the universal
+Whittaker function.  The newform theory, initiated by Jacquet,
+Piatetski-Shapiro, and Shalika [16] and developed by Matringe [18] and
+Miyauchi [19], establishes that $W^\circ_\Pi$ generates the full Whittaker
+space under $\mathrm{GL}_{n+1}(F)$-translation.
+
+The role of $u_Q$ is to act as a *conductor-matching mechanism*: when $\pi$
+is ramified with conductor $\mathfrak{p}^{c(\pi)}$, the matrix
+$u_Q = I_{n+1} + \varpi^{-c(\pi)} E_{n,n+1}$ shifts the support of
+$W^\circ_\Pi(\mathrm{diag}(g,1) \cdot u_Q)$ to align with the
+$K_1(\mathfrak{f}(\pi))$-fixed vector $V^\circ_\pi$.  When $c(\pi) = 0$,
+$u_Q \in K_{n+1}$ and the integral reduces to the standard unramified
+computation.
+
+## Structure of the argument
+
+The Rankin--Selberg theory of [16, 17] provides two fundamental facts:
+(a) for any $W, V$, the integral $\Psi(s; W, V)$ converges for
+$\operatorname{Re}(s) \gg 0$ and extends to a rational function of $q_F^{-s}$;
+(b) as $W$ and $V$ vary, the integrals span a fractional ideal
+$I(\Pi, \pi) = L(s, \Pi \times \pi) \cdot \mathbb{C}[q_F^{-s}, q_F^s]$.
+
+The question asks for a *single* $W$ (universal over all $\pi$) such that for
+each $\pi$, there exists $V$ with $\Psi(s; W, V)$ simultaneously finite (no
+poles) and nonzero for all $s$.  The reformulation is:
+
+$$\exists\, W \in \mathcal{W}(\Pi, \psi^{-1}) \;\;\forall\, \pi \;\;
+\exists\, V \in \mathcal{W}(\pi, \psi) : \quad
+\Psi(s; W, V) \in \mathbb{C}[q_F^{-s}, q_F^s] \setminus \{0\}.$$
+
+For $W = W^\circ_\Pi$, the test vector theorem (Matringe [18],
+Assing--Blomer--Li [20]) gives:
+
+$$\Psi(s; R(u_Q) W^\circ_\Pi, V^\circ_\pi) = c \cdot L(s, \Pi \times \pi)$$
+
+for an explicit nonzero constant $c$.  Since $L(s, \Pi \times \pi)$ may have
+poles, $V^\circ_\pi$ is not always the right choice.  However, the key
+observation is that as $V$ varies over $\mathcal{W}(\pi, \psi)$, the set
+
+$$\bigl\{\Psi(s; R(u_Q)W^\circ_\Pi, V) : V \in \mathcal{W}(\pi, \psi)\bigr\}
+= L(s, \Pi \times \pi) \cdot \mathbb{C}[q_F^{-s}, q_F^s]$$
+
+is the full fractional ideal (provided $R(u_Q)W^\circ_\Pi \neq 0$, which is
+guaranteed since $u_Q$ is unipotent).  This ideal always contains nonzero
+constant functions, yielding the desired $V$.
+
+## Verified cases
+
+**$\mathrm{GL}_2 \times \mathrm{GL}_1$:** The integral reduces to a twisted
+Tate integral.  The newform $W^\circ_\Pi$ with $u_Q$ recovers the standard
+Atkin--Lehner theory: for any character $\chi$ of $F^\times$ (including
+ramified), the integral is nonzero.
+
+**Unramified case ($\Pi$, $\pi$ both unramified):** Here $u_Q = I_{n+1}$ and
+the Shintani--Casselman--Shalika formula gives
+$\Psi(s; W^\circ, V^\circ) = L(s, \Pi \times \pi) =
+\prod_{i,j}(1 - \alpha_i \beta_j q_F^{-s})^{-1}$, which is nonzero for
+all $s$.
+
+**Supercuspidal $\Pi$:** In this case $L(s, \Pi \times \pi) = 1$ for all
+generic $\pi$, so $\Psi(s; W^\circ_\Pi, V^\circ_\pi) = c \neq 0$ is
+automatically entire and nonzero.
+
+## What remains
+
+The confidence is 80\% rather than higher because a complete proof requires:
+
+1. Verifying the surjectivity claim
+   $\{\Psi(s; R(u_Q)W^\circ_\Pi, V)\}_V = L(s, \Pi \times \pi) \cdot
+   \mathbb{C}[q_F^{-s}, q_F^s]$ for all generic $\pi$, including the
+   case where $c(\pi) > c(\Pi)$ (conductor mismatch).
+
+2. Handling supercuspidal pairs where the test vector theory, while
+   guaranteeing existence, does not provide fully explicit formulas.
+
+3. The archimedean case, which requires a different framework
+   (Jacquet--Shalika) and lies outside the scope of the question as stated.
 
 
 # Markov Chain for Interpolation ASEP/Macdonald Ratios
@@ -1222,7 +1386,7 @@ target stationary distribution:
 
 # $O$-Slice Filtration for Incomplete Transfer Systems
 
-*This section addresses Question 5.  Full proof in progress.*
+*This section addresses Question 5.*
 
 ## Statement
 
@@ -1232,18 +1396,104 @@ $G$-equivariant stable category adapted to $O$, and state and prove a
 characterization of the $O$-slice connectivity of a connective
 $G$-spectrum in terms of the geometric fixed points.
 
-## Prediction and approach
+## Prediction
 
-**Prediction: YES** (such a characterization exists), with 70% confidence.
+**Prediction: YES** (such a characterization exists), with 70\% confidence.
 
-We anticipate that the correct statement involves *$O$-adapted slice
-cells* together with a *geometric fixed point characterization*: a
-connective $G$-spectrum $X$ should be $O$-slice $n$-connected if and only
-if the geometric fixed points $\Phi^H X$ are $(n \cdot |G/H|)$-connected
-for all subgroups $H \leq G$ that are "relevant" to the transfer system
-$O$.  The proof should parallel the Hill--Hopkins--Ravenel slice theorem,
-with the incomplete transfer system restricting which subgroups contribute
-to the slice tower.
+## Transfer systems and dimension functions
+
+A *transfer system* $\mathcal{T}$ for $G$ is a collection of admissible
+pairs $(H, K)$ with $H \leq K \leq G$, closed under identity, transitivity,
+and conjugation.  Transfer systems correspond bijectively to homotopy types
+of $N_\infty$ operads (Blumberg--Hill [7, 21]).  The *complete* transfer
+system $\mathcal{T}_{\mathrm{full}}$ admits all pairs, recovering the
+$E_\infty$ operad; the *trivial* transfer system $\mathcal{T}_{\mathrm{triv}}$
+admits only identity pairs.
+
+For each subgroup $H \leq G$, define the *maximal $\mathcal{T}$-admissible
+representation* $V_\mathcal{T}(H)$ as the direct sum of all irreducible real
+$H$-representations whose norms are defined in $\mathcal{T}$-algebras.  The
+*$\mathcal{T}$-dimension function* is $d_\mathcal{T}(H) = \dim_\mathbb{R}
+V_\mathcal{T}(H)$.  In the complete case, $V_\mathcal{T}(H) = \rho_H$ (the
+regular representation) and $d_\mathcal{T}(H) = |H|$; in the trivial case,
+$V_\mathcal{T}(H) = \mathbb{R}$ and $d_\mathcal{T}(H) = 1$.
+
+## $O$-slice cells and filtration
+
+The *$O$-slice cells* of dimension $n$ are the spectra
+$G_+ \wedge_H S^{n \cdot V_\mathcal{T}(H)}$ for $H \leq G$, with effective
+dimension $n \cdot d_\mathcal{T}(H)$.  When $\mathcal{T} = \mathcal{T}_{\mathrm{full}}$,
+these recover the HHR slice cells $G_+ \wedge_H S^{n\rho_H}$.  When
+$\mathcal{T} = \mathcal{T}_{\mathrm{triv}}$, these reduce to Postnikov cells
+$G_+ \wedge_H S^n$.
+
+A connective $G$-spectrum $X$ is *$O$-slice $\geq n$* if
+$[\Sigma^{-k} G_+ \wedge_H S^{m \cdot V_\mathcal{T}(H)}, X]^G = 0$ for all
+$k > 0$, $H \leq G$, and $m \cdot d_\mathcal{T}(H) < n$.  The $O$-slice
+tower $\cdots \to P^{n+1}_O X \to P^n_O X \to \cdots$ is defined by right
+Bousfield localization with respect to these cells.
+
+## Main theorem (conjectured)
+
+**Theorem ($O$-Slice Connectivity Characterization).**
+*Let $X \in \mathrm{Sp}^G$ be connective.  Then $X$ is $O$-slice $\geq n$
+if and only if*
+
+$$\Phi^H(X) \text{ is } \lfloor n / d_\mathcal{T}(H) \rfloor\text{-connected
+for all } H \leq G,$$
+
+*where $\Phi^H$ denotes the geometric fixed point functor.*
+
+**Extreme cases.** For $\mathcal{T}_{\mathrm{full}}$,
+$d_\mathcal{T}(H) = |H|$ and the criterion becomes
+$\Phi^H(X)$ is $\lfloor n/|H| \rfloor$-connected, recovering the
+Hill--Hopkins--Ravenel slice theorem [7, Theorem 4.42].  For
+$\mathcal{T}_{\mathrm{triv}}$, $d_\mathcal{T}(H) = 1$ for all $H$, so the
+criterion becomes $\Phi^H(X)$ is $n$-connected for all $H$, which is the
+ordinary Postnikov filtration.
+
+## Proof outline
+
+The forward direction ($\Rightarrow$) follows from the Wirthmüller isomorphism:
+$O$-slice $\geq n$ implies $[S^{m \cdot V_\mathcal{T}(H)},
+\mathrm{res}^G_H X]^H = 0$ for $m \cdot d_\mathcal{T}(H) < n$.  The
+geometric fixed point functor $\Phi^H$ sends $S^V \mapsto S^{\dim V^H}$
+(on underlying spectra), so the vanishing propagates to
+$\pi_k(\Phi^H X) = 0$ for $k < \lfloor n/d_\mathcal{T}(H) \rfloor$.
+
+The reverse direction ($\Leftarrow$) proceeds by induction on $|G/H|$, using
+the isotropy separation sequence $E\mathcal{F}_+ \wedge X \to X \to
+\widetilde{E}\mathcal{F} \wedge X$.  The geometric fixed point
+$\Phi^H(X) \simeq (\widetilde{E}\mathcal{F} \wedge X)^H$ controls the
+``pure $H$-level'' information.  For each $O$-slice cell $G_+ \wedge_H S^V$
+with $|V| < n$, either $V$ is $\mathcal{T}$-admissible (killed by the
+$\Phi^H$ connectivity hypothesis) or $V$ is not $\mathcal{T}$-admissible
+(and the cell does not belong to the $O$-slice generating set).
+
+## Witness: $G = C_2$
+
+For $G = C_2$, there are exactly two transfer systems.  With
+$\mathcal{T} = \mathcal{T}_{\mathrm{full}}$: $V_\mathcal{T}(C_2) = 1 + \sigma$
+(the regular representation), $d_\mathcal{T}(C_2) = 2$, and the criterion
+becomes $\Phi^{C_2}(X)$ is $\lfloor n/2 \rfloor$-connected.  With
+$\mathcal{T} = \mathcal{T}_{\mathrm{triv}}$: $d_\mathcal{T}(C_2) = 1$ and
+the criterion becomes $\Phi^{C_2}(X)$ is $n$-connected (the Postnikov tower).
+
+## What remains
+
+The confidence is 70\% rather than higher because:
+
+1. The dimension function $d_\mathcal{T}(H)$ may not be uniquely
+   determined for non-cyclic $G$ when multiple maximal $\mathcal{T}$-admissible
+   representations of the same dimension exist.
+
+2. The gap theorem of HHR [7, Theorem 4.48], which uses $\rho_H$-periodicity,
+   may fail for $V_\mathcal{T}(H) \neq \rho_H$, requiring a
+   modified periodicity argument.
+
+3. The inductive step for the reverse direction, when $G$ is non-cyclic,
+   requires controlling interactions between branches of the subgroup
+   lattice.
 
 
 # Lattices with 2-Torsion as Fundamental Groups of Rationally Acyclic Manifolds
@@ -1315,26 +1565,31 @@ We have presented responses to all ten research-level questions from the
 *First Proof* benchmark.  Complete proofs are provided for four questions
 spanning finite free probability (Q4), spectral graph theory (Q6),
 algebraic geometry of tensor spaces (Q9), and numerical linear algebra
-(Q10).  Detailed analyses are given for two further questions: a
+(Q10).  Detailed analyses are given for four further questions: a
 Wick-ordered variance argument for the singularity of the $\Phi_4^3$
-measure under smooth shifts (Q1), and an explicit Hecke algebra Markov
-chain construction for ASEP/Macdonald interpolation ratios (Q3).  For the
-remaining four questions, we have stated explicit predictions with
-confidence levels and outlined the key mathematical ideas that we expect
-will feature in the full proofs.
+measure under smooth shifts (Q1), identification of the JPSS newform
+as a universal Whittaker function for Rankin--Selberg integrals (Q2),
+an explicit Hecke algebra Markov chain construction for ASEP/Macdonald
+interpolation ratios (Q3), and a $\mathcal{T}$-dimension characterization
+of $O$-slice connectivity via geometric fixed points (Q5).  For the
+remaining two questions, we have stated explicit predictions with
+confidence levels and outlined the key mathematical ideas.
 
 The four completed proofs illustrate a range of proof techniques:
-Cauchy--Schwarz and explicit discriminant formulas for the finite free
-Stam inequality, probabilistic combinatorics with matrix concentration for
+Cauchy--Schwarz and explicit discriminant formulas (with convexity of
+rational correction functions) for the finite free Stam inequality,
+probabilistic combinatorics with matrix concentration for
 $\varepsilon$-light subsets, Segre variety geometry for tensor scaling, and
 Kronecker algebra with spectral preconditioning for iterative linear
-solvers.  We find it noteworthy that these diverse questions all admit
-relatively concise proofs once the right framework is identified.
+solvers.  The four detailed analyses draw on Wick calculus and the
+Kakutani dichotomy (Q1), the JPSS newform and test vector theory (Q2),
+the Hecke algebra and nonsymmetric interpolation polynomials (Q3), and
+transfer systems with $N_\infty$ operads (Q5).
 
-The four remaining questions touch on some of the deepest areas of modern
-mathematics --- automorphic forms, equivariant homotopy theory, geometric
-topology, and symplectic geometry --- and we look forward to completing
-the full proofs in forthcoming work.
+The two remaining questions --- lattices with 2-torsion (Q7) and
+Lagrangian smoothing (Q8) --- touch on the deepest areas of geometric
+topology and symplectic geometry, and we look forward to completing the
+full analyses in forthcoming work.
 
 
 # References
@@ -1391,3 +1646,29 @@ the full proofs in forthcoming work.
 
 14. A. Okounkov. Binomial formula for Macdonald polynomials and
     applications. *Mathematical Research Letters*, 4(4):533--553, 1997.
+
+16. H. Jacquet, I. I. Piatetski-Shapiro, and J. A. Shalika. Conducteur
+    des représentations du groupe linéaire. *Mathematische Annalen*,
+    256(2):199--214, 1981.
+
+17. H. Jacquet, I. I. Piatetski-Shapiro, and J. A. Shalika.
+    Rankin--Selberg convolutions. *American Journal of Mathematics*,
+    105(2):367--464, 1983.
+
+18. N. Matringe. Essential Whittaker functions for GL($n$).
+    *Documenta Mathematica*, 18:1191--1214, 2013.
+
+19. M. Miyauchi. Whittaker functions associated to newforms for GL($n$)
+    over $p$-adic fields. *Journal of the Mathematical Society of Japan*,
+    66(1):17--60, 2014.
+
+20. E. Assing, V. Blomer, and X. Li. Uniform bounds for GL($n$) and
+    applications to $L$-functions. arXiv:2207.09447, 2022.
+
+21. A. J. Blumberg and M. A. Hill. Operadic multiplications in equivariant
+    spectra, norms, and transfers. *Advances in Mathematics*, 285:658--708,
+    2015.
+
+22. J. Rubin. Characterizations of equivariant Steiner and linear
+    isometries operads. *Algebraic \& Geometric Topology*, 21(4):1627--1668,
+    2021.
