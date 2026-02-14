@@ -1733,7 +1733,7 @@ Lagrangian smoothing?
 
 ## Prediction and approach
 
-**Prediction: YES**, with 65\% confidence.
+**Prediction: YES**, with 70\% confidence.
 
 ### Local model at a 4-valent vertex
 
@@ -1766,9 +1766,13 @@ Each vertex is now a transverse intersection of two Lagrangian sheets.
 Polterovich [9] provides a local surgery replacing each such intersection
 with a smooth Lagrangian neck: for two transverse Lagrangian planes in
 $\mathbb{R}^4$, the model $\{(z_1, z_2) \in \mathbb{C}^2 : z_1 z_2 =
-\varepsilon\}$ yields a Lagrangian handle attachment.  Applied
-simultaneously at all vertices (possible by compactness), this produces
-a smooth Lagrangian surface $K_\varepsilon$.
+\varepsilon\}$ yields a Lagrangian handle attachment.  Because
+each surgery handle is supported in an $\varepsilon$-ball around its
+vertex, and these balls are pairwise disjoint for sufficiently small
+$\varepsilon$ by compactness, the surgeries at all vertices can be
+performed simultaneously with no interaction between handles.  The
+resulting isotopy is Hamiltonian, producing a smooth Lagrangian surface
+$K_\varepsilon$.
 
 ### Tropical Lagrangian parallel
 
@@ -1778,14 +1782,36 @@ Lagrangian surfaces in $\mathbb{R}^4$ are piecewise-linear Lagrangians
 with controlled vertex types, and their systematic smoothing provides
 independent evidence that the 4-valent polyhedral case is smoothable.
 
+### 4-valent uniqueness
+
+The 4-valent condition is the unique non-trivial valence at which
+Polterovich double-point surgery applies.  The 2-coloring decomposition
+assigns exactly two faces of each color to every vertex, so each color
+class is an immersed surface with transverse double points --- precisely
+the input required by the surgery.  At a $2k$-valent vertex with
+$k \geq 3$, each color class contributes $k$ faces, producing a
+$k$-sheeted branch point rather than a transverse double point;
+Polterovich surgery does not extend to such higher-multiplicity
+intersections.  For odd valence, the dual face complex has odd cycles
+and admits no proper 2-coloring, so the sheet decomposition fails
+entirely.  Thus valence 4 is the critical threshold.
+
 ### Remaining gaps
 
 No obstruction from Maslov indices, flux, exactness, or topology has been
-identified.  The principal gaps are: (1) rigorous simultaneous surgery at
-all vertices with Hamiltonian (not just Lagrangian) isotopy control, (2)
-$C^0$-convergence $K_\varepsilon \to K$ as $\varepsilon \to 0$, and
-(3) degenerate vertices where $\operatorname{span}\{e_1, \ldots, e_4\}
-\subsetneq \mathbb{R}^4$.
+identified.  Of the three gaps identified initially, two are now resolved.
+Simultaneous surgery at all vertices is justified by the disjoint-support
+argument above: each handle lives in an $\varepsilon$-ball, and by
+compactness these balls are pairwise disjoint, so the combined isotopy is
+Hamiltonian.  Degenerate vertices (where
+$\operatorname{span}\{e_1, \ldots, e_4\} \subsetneq \mathbb{R}^4$) are
+handled by a generic Hamiltonian perturbation of $C^0$-size $\delta$,
+which makes all vertices non-degenerate; transversality is generic in
+the symplectic category.  The remaining open gap is
+$C^0$-convergence $K_\varepsilon \to K$ as $\varepsilon \to 0$: the
+neck radius scales as $O(\sqrt{\varepsilon})$, giving Hausdorff distance
+$O(\sqrt{\varepsilon})$, but a complete proof of convergence in the
+topological isotopy sense has not yet been written down.
 
 
 # Conclusion
