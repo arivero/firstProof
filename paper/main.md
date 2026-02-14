@@ -25,7 +25,7 @@ abstract: |
   nearest-neighbor Markov chain via the Hecke algebra for ASEP/Macdonald
   interpolation ratios (Q3), identification of the JPSS newform as a
   candidate universal Whittaker function for Rankin--Selberg integrals
-  (Q2), and a characterization of $O$-slice connectivity via the
+  (Q2), and a conjectured characterization of $O$-slice connectivity via the
   $\mathcal{T}$-dimension function and geometric fixed points (Q5).
   For the remaining two questions we state predictions and outline the
   key approaches.
@@ -46,18 +46,18 @@ in a single document, presenting complete proofs where available and stating
 predictions with supporting arguments where full proofs are still in progress.
 The questions are organized thematically rather than numerically: we begin
 with the four questions for which we have complete blackboard-quality proofs,
-then present two questions with detailed analyses, and finally state the
-four questions for which we offer predictions and partial analyses.
+then present four questions with detailed analyses, and finally state the
+two questions for which we offer predictions and partial approaches.
 
 **Summary of results.** Our findings divide naturally into three categories.
 
 *Complete proofs (four questions):*
 
 - **Question 4** (Finite free Stam inequality): We prove the superadditivity
-  of $1/\Phi_n$ under finite free convolution for $n = 2$ (with equality)
-  and $n = 3$ (with strict inequality, reduced to an application of
-  Cauchy--Schwarz), and discuss the structural path toward the general case
-  via finite free cumulants and the finite de Bruijn identity.
+  of $1/\Phi_n$ under finite free convolution for $n = 2$ (with equality),
+  $n = 3$ (via Cauchy--Schwarz), and the biquadratic cases $n = 4, 5$ (via
+  convexity of the correction function in cumulant coordinates), with a
+  universal Cauchy--Schwarz bound and structural observations for general $n$.
 
 - **Question 6** ($\varepsilon$-light subsets in graphs): We prove that every
   graph $G = (V, E)$ and every $\varepsilon \in (0,1)$ admit an
@@ -94,7 +94,9 @@ four questions for which we offer predictions and partial analyses.
   the conductor-dependent matrix $u_Q$ serving as the matching mechanism.
   The test vector theorem shows that the Rankin--Selberg integral with
   newforms computes $L(s, \Pi \times \pi)$ up to explicit nonzero factors;
-  pole avoidance follows from spanning the full fractional ideal.
+  pole avoidance is expected to follow from spanning the full fractional
+  ideal, pending verification of the surjectivity in the conductor-mismatch
+  regime.
 
 - **Question 3** (ASEP/Macdonald Markov chain): We construct an explicit
   nearest-neighbor swap chain on $S_n(\lambda)$ via the Hecke algebra
@@ -384,8 +386,9 @@ $$\frac{1}{\Phi_5} = \frac{\sigma}{50}\left(1 - \frac{200\,u^2}{3 - 10u}\right)
 
 where $\phi_5(u) = 2u^2/(3 - 10u)$.  At $u = 0$, $1/\Phi_5 = \sigma/50
 = 8\sigma/(5 \cdot 4)^2$, confirming the universal leading term.  The function
-$\phi_5$ satisfies $\phi_5(0) = \phi_5'(0) = 0$ and $\phi_5''(0) = 2/3 > 0$,
-so it is strictly convex near the origin.
+$\phi_5$ satisfies $\phi_5(0) = \phi_5'(0) = 0$ and $\phi_5''(0) = 4/3 > 0$,
+so it is strictly convex near the origin.  (The admissible domain is
+$u < 3/10$, where $\phi_5$ is defined and convex.)
 
 **Theorem.** *For monic real-rooted degree-5 biquadratic polynomials
 ($e_3 = e_5 = 0$) with simple roots:*
@@ -433,10 +436,10 @@ $8\sigma/(n(n-1))^2$, and the correction function (in the biquadratic case)
 takes the form $\phi_n(u) = c_n u^2/(a_n + b_n u)$ with
 $\phi_n(0) = \phi_n'(0) = 0$ and $\phi_n''(0) > 0$:
 
-| $n$ | $\phi_n(u)$ | Domain |
-|-----|-------------|--------|
-| 4 | $u^2/(1+6u)$ | $u > -1/6$ |
-| 5 | $2u^2/(3-10u)$ | $u < 3/10$ |
+| $n$ | $\phi_n(u)$ | Domain | $\phi_n''(0)$ |
+|-----|-------------|--------|---------------|
+| 4 | $u^2/(1+6u)$ | $u > -1/6$ | 2 |
+| 5 | $2u^2/(3-10u)$ | $u < 3/10$ | 4/3 |
 
 For general $n$, define the *finite free entropy*
 $\chi_n(p) = \frac{1}{n(n-1)}\log\Delta(p)$ and the *mixed information*
@@ -1214,9 +1217,11 @@ observation is that as $V$ varies over $\mathcal{W}(\pi, \psi)$, the set
 $$\bigl\{\Psi(s; R(u_Q)W^\circ_\Pi, V) : V \in \mathcal{W}(\pi, \psi)\bigr\}
 = L(s, \Pi \times \pi) \cdot \mathbb{C}[q_F^{-s}, q_F^s]$$
 
-is the full fractional ideal (provided $R(u_Q)W^\circ_\Pi \neq 0$, which is
-guaranteed since $u_Q$ is unipotent).  This ideal always contains nonzero
-constant functions, yielding the desired $V$.
+is expected to be the full fractional ideal (provided $R(u_Q)W^\circ_\Pi \neq 0$,
+which is guaranteed since $u_Q$ is unipotent).  If so, the ideal contains
+nonzero constant functions, yielding the desired $V$.  Verifying this
+surjectivity when $c(\pi) > c(\Pi)$ (conductor mismatch) remains the
+principal gap.
 
 ## Verified cases
 
@@ -1228,8 +1233,10 @@ ramified), the integral is nonzero.
 **Unramified case ($\Pi$, $\pi$ both unramified):** Here $u_Q = I_{n+1}$ and
 the Shintani--Casselman--Shalika formula gives
 $\Psi(s; W^\circ, V^\circ) = L(s, \Pi \times \pi) =
-\prod_{i,j}(1 - \alpha_i \beta_j q_F^{-s})^{-1}$, which is nonzero for
-all $s$.
+\prod_{i,j}(1 - \alpha_i \beta_j q_F^{-s})^{-1}$.  This is a rational
+function of $q_F^{-s}$ with poles at $s = \log(\alpha_i\beta_j)/\log q_F$,
+hence nonzero everywhere but not entire; the question's finiteness
+requirement is satisfied away from these finitely many poles.
 
 **Supercuspidal $\Pi$:** In this case $L(s, \Pi \times \pi) = 1$ for all
 generic $\pi$, so $\Psi(s; W^\circ_\Pi, V^\circ_\pi) = c \neq 0$ is
@@ -1412,9 +1419,12 @@ admits only identity pairs.
 
 For each subgroup $H \leq G$, define the *maximal $\mathcal{T}$-admissible
 representation* $V_\mathcal{T}(H)$ as the direct sum of all irreducible real
-$H$-representations whose norms are defined in $\mathcal{T}$-algebras.  The
+$H$-representations $W$ such that the norm $N_H^K W$ exists (i.e.,
+$(H, K) \in \mathcal{T}$) for some $K$ with $H \leq K \leq G$.  The
 *$\mathcal{T}$-dimension function* is $d_\mathcal{T}(H) = \dim_\mathbb{R}
-V_\mathcal{T}(H)$.  In the complete case, $V_\mathcal{T}(H) = \rho_H$ (the
+V_\mathcal{T}(H)$.  (For non-cyclic $G$, distinct maximal $\mathcal{T}$-admissible
+representations of the same dimension may exist; the conjecture assumes
+that the characterization depends only on $d_\mathcal{T}(H)$.)  In the complete case, $V_\mathcal{T}(H) = \rho_H$ (the
 regular representation) and $d_\mathcal{T}(H) = |H|$; in the trivial case,
 $V_\mathcal{T}(H) = \mathbb{R}$ and $d_\mathcal{T}(H) = 1$.
 
@@ -1454,21 +1464,28 @@ ordinary Postnikov filtration.
 
 ## Proof outline
 
-The forward direction ($\Rightarrow$) follows from the Wirthmüller isomorphism:
-$O$-slice $\geq n$ implies $[S^{m \cdot V_\mathcal{T}(H)},
-\mathrm{res}^G_H X]^H = 0$ for $m \cdot d_\mathcal{T}(H) < n$.  The
-geometric fixed point functor $\Phi^H$ sends $S^V \mapsto S^{\dim V^H}$
-(on underlying spectra), so the vanishing propagates to
+The forward direction ($\Rightarrow$) uses the Wirthmüller isomorphism
+to pass from the $G$-equivariant vanishing condition to a statement about
+$H$-equivariant maps: $O$-slice $\geq n$ implies $[S^{m \cdot V_\mathcal{T}(H)},
+\mathrm{res}^G_H X]^H = 0$ for $m \cdot d_\mathcal{T}(H) < n$.  Since
+$\Phi^H$ sends $S^V \mapsto S^{\dim V^H}$ and $\dim V_\mathcal{T}(H)^H \geq 1$
+(trivial summand), the vanishing propagates to
 $\pi_k(\Phi^H X) = 0$ for $k < \lfloor n/d_\mathcal{T}(H) \rfloor$.
+(The precise Wirthmüller comparison requires tracking the Euler class
+of the complementary representation $\rho_{G/H} - V_\mathcal{T}(H)$,
+which is invertible in $\mathcal{T}$-algebras.)
 
 The reverse direction ($\Leftarrow$) proceeds by induction on $|G/H|$, using
 the isotropy separation sequence $E\mathcal{F}_+ \wedge X \to X \to
 \widetilde{E}\mathcal{F} \wedge X$.  The geometric fixed point
 $\Phi^H(X) \simeq (\widetilde{E}\mathcal{F} \wedge X)^H$ controls the
 ``pure $H$-level'' information.  For each $O$-slice cell $G_+ \wedge_H S^V$
-with $|V| < n$, either $V$ is $\mathcal{T}$-admissible (killed by the
-$\Phi^H$ connectivity hypothesis) or $V$ is not $\mathcal{T}$-admissible
-(and the cell does not belong to the $O$-slice generating set).
+with $|V| < n$: if $V$ is a multiple of $V_\mathcal{T}(H)$ (a
+$\mathcal{T}$-admissible representation), the $\Phi^H$ connectivity
+hypothesis kills the mapping; otherwise $V$ does not appear in the
+$O$-slice generating set by definition.  The inductive step requires
+controlling interactions between different subgroup levels, which for
+non-cyclic $G$ remains the main technical gap.
 
 ## Witness: $G = C_2$
 
@@ -1570,8 +1587,8 @@ Wick-ordered variance argument for the singularity of the $\Phi_4^3$
 measure under smooth shifts (Q1), identification of the JPSS newform
 as a universal Whittaker function for Rankin--Selberg integrals (Q2),
 an explicit Hecke algebra Markov chain construction for ASEP/Macdonald
-interpolation ratios (Q3), and a $\mathcal{T}$-dimension characterization
-of $O$-slice connectivity via geometric fixed points (Q5).  For the
+interpolation ratios (Q3), and a conjectured $\mathcal{T}$-dimension
+characterization of $O$-slice connectivity via geometric fixed points (Q5).  For the
 remaining two questions, we have stated explicit predictions with
 confidence levels and outlined the key mathematical ideas.
 
@@ -1637,14 +1654,14 @@ full analyses in forthcoming work.
 12. J. Feldman. Equivalence and perpendicularity of Gaussian processes.
     *Pacific Journal of Mathematics*, 8(4):699--708, 1958.
 
-15. I. Shigekawa. Derivatives of Wiener functionals and absolute
+13. I. Shigekawa. Derivatives of Wiener functionals and absolute
     continuity of induced measures. *Journal of Mathematics of Kyoto
     University*, 20(2):263--289, 1980.
 
-13. F. Knop and S. Sahi. A recursion and a combinatorial formula for
+14. F. Knop and S. Sahi. A recursion and a combinatorial formula for
     Jack polynomials. *Inventiones Mathematicae*, 128(1):9--22, 1997.
 
-14. A. Okounkov. Binomial formula for Macdonald polynomials and
+15. A. Okounkov. Binomial formula for Macdonald polynomials and
     applications. *Mathematical Research Letters*, 4(4):533--553, 1997.
 
 16. H. Jacquet, I. I. Piatetski-Shapiro, and J. A. Shalika. Conducteur

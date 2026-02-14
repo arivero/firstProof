@@ -10,8 +10,8 @@
 |-------|-------|-------|
 | Content (`Cnn`) | 4 | C01, C02, C03, C04 |
 | Bibliography (`Bnn`) | 0 | — |
-| Study (`Snn`) | 9 | S01, S02, S03, S04, S04c, S05, S06, S09, S10 |
-| Quality (`Qnn`) | 2 | Q01, Q02 |
+| Study (`Snn`) | 10 | S01, S02, S03, S04, S04c, S05, S06, S06b, S09, S10 |
+| Quality (`Qnn`) | 3 | Q01, Q02, Q03 |
 | Discovery triage (`Dnn`) | 11 | D00–D10 (all) |
 | Discovery explore (`DXnn`) | 0 | — |
 | Publication (`Pnn`) | 0 | — |
@@ -24,7 +24,7 @@
 
 ## Queued
 
-(C04 complete. Next: Q03 referee pass, then deeper S-cycles for Q4 general-n, Q6 universal constant, Q7/Q8.)
+(Q03 and S06b complete. Next: S04d Q4 general-n computation, then S-cycles for Q7/Q8.)
 
 ## Answer Predictions Summary
 
@@ -47,17 +47,15 @@
 |------|----------|---------|
 | 0 | Q2 | Universal Whittaker (promoted C04) |
 | 1 | Q4 | Finite free Stam, n=2,3,4,5 proofs + Route B ruling-out |
-| 2 | Q9 | Rank-1 tensor scaling (promoted) |
-| 3 | Q6 | ε-light vertex sampling proof (promoted) |
+| 2 | Q4 | General-n biquadratic Route A (n=6 cumulants) |
+| 3 | Q6 | Universal constant investigation (S06b) |
 | 4 | Q3 | ASEP/Macdonald Markov chain (promoted) |
 | 5 | Q1 | Φ⁴₃ measure singularity (promoted) |
 | 6 | Q5 | O-slice filtration (promoted C04) |
 
 ## Next Action
 
-C04 complete. Manuscript: 1674 lines, 4 proofs + 4 detailed analyses + 2 predictions.
-Proofs: Q4 (n=2,3,4-biquad,5-biquad), Q6, Q9, Q10.
-Analyses: Q1 (singularity), Q2 (Whittaker), Q3 (Hecke chain), Q5 (O-slice).
-Predictions: Q7 (NO, 70%), Q8 (YES, 60%).
-Next: Q03 referee pass on C04. Then deepen Q4 general-n (Route A), Q6 universal constant.
-Slots 0,2-6 now promoted; slot 1 (Q4) still active.
+Q03 referee pass complete (1691 lines). S06b Q6 universal constant: all probabilistic routes blocked
+by eigenvector localization; BSS-style deterministic route is open.
+Next: finish S04d (n=6 φ computation), then S-cycles for Q7, Q8.
+Active slots: 1 (Q4 proofs), 2 (Q4 Route A), 3 (Q6 universal).

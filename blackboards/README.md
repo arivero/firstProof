@@ -50,13 +50,13 @@ active exploration, not archival memory (that's what notebooks and papers are fo
 ## Slot Index (update when overwriting)
 | Slot | Topic | Status |
 |------|-------|--------|
-| 0 | Q2: Universal Whittaker function (Rankin-Selberg) | Active (S02) |
+| 0 | Q2: Universal Whittaker function (Rankin-Selberg) | Promoted (C04) |
 | 1 | Q4: Finite free Stam inequality | Active (S04) |
-| 2 | Q9: Rank-1 tensor scaling polynomial characterization | Promoted (C01) |
-| 3 | Q6: ε-light subsets via vertex sampling | Promoted (C01) |
+| 2 | Q4: General-n biquadratic Route A (n=6 cumulants, pattern) | Active (S04d) |
+| 3 | Q6: Universal constant investigation (7 routes, BSS open) | Active (S06b) |
 | 4 | Q3: ASEP/Macdonald Markov chain (n=3, Hecke approach) | Promoted (C03) |
 | 5 | Q1: Phi^4_3 measure singularity | Promoted (C03) |
-| 6 | Q5: O-slice filtration for incomplete transfer systems | Active (S05) |
+| 6 | Q5: O-slice filtration for incomplete transfer systems | Promoted (C04) |
 
 ## Before Choosing Next Task: Read All Blackboards
 **When deciding what to work on next**, read the **contents** of all blackboards (not just the index).
