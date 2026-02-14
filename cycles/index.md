@@ -8,7 +8,7 @@
 
 | Track | Count | Range |
 |-------|-------|-------|
-| Content (`Cnn`) | 3 | C01, C02, C03 |
+| Content (`Cnn`) | 4 | C01, C02, C03, C04 |
 | Bibliography (`Bnn`) | 0 | — |
 | Study (`Snn`) | 9 | S01, S02, S03, S04, S04c, S05, S06, S09, S10 |
 | Quality (`Qnn`) | 2 | Q01, Q02 |
@@ -24,7 +24,7 @@
 
 ## Queued
 
-(All D-cycles complete. Next phase: C04 promotion wave for Q2/Q5, then deeper S-cycles.)
+(C04 complete. Next: Q03 referee pass, then deeper S-cycles for Q4 general-n, Q6 universal constant, Q7/Q8.)
 
 ## Answer Predictions Summary
 
@@ -45,16 +45,19 @@
 
 | Slot | Question | Content |
 |------|----------|---------|
-| 0 | Q2 | Universal Whittaker (JPSS newform, conductor analysis) |
+| 0 | Q2 | Universal Whittaker (promoted C04) |
 | 1 | Q4 | Finite free Stam, n=2,3,4,5 proofs + Route B ruling-out |
 | 2 | Q9 | Rank-1 tensor scaling (promoted) |
 | 3 | Q6 | ε-light vertex sampling proof (promoted) |
 | 4 | Q3 | ASEP/Macdonald Markov chain (promoted) |
 | 5 | Q1 | Φ⁴₃ measure singularity (promoted) |
-| 6 | Q5 | O-slice filtration (transfer systems, dimension function) |
+| 6 | Q5 | O-slice filtration (promoted C04) |
 
 ## Next Action
 
-S02, S05, S04c complete. Blackboards 0, 1, 6 updated.
-Q2 prediction raised to 80%. Q4 now has n=5 biquadratic proof + Route B ruled out.
-Next: C04 promotion wave (Q2, Q5 into manuscript). Then deepen Q4 general-n (Route A), Q6 universal constant.
+C04 complete. Manuscript: 1674 lines, 4 proofs + 4 detailed analyses + 2 predictions.
+Proofs: Q4 (n=2,3,4-biquad,5-biquad), Q6, Q9, Q10.
+Analyses: Q1 (singularity), Q2 (Whittaker), Q3 (Hecke chain), Q5 (O-slice).
+Predictions: Q7 (NO, 70%), Q8 (YES, 60%).
+Next: Q03 referee pass on C04. Then deepen Q4 general-n (Route A), Q6 universal constant.
+Slots 0,2-6 now promoted; slot 1 (Q4) still active.
