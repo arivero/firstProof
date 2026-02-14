@@ -23,8 +23,7 @@ abstract: |
   identification of the JPSS newform as a candidate universal Whittaker
   function with a counterexample at $n = 1$ and a surjectivity argument for
   $n \geq 2$ (Q2), a Hecke algebra Markov chain that succeeds for geometric
-  $x$-sequences but encounters a Kolmogorov cycle obstruction in general
-  (Q3), a conjectured characterization of $O$-slice connectivity via the
+  $x$-sequences but encounters a stationarity failure in general (Q3), a conjectured characterization of $O$-slice connectivity via the
   $\mathcal{T}$-dimension function and geometric fixed points (Q5), and a
   Segre flattening approach to rank-1 tensor scaling that identifies the
   correct framework but encounters a camera-entanglement obstruction in
@@ -47,14 +46,13 @@ of $p$-adic groups, to computational tensor algebra and spectral graph theory.
 The purpose of this survey is to collect our responses to all ten questions
 in a single document, presenting complete proofs where available and stating
 predictions with supporting arguments where full proofs are still in progress.
-The questions are organized thematically rather than numerically: we begin
-with the four questions for which we have complete blackboard-quality proofs,
-then present four questions with detailed analyses, and finally present
-two questions with detailed partial analyses and explicit predictions.
+The questions are organized thematically rather than numerically,
+proceeding from complete proofs through detailed analyses to partial
+analyses with explicit predictions.
 
 **Summary of results.** Our findings divide naturally into three categories.
 
-*Complete proofs (four questions):*
+*Complete proofs (three questions):*
 
 - **Question 4** (Finite free Stam inequality): We prove the superadditivity
   of $1/\Phi_n$ under finite free convolution for $n = 2$ (with equality),
@@ -101,9 +99,11 @@ two questions with detailed partial analyses and explicit predictions.
   $\mathcal{H}_n(t)$, with transition kernel
   $K_i(\mu, s_i\mu) = \frac{1}{1+t}\frac{t - \xi_i}{1 - \xi_i}$
   depending only on the spectral parameter
-  $\xi_i(\mu) = t^{\mu_i - \mu_{i+1}} x_{i+1}/x_i$.  Pairwise detailed
-  balance holds, but the Kolmogorov cycle condition fails for generic
-  $x$-parameters; it succeeds when $x_i$ form a geometric sequence.
+  $\xi_i(\mu) = t^{\mu_i - \mu_{i+1}} x_{i+1}/x_i$.  We show that the
+  Hecke kernel fails to have the target distribution as its stationary
+  measure for generic $x$-parameters (a deeper obstruction than
+  Kolmogorov cycle failure); it succeeds when $x_i$ form a geometric
+  sequence.  Nine alternative approaches have been exhausted.
 
 - **Question 5** ($O$-slice filtration): We introduce $\mathcal{T}$-adapted
   slice cells built from the maximal $\mathcal{T}$-admissible representation
@@ -816,7 +816,7 @@ missing ingredient is the identification of such $G$.
 
 ## Answer to Question 9
 
-**Prediction: YES**, with 40\% confidence (revised down from 75\%).
+**Prediction: Likely NO**, with 60\% confidence (revised down from YES at 75\%).
 
 The extended-tensor flattening minor approach does not yield the desired
 polynomial system: the $Q$-entanglement in the necessity direction means
@@ -1198,7 +1198,9 @@ The contrast with $d = 2$ is instructive.  For $\Phi_4^2$ on $\mathbb{T}^2$,
 $C(x,y) \sim -\log|x-y|$, so $C(x,y)^3 \sim (\log|x-y|)^3$ and the UV
 integral $\int_0^\epsilon r\,(\log r)^3\,dr$ converges.  Barashkov and
 Gubinelli [10] developed a variational/stochastic-control approach whose
-techniques establish $\mu_\psi \sim \mu$ in the $d = 2$ setting.  The qualitative difference is
+techniques establish $\mu_\psi \sim \mu$ in the $d = 2$ setting; Gubinelli
+and Hofmanova [11] subsequently gave a PDE-based construction of the
+$\Phi_4^3$ measure.  The qualitative difference is
 captured by the field dimension: $\dim[\phi] = 0$ in $d = 2$ (logarithmic
 singularity) versus $\dim[\phi] = 1/2$ in $d = 3$ (power-law singularity).
 
@@ -1247,7 +1249,7 @@ The key insight is that the JPSS *newform* $W^\circ_\Pi$ --- the essentially
 unique $K_1(\mathfrak{f}(\Pi))$-fixed vector in $\mathcal{W}(\Pi, \psi^{-1})$,
 normalized by $W^\circ_\Pi(I_{n+1}) = 1$ --- serves as the universal
 Whittaker function.  The newform theory, initiated by Jacquet,
-Piatetski-Shapiro, and Shalika [16] and developed by Matringe [18] and
+Piatetski-Shapiro, and Shalika [16, 17] and developed by Matringe [18] and
 Miyauchi [19], establishes that $W^\circ_\Pi$ generates the full Whittaker
 space under $\mathrm{GL}_{n+1}(F)$-translation.
 
@@ -1364,12 +1366,15 @@ the polynomials $F_\mu^*$ themselves.
 
 ## Prediction
 
-**YES**, with 35\% confidence (revised down from 70\%).  All five salvage
-routes for the Hecke-normalized kernel have been investigated (R-matrix,
-transfer matrix, symmetrizer, Metropolis--Hastings, $q$-deformation) and
-none restores the Kolmogorov cycle condition for generic $x$-parameters.
-The only unexplored direction is a non-reversible chain
-($\pi K = \pi$ without detailed balance).
+**YES**, with 25\% confidence (revised down from 70\%).  All salvage
+routes for the Hecke-normalized kernel have been exhausted ---
+six reversible routes (R-matrix, transfer matrix, symmetrizer,
+Metropolis--Hastings, $q$-deformation, direct non-reversible
+modification) and the non-reversible direction ($\pi K = \pi$ without
+detailed balance).  Moreover, the obstruction is deeper than
+Kolmogorov cycle failure: the Hecke kernel does not even have the
+target distribution $\pi(\mu) \propto F_\mu^*/P_\lambda^*$ as its
+stationary distribution for generic $x$-parameters.
 
 ## Construction via the Hecke algebra
 
@@ -1426,15 +1431,24 @@ $$\frac{w(\mu)}{w(s_i\mu)}
 = \frac{K_i(s_i\mu, \mu)}{K_i(\mu, s_i\mu)}
 = \frac{t\,\xi_i(\mu) - 1}{t - \xi_i(\mu)}.$$
 
-**Kolmogorov cycle obstruction.** Although the Hecke algebra satisfies the
-braid relation $T_i T_{i+1} T_i = T_{i+1} T_i T_{i+1}$, this operator
-identity does *not* imply the Kolmogorov cycle condition for the
-normalized kernel $K_i$.  For the $n = 3$ example below, the product of
-transition-probability ratios around the hexagonal Cayley graph of $S_3$
-is a nontrivial rational function of $(a, b, t)$, not identically 1.
-Consequently, the accumulated weight ratios are path-dependent for generic
-$(x_1, x_2, x_3)$.  However, when $x_2/x_1 = x_3/x_2$ (geometric
-$x$-sequence), the cycle product is identically 1 and the construction
+**Stationarity failure.** The obstruction is deeper than
+reversibility.  The target distribution
+$\pi(\mu) = F_\mu^*/P_\lambda^*$ is a well-defined positive
+function on $S_n(\lambda)$, so the true pairwise ratios
+$R_i^{\mathrm{true}}(\mu) = \pi(\mu)/\pi(s_i\mu)$ satisfy
+the Kolmogorov cycle condition (their product around any cycle
+is 1).  Since the Hecke ratios
+$R_i^{\mathrm{Hecke}}(\mu) = (t\xi_i - 1)/(t - \xi_i)$
+fail this condition for generic $x$-parameters, we conclude
+$R_i^{\mathrm{Hecke}} \neq R_i^{\mathrm{true}}$, and
+therefore $\pi K_i \neq \pi$: the Hecke kernel does *not*
+have $\pi$ as its stationary distribution.
+
+A direct verification confirms this: for $n = 3$,
+$R_1^{\mathrm{true}}((2,1,0))$ depends on $x_3$ (through the
+polynomial $E_{(1,2,0)}(x;t)$), while $R_1^{\mathrm{Hecke}}$
+depends only on $x_2/x_1$ and $t$.  When $x_2/x_1 = x_3/x_2$
+(geometric $x$-sequence), the ratios coincide and the construction
 yields a valid stationary distribution.
 
 ## Explicit example: $n = 3$, $\lambda = (2,1,0)$
@@ -1473,25 +1487,31 @@ which is connected, ensuring irreducibility.
 
 ## What remains
 
-The Hecke-normalized kernel $K_i$ satisfies pairwise detailed balance
-but fails the Kolmogorov cycle condition for generic $x$-parameters,
-meaning the accumulated weight ratios are path-dependent and do not
-define a consistent stationary distribution.  This is the principal
-obstacle to answering Question 3 via this approach.
+The obstruction to answering Question 3 is fundamental: the Hecke kernel
+$K_i$ does not have the target distribution $\pi \propto F_\mu^*/P_\lambda^*$
+as its stationary distribution for generic $x$-parameters. This goes
+beyond the Kolmogorov cycle failure --- the kernel has the wrong
+stationary distribution entirely.
 
-1. **Kolmogorov cycle failure:** for $n = 3$ and $\lambda = (2,1,0)$,
-   the product of transition-probability ratios around the hexagonal
-   Cayley graph is a nontrivial rational function of $(a, b, t)$,
-   equaling 1 only when $a = b$ (geometric $x$-sequence).
+1. **Stationarity failure:** the Hecke pairwise ratios
+   $R_i^{\mathrm{Hecke}} = (t\xi_i - 1)/(t - \xi_i)$ depend only
+   on $x_{i+1}/x_i$ and $t$, while the true ratios
+   $R_i^{\mathrm{true}} = F_\mu^*/F_{s_i\mu}^*$ depend on all
+   $x$-variables.  This mismatch is confirmed by explicit computation
+   for $n = 3$.
 2. **Geometric specialization:** when $x_i = x_1 \cdot r^{i-1}$ (i.e.,
-   $a = b$), the construction does yield a valid Markov chain with the
-   correct stationary distribution.  This is a codimension-1 success.
-3. **Possible salvage routes:** (a) restrict to geometric $x$-sequences;
-   (b) use a different normalization of the Hecke action (e.g., the full
-   symmetrizer or the Yang--Baxter transfer matrix); (c) use ASEP-style
-   $R$-matrix rates instead of the $T_i$-block normalization;
-   (d) explore the $q \neq 1$ deformation, where additional spectral
-   parameters may restore cycle consistency.
+   $a = b$), the ratios coincide and the construction yields a valid
+   Markov chain with the correct stationary distribution.
+3. **Salvage routes exhausted:** Nine approaches have been investigated
+   and all fail for generic $x$: (a--e) five reversible alternatives
+   ($R$-matrix, transfer matrix, symmetrizer, Metropolis--Hastings,
+   $q$-deformation), (f) additive circulation (correction must encode
+   $F_\mu^*$, violating nontriviality), (g) direct non-reversible
+   construction (eigenvector condition $F^* K = F^*$ forces
+   $F^*$-dependence in $K$), (h) lifting/augmentation (projects to
+   the same eigenvector obstruction), (i) non-Hecke nearest-neighbor
+   chains (parameter count shows generically no free parameters after
+   imposing stationarity).
 4. **Positivity region:** even when $a = b$, the parameter region where
    all $K_i(\mu, \mu') \in [0,1]$ must be identified.
 
@@ -1894,7 +1914,8 @@ JPSS newform as a candidate universal Whittaker function for Rankin--Selberg
 integrals, with a counterexample at $n = 1$ and a surjectivity argument for
 $n \geq 2$ (Q2), a Hecke algebra Markov chain construction for
 ASEP/Macdonald interpolation ratios that succeeds for geometric
-$x$-sequences but encounters a Kolmogorov cycle obstruction in general (Q3),
+$x$-sequences but encounters a stationarity failure for generic
+$x$-parameters, with all nine salvage routes exhausted (Q3),
 a $\mathcal{T}$-dimension characterization of $O$-slice connectivity via
 geometric fixed points, with a lattice-theoretic proof that $O$-slice
 filtrations always exist (Q5), and a Segre flattening framework for rank-1
