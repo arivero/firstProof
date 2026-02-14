@@ -10,7 +10,7 @@
 |-------|-------|-------|
 | Content (`Cnn`) | 8 | C01, C02, C03, C04, C05, C06, C07, C08 |
 | Bibliography (`Bnn`) | 0 | — |
-| Study (`Snn`) | 19 | S01–S13, S14, S15, S16 |
+| Study (`Snn`) | 20 | S01–S13, S14, S15, S16, S17 |
 | Quality (`Qnn`) | 6 | Q01, Q02, Q03, Q04, Q05, Q06 |
 | Discovery triage (`Dnn`) | 11 | D00–D10 (all) |
 | Discovery explore (`DXnn`) | 0 | — |
@@ -38,7 +38,7 @@
 | Q6 | ε-light subsets | YES (c exists) | 75% |
 | Q7 | Lattices with 2-torsion | YES for d≥5 (S09: surgery construction); NO for finite groups | 70% |
 | Q8 | Lagrangian smoothing | YES (S12: surgery resolved, 4-valent uniqueness) | 70% |
-| Q9 | Rank-1 tensor scaling | YES (Q-entanglement gap in necessity; open) | 55% |
+| Q9 | Rank-1 tensor scaling | Likely NO (degree bound obstacle; unbounded-degree eqs exist) | 40% |
 | Q10 | PCG for RKHS CP | YES (algorithm given) | 95% |
 
 ## Blackboard Allocation
@@ -55,8 +55,8 @@
 
 ## Next Action
 
-S16: all Q3 salvage routes fail (35%). Q06: Q9 necessity proof has Q-entanglement gap (55%).
-  Q1 intro hedged (Feldman-Hajek analogy). Three proofs (Q4, Q6, Q10), five analyses, two predictions.
-Next candidates: S17 Q9 elimination-theory approach, Q6 BSS route, or C09 promote latest findings.
-Active slots: 0 (Q2 S15), 1 (Q4 proofs), 2 (Q4 n=6,7), 3 (Q6), 4 (Q7 S09), 5 (Q8 S12), 6 (Q5 S11).
-Slot 7: Q3 salvage analysis (S16).
+S17: elimination theory confirms equations exist but likely growing degree. Q9 → 40% (probably NO).
+  Paper: 3 proofs (Q4,Q6,Q10), 5 analyses (Q1,Q2,Q3,Q5,Q9), 2 predictions (Q7,Q8).
+Next: Q6 BSS route, Q3 non-reversible chain, or quality passes.
+Active slots: 0 (Q2 S15), 1 (Q4), 2 (Q4 n=6,7), 3 (Q6), 4 (Q7), 5 (Q8), 6 (Q5).
+Slot 7: Q9 elimination theory (S17).

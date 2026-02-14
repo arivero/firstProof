@@ -706,7 +706,7 @@ A^{(\delta)}_{\ell,:}
 \qquad i, j, k, \ell \in \{1, 2, 3\},$$
 
 where $A^{(\alpha)}_{i,:}$ denotes the $i$-th row of $A^{(\alpha)}$ and the
-semicolons denote vertical concatenation into a $4 \times 4$ matrix.
+colons denote full rows, vertically concatenated into a $4 \times 4$ matrix.
 
 Given a scaling tensor
 $\Lambda = (\lambda_{\alpha\beta\gamma\delta})$, define the scaled tensor
@@ -816,34 +816,41 @@ missing ingredient is the identification of such $G$.
 
 ## Answer to Question 9
 
-**Prediction: YES**, with 55\% confidence (revised down from 75\%).
+**Prediction: YES**, with 40\% confidence (revised down from 75\%).
 
 The extended-tensor flattening minor approach does not yield the desired
 polynomial system: the $Q$-entanglement in the necessity direction means
-the $F^{(m)}$ equations are not satisfied by all rank-1 scalings.  The
-question of whether a camera-free polynomial characterization of rank-1
-scaling exists remains open.
+the $F^{(m)}$ equations are not satisfied by all rank-1 scalings.
 
 **What the approach does establish:**
 
-1. The degree-2 framework is natural: if a camera-free system exists, the
-   Segre variety's characterization by $2 \times 2$ minors suggests
-   degree $2$ suffices.
+1. **Rank-1 of $\Lambda$ is well-defined from $T$:** camera recovery from
+   $T$ is generically unique up to projective equivalence and per-camera
+   scaling, both of which preserve the rank-1 property.  So the question
+   is meaningful.
 
-2. The dimension count is correct: the Segre variety
-   $\operatorname{Seg}(\mathbb{R}^n \otimes \mathbb{R}^n \otimes
-   \mathbb{R}^n \otimes \mathbb{R}^n)$ has codimension $n^4 - 4n + 3$,
-   giving a lower bound on the number of independent equations.
+2. **Polynomial equations exist** (without degree bound): by Chevalley's
+   theorem, the rank-1 image is constructible, and its Zariski closure is
+   a variety.  Elimination theory produces defining polynomials, but
+   standard degree bounds (e.g., effective Nullstellensatz) grow at least
+   polynomially in the $12n$ camera parameters.
 
-3. The fundamental obstacle is that $T = \Lambda \odot Q$ entangles the
-   scaling tensor $\Lambda$ with the camera-dependent quadrifocal tensor
-   $Q$, and the rank-1 locus of $\Lambda$ maps to a camera-dependent
-   variety in $T$-space.
+3. **All degree-2 approaches fail:** the Segre flattening minors in
+   $\Lambda$-space translate to degree-2 equations in $T$ that involve
+   $Q$-factors from four distinct camera quadruples.  These $Q$-factors
+   cannot be eliminated at degree 2.  Cross-ratio and double-ratio
+   constructions are $\Lambda$-invariant, carrying no information about
+   $\Lambda$'s rank.
 
-**Possible resolution routes:** (a) higher-degree invariants constructed
-from elimination theory; (b) cross-ratio constructions using multiple
-quadruples to cancel $Q$-dependence; (c) a proof that the answer is NO,
-by showing the image variety is essentially camera-dependent.
+4. The **bounded-degree condition** (condition (ii) of the question)
+   appears to be the principal obstacle.  A degree-$d$ polynomial in $T$
+   that vanishes on the rank-1 locus for all generic cameras must satisfy
+   $p(\Lambda \odot Q(A)) \in I(\operatorname{Seg})$ for all generic $A$,
+   and this becomes increasingly restrictive as $n$ grows.
+
+**Assessment:** Unbounded-degree equations exist; bounded-degree equations
+likely do not.  The question as stated (requiring degrees bounded
+independently of $n$) probably has answer **NO**.
 
 
 # Preconditioned Conjugate Gradient for RKHS-Constrained CP Decomposition
@@ -1190,8 +1197,8 @@ and assumes no miraculous cancellations from lower-order contributions.
 The contrast with $d = 2$ is instructive.  For $\Phi_4^2$ on $\mathbb{T}^2$,
 $C(x,y) \sim -\log|x-y|$, so $C(x,y)^3 \sim (\log|x-y|)^3$ and the UV
 integral $\int_0^\epsilon r\,(\log r)^3\,dr$ converges.  Barashkov and
-Gubinelli [10] proved $\mu_\psi \sim \mu$ in that setting via a
-variational/stochastic-control approach.  The qualitative difference is
+Gubinelli [10] developed a variational/stochastic-control approach whose
+techniques establish $\mu_\psi \sim \mu$ in the $d = 2$ setting.  The qualitative difference is
 captured by the field dimension: $\dim[\phi] = 0$ in $d = 2$ (logarithmic
 singularity) versus $\dim[\phi] = 1/2$ in $d = 3$ (power-law singularity).
 

@@ -42,7 +42,7 @@ Default to:
 | Q06 | ε-light subsets in graphs | Spectral Graph Theory | 4 | **Proved for c(d_max)**; universal c: probabilistic routes blocked, BSS route open |
 | Q07 | Lattices with 2-torsion as π₁ of rationally acyclic manifolds | Geometric Topology | 9 | **S09 deepening**: PD obstruction (finite NO); equivariant surgery (d≥5 YES). YES 70% |
 | Q08 | Lagrangian smoothing of 4-valent polyhedral surfaces | Symplectic Geometry | 10 | **S12 deepening**: surgery gap resolved, 4-valent uniqueness, degenerate perturbation. YES 70% |
-| Q09 | Polynomial characterization of rank-1 tensor scaling | Algebraic Geometry / Tensor Analysis | 3 | **Q06**: necessity gap (Q-entanglement); framework correct, proof incomplete. 55% YES |
+| Q09 | Polynomial characterization of rank-1 tensor scaling | Algebraic Geometry / Tensor Analysis | 3 | **S17**: likely NO — bounded-degree eqs don't exist; unbounded-degree do. 40% YES |
 | Q10 | Preconditioned CG for RKHS-constrained CP decomposition | Numerical Linear Algebra | 1 | **Solved** (manuscript) |
 
 Priority: 1 = highest tractability for AI-assisted proof, 10 = lowest.
