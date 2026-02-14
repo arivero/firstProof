@@ -406,6 +406,26 @@ $t^2$, $(1-t)^2$, $2t(1-t)$.  By convexity of $\phi_5$ and $\phi_5(0) = 0$,
 $\phi_5(u_r) \leq t^2 \phi_5(u) + (1-t)^2 \phi_5(v) \leq t\,\phi_5(u) +
 (1-t)\,\phi_5(v)$.  $\square$
 
+## Explicit correction for $n = 6$ (biquadratic, $\kappa_6 = 0$)
+
+For $n = 6$, the biquadratic polynomial $p(x) = x^6 - \sigma x^4 + e_4 x^2 - e_6$
+has three independent parameters $(\sigma, e_4, e_6)$.  The additive cumulants are
+$\kappa_4 = e_4 - \sigma^2/5$ and $\kappa_6 = e_6 - \sigma e_4/15 + 2\sigma^3/225$.
+On the surface $\kappa_6 = 0$, with $u = \kappa_4/\sigma^2$:
+
+$$\frac{1}{\Phi_6} = \frac{2\sigma}{225}\cdot
+\frac{(15u+1)(5625u^3+450u^2+60u-8)}{5625u^4+3375u^3+750u^2-60u-8},$$
+
+giving $\phi_6(u) = u^2(525u^2+60u+4)/[3(8+60u-750u^2-3375u^3-5625u^4)]$.
+At $u = 0$, $1/\Phi_6 = 2\sigma/225 = 8\sigma/(6 \cdot 5)^2$, confirming
+the universal leading term.  The Taylor expansion $\phi_6(u) = u^2/6 + O(u^3)$
+gives $\phi_6''(0) = 1/3$, consistent with $a_6 = 6 = \binom{4}{2}$.
+
+Unlike $n = 4, 5$, $\phi_6$ is a quartic-over-quartic rational function
+(the denominator polynomial is irreducible over $\mathbb{Q}$) rather than
+$u^2/(a + bu)$.  Numerical verification confirms positivity and convexity
+on the admissible domain near $u = 0$.
+
 ## The universal Cauchy--Schwarz bound
 
 The correction functions $\phi_n$ all vanish at the origin because the leading
@@ -425,8 +445,8 @@ $\binom{n}{2}^2 = \bigl(\sum A_i \lambda_i\bigr)^2 \leq
 \bigl(\sum A_i^2\bigr)\bigl(\sum \lambda_i^2\bigr) = \Phi_n \cdot 2\sigma$.
 $\square$
 
-This bound is tight: for $n = 2, 3, 4, 5$ the values
-$2\sigma$, $2\sigma/9$, $\sigma/18$, $\sigma/50$ all equal
+This bound is tight: for $n = 2, 3, 4, 5, 6$ the values
+$2\sigma$, $2\sigma/9$, $\sigma/18$, $\sigma/50$, $2\sigma/225$ all equal
 $8\sigma/(n(n-1))^2$.
 
 ## Structural observations for general $n$
