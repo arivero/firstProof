@@ -34,7 +34,7 @@ abstract: |
 
 # Introduction
 
-The *First Proof* benchmark (arXiv:2602.05192) presents ten research-level
+The *First Proof* benchmark [1] presents ten research-level
 mathematics questions, each arising naturally from the ongoing work of
 distinguished mathematicians.  The questions are designed so that their
 solutions require proofs of roughly five pages or less, yet they span a
@@ -62,10 +62,9 @@ two questions with detailed partial analyses and explicit predictions.
 
 - **Question 6** ($\varepsilon$-light subsets in graphs): We prove that every
   graph $G = (V, E)$ and every $\varepsilon \in (0,1)$ admit an
-  $\varepsilon$-light subset $S$ of size at least $c\varepsilon|V|/2$, via
-  random vertex sampling at rate $p = c\varepsilon$, with concentration
-  established through a vertex-exposure martingale and the matrix Freedman
-  inequality.
+  $\varepsilon$-light subset $S$ of size at least $c\varepsilon|V|/2$, where
+  $c = c(d_{\max})$ depends on the maximum degree, via random vertex sampling
+  at rate $p = c\varepsilon$ and the matrix Freedman inequality [4].
 
 - **Question 9** (Polynomial characterization of rank-1 tensor scaling): We
   answer YES: a camera-free polynomial map $F$ exists, with each coordinate
@@ -118,8 +117,8 @@ two questions with detailed partial analyses and explicit predictions.
 
 | Question | Topic | Prediction | Confidence |
 |----------|-------|------------|------------|
-| Q7 | Lattices with 2-torsion as $\pi_1$ | NO | 70% |
-| Q8 | Lagrangian smoothing of 4-valent surfaces | YES | 60% |
+| Q7 | Lattices with 2-torsion as $\pi_1$ | NO | 55% |
+| Q8 | Lagrangian smoothing of 4-valent surfaces | YES | 65% |
 
 
 # Superadditivity of $1/\Phi_n$ under Finite Free Convolution
@@ -137,10 +136,10 @@ $(p \boxplus_n q)(x) = \sum_{k=0}^{n} c_k x^{n-k}$ with coefficients
 
 $$c_k = \sum_{i+j=k} \frac{(n-i)!\,(n-j)!}{n!\,(n-k)!}\, a_i\, b_j.$$
 
-This operation, introduced by Marcus, Spielman, and Srivastava, is the
+This operation, introduced by Marcus, Spielman, and Srivastava [2], is the
 finite-dimensional analogue of free additive convolution: as $n \to \infty$
 with appropriate scaling, it converges to Voiculescu's free convolution
-$\boxplus$.
+$\boxplus$ [3].
 
 **Definition (Finite Fisher-type functional).** For a monic polynomial
 $p(x) = \prod_{i=1}^{n}(x - \lambda_i)$ with simple roots, define
@@ -157,10 +156,10 @@ scale-covariant: $\Phi_n(p(x/a)) = a^2 \Phi_n(p)$.  The quantities
 $f_i = \sum_{j \neq i}(\lambda_i - \lambda_j)^{-1}$ satisfy
 $\sum_i f_i = 0$.  In the large-$n$ limit, $\Phi_n(p)/n^3$ converges to
 the discrete free Fisher information $\Phi^*(\mu_p)$, connecting the
-target inequality to the free Cramér--Rao inequality of Voiculescu (1998).
+target inequality to the free Cramér--Rao inequality of Voiculescu [3].
 
-**Target inequality.** For monic real-rooted polynomials $p, q$ of
-degree $n$:
+**Target inequality.** The operation $\boxplus_n$ preserves real-rootedness
+[2, 5].  For monic real-rooted polynomials $p, q$ of degree $n$:
 
 $$\frac{1}{\Phi_n(p \boxplus_n q)} \geq \frac{1}{\Phi_n(p)} + \frac{1}{\Phi_n(q)}.$$
 
@@ -212,8 +211,10 @@ For $k = 2$: $c_2 = a_2 + b_2 + \frac{2!\cdot 2!}{3!\cdot 1!}\,a_1 b_1
 e_1(q) = 0$, we get $c_2 = e_2(p) + e_2(q)$.
 
 For $k = 3$: $c_3 = a_3 + b_3 + \frac{2!\cdot 1!}{3!\cdot 0!}\,(a_2 b_1
-+ a_1 b_2) = e_3(p) + e_3(q) + \frac{1}{3}\,(e_2(p)\,e_1(q) +
-e_1(p)\,e_2(q))$.  Again the cross-terms vanish. $\square$
++ a_1 b_2)$.  Since $a_3 = -e_3(p)$ and $b_3 = -e_3(q)$ in our sign
+convention, and the cross-terms vanish ($e_1 = 0$), we get
+$c_3 = -(e_3(p) + e_3(q))$, so $e_3(r) = -c_3 = e_3(p) + e_3(q)$.
+$\square$
 
 **Explicit formula for $\Phi_3$.** Let $p(x) = x^3 + e_2\,x - e_3$ be a
 centered monic cubic with roots $\alpha, \beta, \gamma$ satisfying
@@ -269,7 +270,7 @@ $$\text{RHS} = \frac{2\sigma_p}{9} - \frac{3\tau_p^2}{2\sigma_p^2}
 + \frac{2\sigma_q}{9} - \frac{3\tau_q^2}{2\sigma_q^2}.$$
 
 The linear terms $(2\sigma/9)$ cancel from both sides, and the inequality
-LHS $\geq$ RHS reduces (after multiplying by $-2/(3)$ and reversing the
+LHS $\geq$ RHS reduces (after multiplying by $-2/3$ and reversing the
 inequality) to
 
 $$\frac{(\tau_p + \tau_q)^2}{(\sigma_p + \sigma_q)^2}
@@ -308,7 +309,7 @@ degree-4 polynomials:
 - $e_4(r) = e_4(p) + e_4(q) + \tfrac{1}{6}\,e_2(p)\,e_2(q)$ (cross-term).
 
 The correct additive quantities are the *finite free cumulants*
-$\kappa_k$, defined via the finite $R$-transform of Marcus--Spielman--Srivastava:
+$\kappa_k$, defined via the finite $R$-transform of [2]:
 $\kappa_2 = e_2$, $\kappa_3 = e_3$,
 $\kappa_4 = e_4 - \tfrac{1}{12}e_2^2$ (correcting for the cross-term).
 
@@ -385,11 +386,11 @@ In cumulant coordinates with $u = \kappa_4/\sigma^2$:
 $$\frac{1}{\Phi_5} = \frac{\sigma}{50}\left(1 - \frac{200\,u^2}{3 - 10u}\right)
 = \frac{\sigma}{50} - 4\sigma \cdot \phi_5(u),$$
 
-where $\phi_5(u) = 2u^2/(3 - 10u)$.  At $u = 0$, $1/\Phi_5 = \sigma/50
+where $\phi_5(u) = u^2/(3 - 10u)$.  At $u = 0$, $1/\Phi_5 = \sigma/50
 = 8\sigma/(5 \cdot 4)^2$, confirming the universal leading term.  The function
-$\phi_5$ satisfies $\phi_5(0) = \phi_5'(0) = 0$ and $\phi_5''(0) = 4/3 > 0$,
-so it is strictly convex near the origin.  (The admissible domain is
-$u < 3/10$, where $\phi_5$ is defined and convex.)
+$\phi_5$ satisfies $\phi_5(0) = \phi_5'(0) = 0$ and
+$\phi_5''(u) = 18/(3 - 10u)^3 > 0$ for all $u < 3/10$,
+so it is strictly convex on the entire admissible domain.
 
 **Theorem.** *For monic real-rooted degree-5 biquadratic polynomials
 ($e_3 = e_5 = 0$) with simple roots:*
@@ -424,7 +425,7 @@ $\binom{n}{2}^2 = \bigl(\sum A_i \lambda_i\bigr)^2 \leq
 $\square$
 
 This bound is tight: for $n = 2, 3, 4, 5$ the values
-$\sigma/2$, $2\sigma/9$, $\sigma/18$, $\sigma/50$ all equal
+$2\sigma$, $2\sigma/9$, $\sigma/18$, $\sigma/50$ all equal
 $8\sigma/(n(n-1))^2$.
 
 ## Structural observations for general $n$
@@ -434,13 +435,13 @@ $1/\Phi_n$ in additive cumulant coordinates $(\kappa_2, \ldots, \kappa_n)$,
 decompose it as a linear (additive) part minus a nonnegative correction,
 and show the correction is subadditive.  The linear part is always
 $8\sigma/(n(n-1))^2$, and the correction function (in the biquadratic case)
-takes the form $\phi_n(u) = c_n u^2/(a_n + b_n u)$ with
-$\phi_n(0) = \phi_n'(0) = 0$ and $\phi_n''(0) > 0$:
+takes the form $\phi_n(u) = u^2/(a_n + b_n u)$ with
+$\phi_n(0) = \phi_n'(0) = 0$ and $\phi_n''(0) = 2/a_n > 0$:
 
 | $n$ | $\phi_n(u)$ | Domain | $\phi_n''(0)$ |
 |-----|-------------|--------|---------------|
 | 4 | $u^2/(1+6u)$ | $u > -1/6$ | 2 |
-| 5 | $2u^2/(3-10u)$ | $u < 3/10$ | 4/3 |
+| 5 | $u^2/(3-10u)$ | $u < 3/10$ | 2/3 |
 
 For general $n$, define the *finite free entropy*
 $\chi_n(p) = \frac{1}{n(n-1)}\log\Delta(p)$ and the *mixed information*
@@ -580,7 +581,7 @@ summing: $\sum_i d_i \cdot p \cdot d_i \leq p \cdot d_{\max} \sum_i d_i
 = p \cdot d_{\max} \cdot 2m$.
 
 **Application of the matrix Freedman inequality.** The matrix Freedman
-inequality (Tropp, 2011) gives
+inequality [4] gives
 
 $$\mathbb{P}\!\left(\lambda_{\max}(M_n - M_0) \geq t\right)
 \leq n \cdot \exp\!\left(-\frac{t^2/2}{\sigma^2 + Rt/3}\right)$$
@@ -648,7 +649,8 @@ sparsification, adapted from edge selection to vertex selection.
 
 ## Setup
 
-This section addresses Question 9.  Let $n \geq 5$ and let
+This section addresses Question 9 (cf.\ [6] for background on multiview
+geometry).  Let $n \geq 5$ and let
 $A^{(1)}, \ldots, A^{(n)} \in \mathbb{R}^{3 \times 4}$ be Zariski-generic
 camera matrices.  For distinct indices
 $\alpha, \beta, \gamma, \delta \in [n]$, define the *quadrifocal tensor*
@@ -1021,7 +1023,7 @@ where $\mu_0$ is the Gaussian free field with covariance
 $C = (-\Delta + m^2)^{-1}$, and
 $V(\phi) = \lambda \int_{\mathbb{T}^3} :\!\phi^4\!:(x)\,dx
  - \delta_m \int_{\mathbb{T}^3} :\!\phi^2\!:(x)\,dx$
-is the Wick-renormalized quartic interaction (Gubinelli--Hofmanova 2021).
+is the Wick-renormalized quartic interaction [10, 11].
 For a smooth, nonzero function $\psi \in C^\infty(\mathbb{T}^3)$, define the
 shifted measure $\mu_\psi(A) := \mu(A - \psi)$.
 
@@ -1114,7 +1116,7 @@ which is impossible by reflection positivity.
 
 ## Expected singularity via the Kakutani dichotomy
 
-For Gaussian measures, the Feldman--Hajek theorem (Feldman 1958) provides
+For Gaussian measures, the Feldman--Hajek theorem [12] provides
 a dichotomy: two Gaussian measures related by a shift are either mutually
 absolutely continuous or mutually singular.  For the interacting
 $\Phi_4^3$ measure, extending this dichotomy rigorously would require
@@ -1134,7 +1136,7 @@ and assumes no miraculous cancellations from lower-order contributions.
 The contrast with $d = 2$ is instructive.  For $\Phi_4^2$ on $\mathbb{T}^2$,
 $C(x,y) \sim -\log|x-y|$, so $C(x,y)^3 \sim (\log|x-y|)^3$ and the UV
 integral $\int_0^\epsilon r\,(\log r)^3\,dr$ converges.  Barashkov and
-Gubinelli (2021) proved $\mu_\psi \sim \mu$ in that setting via a
+Gubinelli [10] proved $\mu_\psi \sim \mu$ in that setting via a
 variational/stochastic-control approach.  The qualitative difference is
 captured by the field dimension: $\dim[\phi] = 0$ in $d = 2$ (logarithmic
 singularity) versus $\dim[\phi] = 1/2$ in $d = 3$ (power-law singularity).
@@ -1145,7 +1147,7 @@ The above argument establishes singularity at the level of the leading
 Wick-ordered term.  A complete proof requires controlling the full
 interaction expansion and ruling out cancellations between different Wick
 orders.  The most promising route appears to involve regularity structures
-combined with Girsanov-type estimates.
+combined with Girsanov-type estimates [13].
 
 
 # Universal Whittaker Function for Rankin--Selberg Integrals
@@ -1292,7 +1294,7 @@ the polynomials $F_\mu^*$ themselves.
 ## Construction via the Hecke algebra
 
 At $q = 1$, the interpolation ASEP polynomials reduce to nonsymmetric
-Hall--Littlewood polynomials $E_\mu(x; t)$, acted upon by the Hecke
+Hall--Littlewood polynomials $E_\mu(x; t)$ [14, 15], acted upon by the Hecke
 algebra $\mathcal{H}_n(t)$ with generators $T_1, \ldots, T_{n-1}$
 satisfying $T_i^2 = (t-1)T_i + t$ and the braid relation
 $T_i T_{i+1} T_i = T_{i+1} T_i T_{i+1}$.
@@ -1418,7 +1420,7 @@ $G$-spectrum in terms of the geometric fixed points.
 A *transfer system* $\mathcal{T}$ for $G$ is a collection of admissible
 pairs $(H, K)$ with $H \leq K \leq G$, closed under identity, transitivity,
 and conjugation.  Transfer systems correspond bijectively to homotopy types
-of $N_\infty$ operads (Blumberg--Hill [7, 21]).  The *complete* transfer
+of $N_\infty$ operads (Blumberg--Hill [7, 21]; Rubin [22]).  The *complete* transfer
 system $\mathcal{T}_{\mathrm{full}}$ admits all pairs, recovering the
 $E_\infty$ operad; the *trivial* transfer system $\mathcal{T}_{\mathrm{triv}}$
 admits only identity pairs.
@@ -1521,7 +1523,7 @@ The confidence is 70\% rather than higher because:
 
 # Lattices with 2-Torsion as Fundamental Groups of Rationally Acyclic Manifolds
 
-*This section addresses Question 7.  Full proof in progress.*
+*This section addresses Question 7.*
 
 ## Statement
 
@@ -1600,7 +1602,7 @@ with prescribed fundamental groups:
 
 # Lagrangian Smoothing of 4-Valent Polyhedral Surfaces
 
-*This section addresses Question 8.  Full proof in progress.*
+*This section addresses Question 8.*
 
 ## Statement
 
