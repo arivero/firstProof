@@ -1368,10 +1368,10 @@ the polynomials $F_\mu^*$ themselves.
 
 **YES**, with 25\% confidence (revised down from 70\%).  All salvage
 routes for the Hecke-normalized kernel have been exhausted ---
-six reversible routes (R-matrix, transfer matrix, symmetrizer,
-Metropolis--Hastings, $q$-deformation, direct non-reversible
-modification) and the non-reversible direction ($\pi K = \pi$ without
-detailed balance).  Moreover, the obstruction is deeper than
+five reversible alternatives (R-matrix, transfer matrix, symmetrizer,
+Metropolis--Hastings, $q$-deformation) and four non-reversible
+approaches (additive circulation, direct construction, lifting, and
+non-Hecke nearest-neighbor chains).  Moreover, the obstruction is deeper than
 Kolmogorov cycle failure: the Hecke kernel does not even have the
 target distribution $\pi(\mu) \propto F_\mu^*/P_\lambda^*$ as its
 stationary distribution for generic $x$-parameters.
