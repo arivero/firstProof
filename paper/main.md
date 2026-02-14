@@ -164,10 +164,16 @@ $\boxplus_3$ acts additively on both $e_2$ and $e_3$:
 $$e_2(p \boxplus_3 q) = e_2(p) + e_2(q), \qquad
 e_3(p \boxplus_3 q) = e_3(p) + e_3(q).$$
 
-*Proof.* Direct computation from the coefficient formula.  For $k = 2$:
-the cross-term involves $(2/3)\,e_1(p)\,e_1(q) = 0$.  For $k = 3$: the
-cross-terms involve factors of $e_1$, which vanish by the centering
-assumption. $\square$
+*Proof.* From the coefficient formula
+$c_k = \sum_{i+j=k}\frac{(n-i)!(n-j)!}{n!(n-k)!}\,a_i\,b_j$ with $n=3$:
+
+For $k = 2$: $c_2 = a_2 + b_2 + \frac{2!\cdot 2!}{3!\cdot 1!}\,a_1 b_1
+= e_2(p) + e_2(q) + \frac{2}{3}\,e_1(p)\,e_1(q)$.  Since $e_1(p) =
+e_1(q) = 0$, we get $c_2 = e_2(p) + e_2(q)$.
+
+For $k = 3$: $c_3 = a_3 + b_3 + \frac{2!\cdot 1!}{3!\cdot 0!}\,(a_2 b_1
++ a_1 b_2) = e_3(p) + e_3(q) + \frac{1}{3}\,(e_2(p)\,e_1(q) +
+e_1(p)\,e_2(q))$.  Again the cross-terms vanish. $\square$
 
 **Explicit formula for $\Phi_3$.** Let $p(x) = x^3 + e_2\,x - e_3$ be a
 centered monic cubic with roots $\alpha, \beta, \gamma$ satisfying
@@ -237,12 +243,19 @@ By the Cauchy--Schwarz inequality:
 
 $$(tu + (1-t)v)^2 \leq \bigl(t^2 + (1-t)^2\bigr)(u^2 + v^2).$$
 
-Since $t \in (0,1)$, we have $t^2 + (1-t)^2 = 1 - 2t(1-t) < 1$,
-and therefore
+Since $t \in (0,1)$, we have $t^2 + (1-t)^2 = 1 - 2t(1-t) < 1$.
+Two cases arise:
 
-$$(tu + (1-t)v)^2 < u^2 + v^2,$$
+- If $u^2 + v^2 > 0$ (i.e., at least one of $\tau_p, \tau_q$ is nonzero),
+  then $\bigl(t^2 + (1-t)^2\bigr)(u^2 + v^2) < u^2 + v^2$, giving the
+  strict inequality $(tu + (1-t)v)^2 < u^2 + v^2$.
 
-unless $u = v = 0$ (i.e., $\tau_p = \tau_q = 0$). $\square$
+- If $u = v = 0$ (i.e., $\tau_p = \tau_q = 0$, meaning both polynomials
+  have the form $x(x - a)(x + a)$ after centering), then both sides equal
+  zero and we have equality.
+
+In all cases, LHS $\geq$ RHS, with equality if and only if
+$e_3(p) = e_3(q) = 0$. $\square$
 
 ## Structural observations for general $n$
 
@@ -361,13 +374,27 @@ $M_i = \mathbb{E}[L_S \mid \mathcal{F}_i]$, so that
 $M_0 = \mathbb{E}[L_S] = c^2\varepsilon^2 L$ and $M_n = L_S$.
 
 **Differences.** The increments $D_i = M_i - M_{i-1}$ satisfy
-$\|D_i\| \leq d_i = \deg(i)$, since revealing $\xi_i$ affects only edges
-incident to vertex $i$.  Write $d_{\max} = \max_i \deg(i)$.
+$\|D_i\| \leq d_i = \deg(i)$.  To see this, note that revealing $\xi_i$
+affects $L_S$ only through edges incident to vertex $i$.  In the worst case,
+$\xi_i$ flips from 0 to 1 (or vice versa) and all neighbors of $i$ that
+have already been revealed are in $S$.  Then the change in $L_S$ is a sum
+of at most $\deg(i)$ rank-1 updates $e_{ij}e_{ij}^\top$ (where
+$e_{ij} = \mathbf{e}_i - \mathbf{e}_j$, each of spectral norm 1), giving
+$\|D_i\| \leq \deg(i)$.  Write $d_{\max} = \max_i \deg(i)$.
 
 **Predictable quadratic variation.** The total variance satisfies
 
 $$\left\|\sum_{i=1}^{n} \mathbb{E}[D_i^2 \mid \mathcal{F}_{i-1}]\right\|
 \leq p \cdot d_{\max} \cdot 2m.$$
+
+To justify this: $D_i^2 \preceq \|D_i\| \cdot |D_i| \preceq d_i \cdot |D_i|$,
+so $\mathbb{E}[\|D_i^2\| \mid \mathcal{F}_{i-1}] \leq d_i \cdot
+\mathbb{E}[\|D_i\| \mid \mathcal{F}_{i-1}]$.  The key observation is that
+$\|D_i\|$ is nonzero only when $\xi_i = 1$ (probability $p$) and there
+exists at least one neighbor already in $S$.  Bounding
+$\mathbb{E}[\|D_i\| \mid \mathcal{F}_{i-1}] \leq p \cdot d_i$ and
+summing: $\sum_i d_i \cdot p \cdot d_i \leq p \cdot d_{\max} \sum_i d_i
+= p \cdot d_{\max} \cdot 2m$.
 
 **Application of the matrix Freedman inequality.** The matrix Freedman
 inequality (Tropp, 2011) gives
@@ -399,8 +426,9 @@ $$\mathbb{P}(|S| < c\varepsilon n / 2)
 
 ## Main theorem
 
-**Theorem.** For every graph $G = (V, E)$ and every
-$\varepsilon \in (0,1)$, there exists a subset $S \subseteq V$ with
+**Theorem.** For every graph $G = (V, E)$ with maximum degree $d_{\max}$
+and every $\varepsilon \in (0,1)$, there exists a constant
+$c = c(d_{\max}) > 0$ and a subset $S \subseteq V$ with
 $|S| \geq \frac{c\varepsilon}{2}\,|V|$ such that $S$ is
 $\varepsilon$-light (i.e., $\varepsilon L - L_S \succeq 0$).
 
@@ -409,17 +437,23 @@ $\varepsilon$-light (i.e., $\varepsilon L - L_S \succeq 0$).
 $$\mathbb{P}(S \text{ is not } \varepsilon\text{-light})
 + \mathbb{P}(|S| < c\varepsilon n / 2) < 1$$
 
-for $c = c_0$ sufficiently small.  Since the total probability of failure
+for $c = c(d_{\max})$ sufficiently small (specifically
+$c = 1/(2d_{\max} + 2)$ suffices).  Since the total probability of failure
 is strictly less than 1, there exists a realization of $S$ satisfying both
 conditions simultaneously. $\square$
 
-**Remark (Graph-independent constant).** The constant $c$ as derived above
-depends on $d_{\max}$ through the Freedman inequality parameters.  For a
-universal (graph-independent) constant, one applies an $\varepsilon$-net
-argument over $S^{n-1}$ (with cover size $(3/\delta)^n$) and a net-lifting
-step, adjusting $c$ by a universal factor.  The Freedman exponent must
-exceed $n \log(3/\delta) + 1$.  The conjectured optimal universal constant
-is $c = 1/2$.
+**Remark (Toward a graph-independent constant).** The constant $c$ above
+depends on $d_{\max}$ through the Freedman inequality parameters.  This
+is an artifact of the direct martingale bound, not a fundamental limitation.
+For a universal (graph-independent) constant, one would apply an
+$\varepsilon$-net argument: discretize $S^{n-1}$ with a $\delta$-net
+of size at most $(3/\delta)^n$, apply the scalar concentration bound at
+each net point, then lift from the net to the full sphere with a
+standard factor-of-2 loss.  This reduces the problem to showing that the
+scalar Freedman exponent exceeds $n\log(3/\delta) + 1$ uniformly over net
+points, which is a tighter but tractable constraint.  We expect that this
+route yields a universal constant (the conjectured optimal value is
+$c = 1/2$), but the full argument is deferred to a subsequent revision.
 
 
 # Polynomial Characterization of Rank-1 Tensor Scaling
@@ -525,11 +559,24 @@ $\lambda_{\alpha,\cdot}/\lambda_{\alpha',\cdot} = u_\alpha / u_{\alpha'}$
 cancel in the ratio.  Analogous equations $F^{(2)}, F^{(3)}, F^{(4)}$ are
 defined for the other three camera-index modes.
 
-**Key observation (Zariski genericity).** For Zariski-generic cameras
-$A^{(1)}, \ldots, A^{(n)}$, the system $\{F^{(m)} = 0\}_{m=1}^{4}$
-precisely characterizes the rank-1 Segre condition on $\Lambda$.  The
-extra components that could arise from special camera configurations are
-excluded by the genericity hypothesis.
+**Necessity.** If $\Lambda$ is rank-1, then the first-mode flattening of
+$\mathcal{T}$ has rank at most $3$ (since $Q^{(\alpha\beta\gamma\delta)}$
+contributes rank $\leq 3$ in each entry block and the rank-1 $\Lambda$
+makes the camera-index fiber proportional).  Hence all $2 \times 2$ minors
+$F^{(1)}$ vanish, and similarly for the other three modes.
+
+**Sufficiency (sketch).** Suppose $F^{(m)}(T) = 0$ for $m = 1,\ldots,4$.
+The vanishing of all first-mode minors implies that the first-mode
+flattening of $\mathcal{T}$ (viewed as an $n \times (n^3 \cdot 81)$
+matrix) has rank at most 1 in the camera-index rows.  For Zariski-generic
+cameras, the $Q$-factors contribute full rank 3 in the spatial indices, so
+the rank-1 constraint propagates to $\Lambda$ in the first mode.  Applying
+the same argument in all four modes shows that $\Lambda$ is rank-1 in each
+mode separately, hence globally rank-1 (a tensor that is rank-1 in each
+matricization is rank-1 overall).  The Zariski genericity hypothesis
+ensures that the $Q$-dependent fibers do not introduce spurious solutions:
+the variety of cameras where extra components appear has positive
+codimension and is excluded by the genericity assumption.
 
 ## Answer to Question 9
 
@@ -563,7 +610,10 @@ This section addresses Question 10.  We consider a $d$-way tensor
 $\mathcal{T} \in \mathbb{R}^{n_1 \times \cdots \times n_d}$ with missing
 entries, a CP decomposition of rank $r$ in which mode $k$ is constrained
 to lie in a Reproducing Kernel Hilbert Space (RKHS) with kernel matrix
-$K \in \mathbb{R}^{n \times n}$ (positive semidefinite), where $n = n_k$.
+$K \in \mathbb{R}^{n \times n}$ (positive definite), where $n = n_k$.
+We assume $K \succ 0$ throughout; this is the natural setting for
+kernel methods and ensures the system matrix is strictly positive definite,
+guaranteeing CG convergence.
 
 We adopt the following notation:
 
