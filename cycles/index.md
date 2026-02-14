@@ -12,7 +12,7 @@
 | Bibliography (`Bnn`) | 0 | — |
 | Study (`Snn`) | 2 | S04, S10 |
 | Quality (`Qnn`) | 0 | — |
-| Discovery triage (`Dnn`) | 3 | D00, D04, D10 |
+| Discovery triage (`Dnn`) | 5 | D00, D04, D06, D09, D10 |
 | Discovery explore (`DXnn`) | 0 | — |
 | Publication (`Pnn`) | 0 | — |
 
@@ -20,8 +20,7 @@
 
 | ID | Target | Status |
 |----|--------|--------|
-| D06 | Q6: ε-light subsets in graphs | In progress |
-| D09 | Q9: Rank-1 tensor scaling | In progress |
+| (none) | — | — |
 
 ## Queued
 
@@ -36,4 +35,5 @@
 
 ## Next Action
 
-Complete D06 and D09, then spawn S-cycles for each.
+Spawn S06 (ε-light vertex sampling proof, slot 2) and S09 (cross-ratio + Segre, slot 3).
+Then continue D-cycles for remaining questions: D03, D02, D01, D05, D07, D08.
