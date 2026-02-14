@@ -53,7 +53,8 @@
       "WebFetch(domain:sci-hub.kvnp.top)",
       "Bash(git init:*)",
       "Bash(git -C:*)",
-      "Bash(test:*)"
+      "Bash(test:*)",
+      "Bash(/Users/arivero/firstProof/scripts/log-entry.sh:*)"
     ],
     "deny": [
       "WebSearch",
