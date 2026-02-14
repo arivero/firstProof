@@ -34,20 +34,20 @@ Default to:
 
 | Thread | Question | Field | Priority | Status |
 |--------|----------|-------|----------|--------|
-| Q01 | Φ₄³ measure equivalence under smooth shifts | Stochastic Analysis / QFT | 7 | Scoped (D00) |
-| Q02 | Universal Whittaker function for Rankin-Selberg integrals | Representation Theory / Number Theory | 6 | Scoped (D00) |
-| Q03 | Markov chain for interpolation ASEP/Macdonald ratios | Algebraic Combinatorics | 5 | Scoped (D00) |
-| Q04 | Superadditivity of 1/Φₙ under finite free convolution | Free Probability / Spectral Graph Theory | 2 | Scoped (D00) |
-| Q05 | O-slice filtration for incomplete transfer systems | Equivariant Algebraic Topology | 8 | Scoped (D00) |
-| Q06 | ε-light subsets in graphs | Spectral Graph Theory | 4 | Scoped (D00) |
-| Q07 | Lattices with 2-torsion as π₁ of rationally acyclic manifolds | Geometric Topology | 9 | Scoped (D00) |
-| Q08 | Lagrangian smoothing of 4-valent polyhedral surfaces | Symplectic Geometry | 10 | Scoped (D00) |
-| Q09 | Polynomial characterization of rank-1 tensor scaling | Algebraic Geometry / Tensor Analysis | 3 | Scoped (D00) |
-| Q10 | Preconditioned CG for RKHS-constrained CP decomposition | Numerical Linear Algebra | 1 | Scoped (D00) |
+| Q01 | Φ₄³ measure equivalence under smooth shifts | Stochastic Analysis / QFT | 7 | D01 done, prediction NO (75%) |
+| Q02 | Universal Whittaker function for Rankin-Selberg integrals | Representation Theory / Number Theory | 6 | D02 done, prediction YES (60%) |
+| Q03 | Markov chain for interpolation ASEP/Macdonald ratios | Algebraic Combinatorics | 5 | D03 done, prediction YES (70%) |
+| Q04 | Superadditivity of 1/Φₙ under finite free convolution | Free Probability | 2 | **n=2,3,4-biquad proved** (manuscript) |
+| Q05 | O-slice filtration for incomplete transfer systems | Equivariant Algebraic Topology | 8 | D05 done, prediction YES (70%) |
+| Q06 | ε-light subsets in graphs | Spectral Graph Theory | 4 | **Proved for c(d_max)** (manuscript) |
+| Q07 | Lattices with 2-torsion as π₁ of rationally acyclic manifolds | Geometric Topology | 9 | D07 done, prediction NO (70%) |
+| Q08 | Lagrangian smoothing of 4-valent polyhedral surfaces | Symplectic Geometry | 10 | D08 done, prediction YES (60%) |
+| Q09 | Polynomial characterization of rank-1 tensor scaling | Algebraic Geometry / Tensor Analysis | 3 | **Proved** (manuscript) |
+| Q10 | Preconditioned CG for RKHS-constrained CP decomposition | Numerical Linear Algebra | 1 | **Solved** (manuscript) |
 
 Priority: 1 = highest tractability for AI-assisted proof, 10 = lowest.
 
 ## Immediate Next Actions
-1. Run D01–D10 discovery cycles (deep-dive into each question).
-2. Start with highest-priority threads: D10 (Q10), D04 (Q4), D09 (Q9).
-3. Create satellite paper directories as questions are picked up for S-cycles.
+1. Deepen remaining questions via S-cycles (Q1, Q2, Q3, Q5, Q7, Q8).
+2. Strengthen Q4 (general n) and Q6 (universal constant).
+3. Promote completed work into satellite papers.
