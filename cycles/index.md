@@ -11,7 +11,7 @@
 | Content (`Cnn`) | 8 | C01, C02, C03, C04, C05, C06, C07, C08 |
 | Bibliography (`Bnn`) | 0 | — |
 | Study (`Snn`) | 21 | S01–S13, S14, S15, S16, S17, S18 |
-| Quality (`Qnn`) | 7 | Q01, Q02, Q03, Q04, Q05, Q06, Q07 |
+| Quality (`Qnn`) | 8 | Q01, Q02, Q03, Q04, Q05, Q06, Q07, Q08 |
 | Discovery triage (`Dnn`) | 11 | D00–D10 (all) |
 | Discovery explore (`DXnn`) | 0 | — |
 | Publication (`Pnn`) | 0 | — |
@@ -24,7 +24,7 @@
 
 ## Queued
 
-(S17 done, S18 done, Q07 done. Q7/Q8 quality fixes applied. Q6 BSS route closed.)
+(Q08 done. All quality sweeps complete. All study routes explored.)
 
 ## Answer Predictions Summary
 
