@@ -52,6 +52,7 @@
       "WebFetch(domain:arxiv.org)",
       "WebFetch(domain:sci-hub.kvnp.top)",
       "Bash(git init:*)",
+      "Bash(git -C:*)",
       "Bash(test:*)"
     ],
     "deny": [
