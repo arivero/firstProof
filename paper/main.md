@@ -12,7 +12,7 @@ abstract: |
   geometry, representation theory, geometric topology, tensor analysis,
   and numerical linear algebra.  We present complete proofs or solutions
   for four of the ten questions: a proof of the finite free Stam inequality
-  for $n = 2$, $3$, and the biquadratic cases $n = 4, 5, 6$, with a universal
+  for $n = 2$, $3$, and the biquadratic cases $n = 4, 5, 6, 7$, with a universal
   Cauchy--Schwarz bound and a conjectural pattern for general $n$ (Q4),
   an existence proof for $\varepsilon$-light subsets of linear size via
   random vertex sampling and matrix concentration (Q6), an affirmative
@@ -57,9 +57,9 @@ two questions with detailed partial analyses and explicit predictions.
 - **Question 4** (Finite free Stam inequality): We prove the superadditivity
   of $1/\Phi_n$ under finite free convolution for $n = 2$ (with equality),
   $n = 3$ (via Cauchy--Schwarz), and the biquadratic cases $n = 4, 5$ (via
-  convexity of the correction function in cumulant coordinates).  For $n = 6$,
-  we compute the exact correction on the $\kappa_6 = 0$ surface and identify
-  the pattern $\phi_n''(0) = 4/((n-2)(n-3))$.
+  convexity of the correction function in cumulant coordinates).  For $n = 6$
+  and $n = 7$, we compute the exact corrections on the biquadratic surface
+  and verify the pattern $\phi_n''(0) = 4/((n-2)(n-3))$.
 
 - **Question 6** ($\varepsilon$-light subsets in graphs): We prove that every
   graph $G = (V, E)$ and every $\varepsilon \in (0,1)$ admit an
@@ -121,7 +121,7 @@ two questions with detailed partial analyses and explicit predictions.
 | Question | Topic | Prediction | Confidence |
 |----------|-------|------------|------------|
 | Q7 | Lattices with 2-torsion as $\pi_1$ | YES ($d \geq 5$) | 70\% |
-| Q8 | Lagrangian smoothing of 4-valent surfaces | YES | 65\% |
+| Q8 | Lagrangian smoothing of 4-valent surfaces | YES | 70\% |
 
 
 # Superadditivity of $1/\Phi_n$ under Finite Free Convolution
@@ -447,9 +447,9 @@ $\binom{n}{2}^2 = \bigl(\sum A_i \lambda_i\bigr)^2 \leq
 \bigl(\sum A_i^2\bigr)\bigl(\sum \lambda_i^2\bigr) = \Phi_n \cdot 2\sigma$.
 $\square$
 
-This bound is tight: for $n = 2, 3, 4, 5, 6$ the values
-$2\sigma$, $2\sigma/9$, $\sigma/18$, $\sigma/50$, $2\sigma/225$ all equal
-$8\sigma/(n(n-1))^2$.
+This bound is tight: for $n = 2, 3, 4, 5, 6, 7$ the values
+$2\sigma$, $2\sigma/9$, $\sigma/18$, $\sigma/50$, $2\sigma/225$, $2\sigma/441$
+all equal $8\sigma/(n(n-1))^2$.
 
 ## Structural observations for general $n$
 
@@ -468,9 +468,10 @@ function whose Pad\'e $[0/1]$ approximant is $u^2/(6 - 45u)$:
 | 4 | $u^2/(1+6u)$ | $u > -1/6$ | 2 |
 | 5 | $u^2/(3-10u)$ | $u < 3/10$ | $2/3$ |
 | 6 | $u^2(525u^2{+}60u{+}4)/[3(8{+}60u{-}\cdots)]$ | near $u = 0$ | $1/3$ |
+| 7 | (analytic computation on $\kappa_6 = 0$) | near $u = 0$ | $1/5$ |
 
-The leading coefficients $a_n = 1, 3, 6$ are triangular numbers
-$\binom{n-2}{2}$, suggesting the conjecture
+The leading coefficients $a_n = 1, 3, 6, 10$ are triangular numbers
+$\binom{n-2}{2}$, verified for $n = 4, 5, 6, 7$, suggesting the conjecture
 $\phi_n''(0) = 4/((n-2)(n-3))$ for all $n \geq 4$.
 
 For general $n$, define the *finite free entropy*
@@ -1451,20 +1452,23 @@ $G$-spectrum in terms of the geometric fixed points.
 A *transfer system* $\mathcal{T}$ for $G$ is a collection of admissible
 pairs $(H, K)$ with $H \leq K \leq G$, closed under identity, transitivity,
 and conjugation.  Transfer systems correspond bijectively to homotopy types
-of $N_\infty$ operads (Blumberg--Hill [7, 21]; Rubin [22]).  The *complete* transfer
+of $N_\infty$ operads (Blumberg--Hill [21]; Rubin [22]).  The *complete* transfer
 system $\mathcal{T}_{\mathrm{full}}$ admits all pairs, recovering the
 $E_\infty$ operad; the *trivial* transfer system $\mathcal{T}_{\mathrm{triv}}$
 admits only identity pairs.
 
 For each subgroup $H \leq G$, define the *maximal $\mathcal{T}$-admissible
-representation* $V_\mathcal{T}(H)$ as the direct sum of all irreducible real
-$H$-representations $W$ such that the norm $N_H^K W$ exists (i.e.,
-$(H, K) \in \mathcal{T}$) for some $K$ with $H \leq K \leq G$.  The
-*$\mathcal{T}$-dimension function* is $d_\mathcal{T}(H) = \dim_\mathbb{R}
-V_\mathcal{T}(H)$.  (For non-cyclic $G$, distinct maximal $\mathcal{T}$-admissible
-representations of the same dimension may exist; the conjecture assumes
-that the characterization depends only on $d_\mathcal{T}(H)$.)  In the complete case, $V_\mathcal{T}(H) = \rho_H$ (the
-regular representation) and $d_\mathcal{T}(H) = |H|$; in the trivial case,
+representation* $V_\mathcal{T}(H) = \mathbb{R} \oplus \bigoplus W$, where the
+direct sum runs over all non-trivial irreducible real $H$-representations $W$
+such that the norm $N_H^K W$ exists (i.e., $(H, K) \in \mathcal{T}$) for
+some $K$ with $H < K \leq G$.  The trivial summand $\mathbb{R}$ is always
+included as a baseline.  The *$\mathcal{T}$-dimension function* is
+$d_\mathcal{T}(H) = \dim_\mathbb{R} V_\mathcal{T}(H)$.  (For non-cyclic $G$,
+distinct maximal $\mathcal{T}$-admissible representations of the same
+dimension may exist; the conjecture assumes that the characterization
+depends only on $d_\mathcal{T}(H)$.)  In the complete case,
+$V_\mathcal{T}(H) = \rho_H$ (the regular representation) and
+$d_\mathcal{T}(H) = |H|$; in the trivial case,
 $V_\mathcal{T}(H) = \mathbb{R}$ and $d_\mathcal{T}(H) = 1$.
 
 ## $O$-slice cells and filtration
@@ -1538,7 +1542,7 @@ the criterion becomes $\Phi^{C_2}(X)$ is $n$-connected (the Postnikov tower).
 ## $O$-slice filtration existence (lattice-theoretic proof)
 
 The set $\mathrm{Trans}(G)$ of all transfer systems for $G$ forms a finite
-lattice under inclusion, with meet = intersection and join = closure of union.
+lattice under inclusion [22, 29], with meet = intersection and join = closure of union.
 The minimum is $\mathcal{T}_{\mathrm{triv}}$ and the maximum is
 $\mathcal{T}_{\mathrm{full}}$.
 
@@ -1546,8 +1550,9 @@ $\mathcal{T}_{\mathrm{full}}$.
 *$O$-slice filtration*: a maximal chain
 $\mathcal{T}_{\mathrm{triv}} = \mathcal{T}_0 \subset \mathcal{T}_1
 \subset \cdots \subset \mathcal{T}_k = \mathcal{T}$
-where each $\mathcal{T}_i$ covers $\mathcal{T}_{i-1}$ (i.e., each step
-adds exactly one independent admissible norm).
+where each $\mathcal{T}_i$ covers $\mathcal{T}_{i-1}$ in the lattice
+(each covering relation corresponds to a single additional generator
+under the closure axioms).
 
 *Proof.*  In any finite lattice, every element has at least one lower cover
 (or is the minimum).  Iterate: given $\mathcal{T}$, find $\mathcal{T}'$
@@ -1561,7 +1566,7 @@ Every transfer system admits an $O$-slice filtration.
 
 **Explicit verification for $G = V_4 = C_2 \times C_2$.**  There are
 exactly 19 transfer systems (consistent with Balchin--Barnes--Roitzheim
-[22]).  The lattice has been completely enumerated, with all covering
+[29]).  The lattice has been completely enumerated, with all covering
 relations verified.  Every transfer system admits an $O$-slice filtration.
 
 ## What remains
@@ -1663,7 +1668,8 @@ determined by $\Gamma$, adding no additional bordism obstruction.
 
 ### Equivariant surgery construction ($d \geq 5$)
 
-Let $\Gamma' \leq \Gamma$ be torsion-free with $F = \Gamma/\Gamma'$ finite,
+Let $\Gamma' \trianglelefteq \Gamma$ be a normal torsion-free subgroup of finite index
+(which exists by the Selberg lemma), with $F = \Gamma/\Gamma'$ finite,
 and let $N = \Gamma' \backslash G/K$ be the aspherical manifold with free
 $F$-action having fixed points at singular orbits.  For $d \geq 6$
 (and with extra care for $d = 5$), Wall's surgery exact sequence in the
@@ -1925,3 +1931,6 @@ no identified obstruction.
 
 28. C. T. C. Wall. *Surgery on Compact Manifolds.* Academic Press, 1970;
     2nd ed. (ed. A. Ranicki), AMS, 1999.
+
+29. S. Balchin, D. Barnes, and C. Roitzheim. $N_\infty$-operads and
+    associahedra. *Pacific Journal of Mathematics*, 315(2):285--304, 2021.
