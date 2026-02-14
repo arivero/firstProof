@@ -36,19 +36,19 @@ Default to:
 |--------|----------|-------|----------|--------|
 | Q01 | Φ₄³ measure equivalence under smooth shifts | Stochastic Analysis / QFT | 7 | **Detailed analysis** in manuscript (C03): variance divergence + Kakutani |
 | Q02 | Universal Whittaker function for Rankin-Selberg integrals | Representation Theory / Number Theory | 6 | **S15**: GL₁ counterexample (n=1 NO 85%); conductor mismatch resolved; n≥2 YES 80% |
-| Q03 | Markov chain for interpolation ASEP/Macdonald ratios | Algebraic Combinatorics | 5 | **S14**: Kolmogorov cycle failure for generic x; works for geometric x only. 45% YES |
+| Q03 | Markov chain for interpolation ASEP/Macdonald ratios | Algebraic Combinatorics | 5 | **S14+S16**: Kolmogorov failure; all salvage routes fail. Geometric x only. 35% YES |
 | Q04 | Superadditivity of 1/Φₙ under finite free convolution | Free Probability | 2 | **n=2,3,4,5-biquad proved; n=6,7 computed**; a_n=C(n-2,2) verified n≤7 (93% YES) |
 | Q05 | O-slice filtration for incomplete transfer systems | Equivariant Algebraic Topology | 8 | **S11 deepening**: lattice-theoretic proof of filtration existence; C_4/V_4 verified (80% YES) |
 | Q06 | ε-light subsets in graphs | Spectral Graph Theory | 4 | **Proved for c(d_max)**; universal c: probabilistic routes blocked, BSS route open |
 | Q07 | Lattices with 2-torsion as π₁ of rationally acyclic manifolds | Geometric Topology | 9 | **S09 deepening**: PD obstruction (finite NO); equivariant surgery (d≥5 YES). YES 70% |
 | Q08 | Lagrangian smoothing of 4-valent polyhedral surfaces | Symplectic Geometry | 10 | **S12 deepening**: surgery gap resolved, 4-valent uniqueness, degenerate perturbation. YES 70% |
-| Q09 | Polynomial characterization of rank-1 tensor scaling | Algebraic Geometry / Tensor Analysis | 3 | **Proved** (manuscript) |
+| Q09 | Polynomial characterization of rank-1 tensor scaling | Algebraic Geometry / Tensor Analysis | 3 | **Q06**: necessity gap (Q-entanglement); framework correct, proof incomplete. 55% YES |
 | Q10 | Preconditioned CG for RKHS-constrained CP decomposition | Numerical Linear Algebra | 1 | **Solved** (manuscript) |
 
 Priority: 1 = highest tractability for AI-assisted proof, 10 = lowest.
 
 ## Immediate Next Actions
-1. Q3 salvage: explore R-matrix rates, transfer matrix, or q≠1 deformation for Kolmogorov consistency.
+1. S17: Q9 elimination-theory approach (can invariant theory produce camera-free polynomials?).
 2. Q6 universal constant: explore BSS-style deterministic route (probabilistic routes blocked).
-3. Q06 quality sweep: review Q3 section after S14 corrections.
-4. General quality pass on weakest predictions (Q3 at 45%, Q7/Q8 at 70%).
+3. Q3 non-reversible chain: last unexplored salvage direction (π K = π without detailed balance).
+4. General quality pass on remaining sections.

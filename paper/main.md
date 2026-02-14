@@ -11,22 +11,24 @@ abstract: |
   spectral graph theory, algebraic topology, stochastic analysis, symplectic
   geometry, representation theory, geometric topology, tensor analysis,
   and numerical linear algebra.  We present complete proofs or solutions
-  for four of the ten questions: a proof of the finite free Stam inequality
+  for three of the ten questions: a proof of the finite free Stam inequality
   for $n = 2$, $3$, and the biquadratic cases $n = 4, 5, 6, 7$, with a universal
   Cauchy--Schwarz bound and a conjectural pattern for general $n$ (Q4),
   an existence proof for $\varepsilon$-light subsets of linear size via
-  random vertex sampling and matrix concentration (Q6), an affirmative
-  answer to the polynomial characterization of rank-1 tensor scaling via
-  Segre flattening minors (Q9), and a detailed preconditioned conjugate
-  gradient algorithm for RKHS-constrained CP decomposition with full
-  complexity analysis (Q10).  We present detailed analyses for four
-  further questions: a singularity argument via Wick-ordered variance
-  divergence and the Kakutani dichotomy (Q1), an explicit
-  nearest-neighbor Markov chain via the Hecke algebra for ASEP/Macdonald
-  interpolation ratios (Q3), identification of the JPSS newform as a
-  candidate universal Whittaker function for Rankin--Selberg integrals
-  (Q2), and a conjectured characterization of $O$-slice connectivity via the
-  $\mathcal{T}$-dimension function and geometric fixed points (Q5).
+  random vertex sampling and matrix concentration (Q6), and a detailed
+  preconditioned conjugate gradient algorithm for RKHS-constrained CP
+  decomposition with full complexity analysis (Q10).  We present detailed
+  analyses for five further questions: a singularity argument via
+  Wick-ordered variance divergence and the Kakutani dichotomy (Q1),
+  identification of the JPSS newform as a candidate universal Whittaker
+  function with a counterexample at $n = 1$ and a surjectivity argument for
+  $n \geq 2$ (Q2), a Hecke algebra Markov chain that succeeds for geometric
+  $x$-sequences but encounters a Kolmogorov cycle obstruction in general
+  (Q3), a conjectured characterization of $O$-slice connectivity via the
+  $\mathcal{T}$-dimension function and geometric fixed points (Q5), and a
+  Segre flattening approach to rank-1 tensor scaling that identifies the
+  correct framework but encounters a camera-entanglement obstruction in
+  the necessity direction (Q9).
   For the remaining two questions --- lattices with 2-torsion (Q7) and
   Lagrangian smoothing (Q8) --- we present detailed partial analyses,
   identifying the correct mathematical landscape and remaining gaps.
@@ -67,12 +69,6 @@ two questions with detailed partial analyses and explicit predictions.
   $c = c(d_{\max})$ depends on the maximum degree, via random vertex sampling
   at rate $p = c\varepsilon$ and the matrix Freedman inequality [4].
 
-- **Question 9** (Polynomial characterization of rank-1 tensor scaling): We
-  answer YES: a camera-free polynomial map $F$ exists, with each coordinate
-  of degree at most $2$, characterizing the Segre condition on the scaling
-  tensor $\Lambda$ through the $2 \times 2$ minors of appropriate flattenings
-  of an extended tensor.
-
 - **Question 10** (Preconditioned CG for RKHS-constrained CP decomposition):
   We present the complete preconditioned conjugate gradient algorithm,
   including an efficient six-step matrix-vector product at $O(n^2 r + qr)$
@@ -80,15 +76,15 @@ two questions with detailed partial analyses and explicit predictions.
   eigendecomposition, reducing per-iteration cost from $O(n^3 r^3)$ to
   $O(n^2 r + qr + nr^2)$.
 
-*Detailed analyses (four questions):*
+*Detailed analyses (five questions):*
 
 - **Question 1** ($\Phi_4^3$ measure singularity): We present a variance
   divergence argument showing that the Wick-ordered cubic fluctuation
   $\langle :\!\phi^3\!:, \psi\rangle$ has infinite variance in $d = 3$,
   both at the Gaussian level (logarithmic divergence) and at the
   interacting fixed point (power-law divergence worsened by the anomalous
-  dimension $\eta \approx 0.036$).  Via the Kakutani dichotomy, this
-  implies $\mu_\psi \perp \mu$.
+  dimension $\eta \approx 0.036$).  By analogy with the Feldman--Hajek
+  dichotomy for Gaussian measures, this strongly suggests $\mu_\psi \perp \mu$.
 
 - **Question 2** (Universal Whittaker function): We identify the JPSS
   newform $W^\circ_\Pi$ as the candidate universal Whittaker function for
@@ -117,6 +113,15 @@ two questions with detailed partial analyses and explicit predictions.
   $\lfloor n / d_\mathcal{T}(H) \rfloor$-connectivity of geometric fixed
   points, recovering HHR for complete transfer systems and the Postnikov
   tower for trivial ones.
+
+- **Question 9** (Polynomial characterization of rank-1 tensor scaling): We
+  formulate the problem via an extended tensor $\mathcal{T}$ encoding both
+  camera-index and spatial-index structure.  The natural degree-2 approach
+  (flattening minors of $\mathcal{T}$) identifies the correct algebraic
+  framework but encounters a camera-entanglement obstruction: the
+  quadrifocal $Q$-factors do not cancel in the necessity direction.  The
+  question remains open; possible resolution routes include higher-degree
+  invariants and elimination-theoretic constructions.
 
 *Predictions (two questions):*
 
@@ -777,53 +782,68 @@ $$F^{(1)} = T_{\alpha\beta\gamma\delta}(i,j,k,\ell)
 - T_{\alpha'\beta\gamma\delta}(i,j,k,\ell)
 \cdot T_{\alpha\beta'\gamma'\delta'}(i',j',k',\ell') = 0.$$
 
-Under rank-1 scaling, we have
-$\lambda_{\alpha,\cdot}/\lambda_{\alpha',\cdot} = u_\alpha / u_{\alpha'}$
-(independent of $\beta, \gamma, \delta$), and the $Q$-dependent factors
-cancel in the ratio.  Analogous equations $F^{(2)}, F^{(3)}, F^{(4)}$ are
-defined for the other three camera-index modes.
+Under rank-1 scaling, the $\Lambda$-factors factor out identically in both
+terms: each equals
+$u_\alpha u_{\alpha'} v_\beta v_{\beta'} w_\gamma w_{\gamma'} x_\delta x_{\delta'}$.
+However, the residual $Q$-bracket
+$$Q^{(\alpha\beta\gamma\delta)}_{ijk\ell}\,
+Q^{(\alpha'\beta'\gamma'\delta')}_{i'j'k'\ell'}
+- Q^{(\alpha'\beta\gamma\delta)}_{ijk\ell}\,
+Q^{(\alpha\beta'\gamma'\delta')}_{i'j'k'\ell'}$$
+does **not** vanish for generic cameras: the quadrifocal tensors
+$Q^{(\alpha\ldots)}$ and $Q^{(\alpha'\ldots)}$ differ in the first camera
+matrix, and the resulting $2 \times 2$ minor is a nontrivial function of
+the camera parameters.  Analogous equations $F^{(2)}, F^{(3)}, F^{(4)}$ are
+defined for the other three camera-index modes and suffer from the same
+$Q$-entanglement.
 
-**Necessity.** If $\Lambda$ is rank-1, then the first-mode flattening of
-$\mathcal{T}$ has rank at most $3$ (since $Q^{(\alpha\beta\gamma\delta)}$
-contributes rank $\leq 3$ in each entry block and the rank-1 $\Lambda$
-makes the camera-index fiber proportional).  Hence all $2 \times 2$ minors
-$F^{(1)}$ vanish, and similarly for the other three modes.
+**Necessity gap.** The $F^{(m)}$ equations do not vanish under rank-1
+$\Lambda$ because the camera-dependent $Q$-factors are not proportional
+across different camera indices.  The first-mode flattening of
+$\mathcal{T}$ under rank-1 $\Lambda$ has rows
+$[\text{row } \alpha]_c = u_\alpha \cdot v_\beta w_\gamma x_\delta \cdot
+Q^{(\alpha\beta\gamma\delta)}_{ijk\ell}$,
+which depend on $\alpha$ through both the scalar $u_\alpha$ and the camera
+$A^{(\alpha)}$; the rows are therefore not proportional, and the
+flattening has rank greater than $1$.
 
-**Sufficiency (sketch).** Suppose $F^{(m)}(T) = 0$ for $m = 1,\ldots,4$.
-The vanishing of all first-mode minors implies that the first-mode
-flattening of $\mathcal{T}$ (viewed as an $n \times (n^3 \cdot 81)$
-matrix) has rank at most 1 in the camera-index rows.  For Zariski-generic
-cameras, the $Q$-factors contribute full rank 3 in the spatial indices, so
-the rank-1 constraint propagates to $\Lambda$ in the first mode.  Applying
-the same argument in all four modes shows that $\Lambda$ is rank-1 in each
-mode separately, hence globally rank-1 (a tensor that is rank-1 in each
-matricization is rank-1 overall).  The Zariski genericity hypothesis
-ensures that the $Q$-dependent fibers do not introduce spurious solutions:
-the variety of cameras where extra components appear has positive
-codimension and is excluded by the genericity assumption.
+**Sufficiency (sketch, conditional).** If one could find camera-free
+polynomial conditions $G(T) = 0$ whose vanishing does imply rank-1
+$\Lambda$ for Zariski-generic cameras, the argument would proceed as
+follows: the vanishing of all mode-$m$ conditions would force $\Lambda$
+to be rank-1 in each matricization, hence globally rank-1.  The key
+missing ingredient is the identification of such $G$.
 
 ## Answer to Question 9
 
-**Theorem.** The polynomial map $F$ exists. Specifically:
+**Prediction: YES**, with 55\% confidence (revised down from 75\%).
 
-1. The variety $V(F) = \{T : F(T) = 0\}$, restricted to the fiber over
-   Zariski-generic cameras, equals the Segre locus of $\Lambda$.
+The extended-tensor flattening minor approach does not yield the desired
+polynomial system: the $Q$-entanglement in the necessity direction means
+the $F^{(m)}$ equations are not satisfied by all rank-1 scalings.  The
+question of whether a camera-free polynomial characterization of rank-1
+scaling exists remains open.
 
-2. Each coordinate of $F$ has degree exactly $2$ in the entries of $T$
-   (from the $2 \times 2$ minor structure).
+**What the approach does establish:**
 
-3. The degree bound $2$ is independent of $n$.
+1. The degree-2 framework is natural: if a camera-free system exists, the
+   Segre variety's characterization by $2 \times 2$ minors suggests
+   degree $2$ suffices.
 
-4. The number of equations is $O(n^8 \cdot 3^8)$, polynomial in $n$
-   (with substantial redundancy).
+2. The dimension count is correct: the Segre variety
+   $\operatorname{Seg}(\mathbb{R}^n \otimes \mathbb{R}^n \otimes
+   \mathbb{R}^n \otimes \mathbb{R}^n)$ has codimension $n^4 - 4n + 3$,
+   giving a lower bound on the number of independent equations.
 
-**Dimension count.** The Segre variety
-$\operatorname{Seg}(\mathbb{R}^n \otimes \mathbb{R}^n \otimes
-\mathbb{R}^n \otimes \mathbb{R}^n)$ has dimension $4n - 3$ in the ambient
-space of dimension $n^4$.  The codimension $n^4 - 4n + 3$ gives the
-minimum number of independent equations needed; the $2 \times 2$
-flattening minors provide far more equations than this minimum, but the
-redundancy is harmless.
+3. The fundamental obstacle is that $T = \Lambda \odot Q$ entangles the
+   scaling tensor $\Lambda$ with the camera-dependent quadrifocal tensor
+   $Q$, and the rank-1 locus of $\Lambda$ maps to a camera-dependent
+   variety in $T$-space.
+
+**Possible resolution routes:** (a) higher-degree invariants constructed
+from elimination theory; (b) cross-ratio constructions using multiple
+quadruples to cancel $Q$-dependence; (c) a proof that the answer is NO,
+by showing the image variety is essentially camera-dependent.
 
 
 # Preconditioned Conjugate Gradient for RKHS-Constrained CP Decomposition
@@ -1337,7 +1357,12 @@ the polynomials $F_\mu^*$ themselves.
 
 ## Prediction
 
-**YES**, with 45\% confidence (revised down from 70\%).
+**YES**, with 35\% confidence (revised down from 70\%).  All five salvage
+routes for the Hecke-normalized kernel have been investigated (R-matrix,
+transfer matrix, symmetrizer, Metropolis--Hastings, $q$-deformation) and
+none restores the Kolmogorov cycle condition for generic $x$-parameters.
+The only unexplored direction is a non-reversible chain
+($\pi K = \pi$ without detailed balance).
 
 ## Construction via the Hecke algebra
 
@@ -1850,33 +1875,36 @@ topological isotopy sense has not yet been written down.
 # Conclusion
 
 We have presented responses to all ten research-level questions from the
-*First Proof* benchmark.  Complete proofs are provided for four questions
-spanning finite free probability (Q4), spectral graph theory (Q6),
-algebraic geometry of tensor spaces (Q9), and numerical linear algebra
-(Q10).  Detailed analyses are given for four further questions: a
-Wick-ordered variance argument for the singularity of the $\Phi_4^3$
-measure under smooth shifts (Q1), identification of the JPSS newform as a candidate universal Whittaker
-function for Rankin--Selberg integrals, with a counterexample at $n = 1$
-and a surjectivity argument for $n \geq 2$ (Q2), a Hecke algebra Markov
-chain construction for ASEP/Macdonald interpolation ratios that succeeds
-for geometric $x$-sequences but encounters a Kolmogorov cycle obstruction
-in general (Q3), and a $\mathcal{T}$-dimension characterization of $O$-slice connectivity
-via geometric fixed points, with a lattice-theoretic proof that $O$-slice
-filtrations always exist (Q5).  For the remaining two questions, we present
-detailed partial analyses with explicit predictions and identify the key
-mathematical obstacles.
+*First Proof* benchmark.  Complete proofs are provided for three questions
+spanning finite free probability (Q4), spectral graph theory (Q6), and
+numerical linear algebra (Q10).  Detailed analyses are given for five
+further questions: a Wick-ordered variance argument for the singularity of
+the $\Phi_4^3$ measure under smooth shifts (Q1), identification of the
+JPSS newform as a candidate universal Whittaker function for Rankin--Selberg
+integrals, with a counterexample at $n = 1$ and a surjectivity argument for
+$n \geq 2$ (Q2), a Hecke algebra Markov chain construction for
+ASEP/Macdonald interpolation ratios that succeeds for geometric
+$x$-sequences but encounters a Kolmogorov cycle obstruction in general (Q3),
+a $\mathcal{T}$-dimension characterization of $O$-slice connectivity via
+geometric fixed points, with a lattice-theoretic proof that $O$-slice
+filtrations always exist (Q5), and a Segre flattening framework for rank-1
+tensor scaling that identifies the correct algebraic structure but encounters
+a camera-entanglement obstruction in the necessity direction (Q9).  For the
+remaining two questions, we present detailed partial analyses with explicit
+predictions and identify the key mathematical obstacles.
 
-The four completed proofs illustrate a range of proof techniques:
+The three completed proofs illustrate a range of proof techniques:
 Cauchy--Schwarz and explicit discriminant formulas (with convexity of
 rational correction functions and a conjectural $\binom{n-2}{2}$ pattern)
 for the finite free Stam inequality,
 probabilistic combinatorics with matrix concentration for
-$\varepsilon$-light subsets, Segre variety geometry for tensor scaling, and
+$\varepsilon$-light subsets, and
 Kronecker algebra with spectral preconditioning for iterative linear
-solvers.  The four detailed analyses draw on Wick calculus and the
+solvers.  The five detailed analyses draw on Wick calculus and the
 Kakutani dichotomy (Q1), the JPSS newform and test vector theory (Q2),
-the Hecke algebra and nonsymmetric interpolation polynomials (Q3), and
-transfer systems with $N_\infty$ operads (Q5).
+the Hecke algebra and nonsymmetric interpolation polynomials (Q3),
+transfer systems with $N_\infty$ operads (Q5), and Segre variety geometry
+with quadrifocal tensors (Q9).
 
 For the two remaining questions --- lattices with 2-torsion (Q7) and
 Lagrangian smoothing (Q8) --- we present detailed partial analyses.  For
