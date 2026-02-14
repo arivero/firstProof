@@ -53,10 +53,10 @@ active exploration, not archival memory (that's what notebooks and papers are fo
 | 0 | Q2: Conductor mismatch analysis, GL_2xGL_1 counterexample (S15) | Active (S15) |
 | 1 | Q4: Finite free Stam inequality | Active (S04) |
 | 2 | Q4: General-n biquadratic Route A (n=6 cumulants, pattern) | Active (S04d) |
-| 3 | Q6: Universal constant investigation (7 routes, BSS open) | Active (S06b) |
+| 3 | Q6: Universal constant investigation (8 routes, all closed) | Active (S18) |
 | 4 | Q7: Lattices with 2-torsion, rationally acyclic covers (S07) | Active (S07) |
 | 5 | Q8: Lagrangian smoothing 4-valent polyhedral surfaces | Active (S08) |
-| 6 | Q5: O-slice filtration for incomplete transfer systems | Promoted (C04) |
+| 6 | Q3: Non-reversible Markov chain analysis (S19) | Active (S19) |
 
 ## Before Choosing Next Task: Read All Blackboards
 **When deciding what to work on next**, read the **contents** of all blackboards (not just the index).

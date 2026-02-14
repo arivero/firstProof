@@ -36,19 +36,18 @@ Default to:
 |--------|----------|-------|----------|--------|
 | Q01 | Φ₄³ measure equivalence under smooth shifts | Stochastic Analysis / QFT | 7 | **Detailed analysis** in manuscript (C03): variance divergence + Kakutani |
 | Q02 | Universal Whittaker function for Rankin-Selberg integrals | Representation Theory / Number Theory | 6 | **S15**: GL₁ counterexample (n=1 NO 85%); conductor mismatch resolved; n≥2 YES 80% |
-| Q03 | Markov chain for interpolation ASEP/Macdonald ratios | Algebraic Combinatorics | 5 | **S14+S16**: Kolmogorov failure; all salvage routes fail. Geometric x only. 35% YES |
+| Q03 | Markov chain for interpolation ASEP/Macdonald ratios | Algebraic Combinatorics | 5 | **S19**: stationarity failure (R_Hecke ≠ R_true); 9 approaches exhausted. Geometric x only. 25% YES |
 | Q04 | Superadditivity of 1/Φₙ under finite free convolution | Free Probability | 2 | **n=2,3,4,5-biquad proved; n=6,7 computed**; a_n=C(n-2,2) verified n≤7 (93% YES) |
 | Q05 | O-slice filtration for incomplete transfer systems | Equivariant Algebraic Topology | 8 | **S11 deepening**: lattice-theoretic proof of filtration existence; C_4/V_4 verified (80% YES) |
-| Q06 | ε-light subsets in graphs | Spectral Graph Theory | 4 | **Proved for c(d_max)**; universal c: probabilistic routes blocked, BSS route open |
+| Q06 | ε-light subsets in graphs | Spectral Graph Theory | 4 | **Proved for c(d_max)**; universal c: all 8 routes closed (S18 BSS last) |
 | Q07 | Lattices with 2-torsion as π₁ of rationally acyclic manifolds | Geometric Topology | 9 | **S09 deepening**: PD obstruction (finite NO); equivariant surgery (d≥5 YES). YES 70% |
 | Q08 | Lagrangian smoothing of 4-valent polyhedral surfaces | Symplectic Geometry | 10 | **S12 deepening**: surgery gap resolved, 4-valent uniqueness, degenerate perturbation. YES 70% |
-| Q09 | Polynomial characterization of rank-1 tensor scaling | Algebraic Geometry / Tensor Analysis | 3 | **S17**: likely NO — bounded-degree eqs don't exist; unbounded-degree do. 40% YES |
+| Q09 | Polynomial characterization of rank-1 tensor scaling | Algebraic Geometry / Tensor Analysis | 3 | **S17**: likely NO — bounded-degree eqs don't exist; unbounded-degree do. 60% NO |
 | Q10 | Preconditioned CG for RKHS-constrained CP decomposition | Numerical Linear Algebra | 1 | **Solved** (manuscript) |
 
 Priority: 1 = highest tractability for AI-assisted proof, 10 = lowest.
 
 ## Immediate Next Actions
-1. S17: Q9 elimination-theory approach (can invariant theory produce camera-free polynomials?).
-2. Q6 universal constant: explore BSS-style deterministic route (probabilistic routes blocked).
-3. Q3 non-reversible chain: last unexplored salvage direction (π K = π without detailed balance).
-4. General quality pass on remaining sections.
+1. Publication preparation: manuscript is consolidated, all quality sweeps done.
+2. Consider satellite papers for Q4 (strongest proof), Q6 (complete proof), Q10 (algorithm).
+3. Possible deeper investigations: Q1 regularity structures approach, Q5 non-cyclic G cases.
