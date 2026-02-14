@@ -952,13 +952,13 @@ $$V(\phi + \psi) - V(\phi)
 = 4\lambda \int_{\mathbb{T}^3} :\!\phi^3\!:(x)\,\psi(x)\,dx
 + \text{(lower Wick powers)}.$$
 
-For absolute continuity one needs at minimum
-$\exp\bigl(-4\lambda\,\Xi(\psi)\bigr) \in L^1(\mu)$,
-where
-
-$$\Xi(\psi) := \int_{\mathbb{T}^3} :\!\phi^3\!:(x)\,\psi(x)\,dx.$$
-
-A necessary condition is that $\operatorname{Var}_\mu[\Xi(\psi)] < \infty$.
+For the full density to be well defined, the random variable
+$\Xi(\psi) := \int_{\mathbb{T}^3} :\!\phi^3\!:(x)\,\psi(x)\,dx$ must at
+least be defined as an element of $L^2(\mu)$.  A necessary condition for
+this is that $\operatorname{Var}_\mu[\Xi(\psi)] < \infty$.  We compute
+this variance below; its divergence is a strong indicator (though not a
+complete proof) that the formal Radon--Nikodym derivative cannot be given
+rigorous meaning.
 
 ## Gaussian-level variance computation
 
@@ -992,11 +992,12 @@ $$\int_0^\epsilon r^{d-1}\,r^{-3}\,dr
 $\operatorname{Var}_{\mu_0}[\Xi(\psi)] = +\infty$ for every nonzero
 $\psi \in C^\infty(\mathbb{T}^3)$.
 
-## Non-perturbative correction
+## Non-perturbative correction (heuristic)
 
-The interacting measure $\mu$ lies in the 3d Ising universality class,
-with anomalous dimension $\eta \approx 0.036$.  At the interacting fixed
-point:
+The interacting measure $\mu$ is expected to lie in the 3d Ising
+universality class, with anomalous dimension $\eta \approx 0.036$
+(a physics prediction, not a mathematical theorem for $\Phi_4^3$).
+At the putative interacting fixed point:
 
 $$\langle \phi(x)\,\phi(y)\rangle_\mu \sim |x - y|^{-(1 + \eta)},
 \qquad
@@ -1014,18 +1015,22 @@ which is impossible by reflection positivity.
 
 **Non-perturbative corrections do not cure the divergence.**
 
-## Singularity via the Kakutani dichotomy
+## Expected singularity via the Kakutani dichotomy
 
-By the Kakutani dichotomy (Feldman 1993, Shigekawa 1980), two measures
-related by a shift are either mutually absolutely continuous or mutually
-singular --- there is no intermediate case.  Since
-$\operatorname{Var}_\mu[\Xi(\psi)] = +\infty$ for all nonzero
-$\psi \in C^\infty$, the Radon--Nikodym density
-$\exp(-4\lambda\,\Xi(\psi))$ fails to be in $L^1(\mu)$, and the
-dichotomy yields:
+For Gaussian measures, the Feldman--Hajek theorem (Feldman 1958) provides
+a dichotomy: two Gaussian measures related by a shift are either mutually
+absolutely continuous or mutually singular.  For the interacting
+$\Phi_4^3$ measure, extending this dichotomy rigorously would require
+additional work (the measure is non-Gaussian), but the principle
+suggests that the divergence of $\operatorname{Var}_\mu[\Xi(\psi)]$
+should force singularity.  Combined with the variance computation above,
+the expected conclusion is:
 
 $$\mu_\psi \perp \mu \qquad \text{for all }
 \psi \in C^\infty(\mathbb{T}^3),\; \psi \neq 0.$$
+
+We emphasize that this conclusion rests on the leading Wick-ordered term
+and assumes no miraculous cancellations from lower-order contributions.
 
 ## Comparison with $d = 2$
 
@@ -1090,8 +1095,9 @@ Rankin--Selberg integral across all generic representations $\pi$.
 
 Let $\lambda = (\lambda_1 > \cdots > \lambda_n \geq 0)$ be a restricted
 partition with distinct parts (unique part of size 0, no part of size 1).
-Does there exist a nontrivial Markov chain on $S_n(\lambda)$ whose
-stationary distribution is given by
+Does there exist a nontrivial Markov chain on $S_n(\lambda) :=
+\{\sigma(\lambda) : \sigma \in S_n\}$ (the orbit of $\lambda$ under
+permutations of its parts) whose stationary distribution is given by
 
 $$\pi(\mu) \propto
 \frac{F_\mu^*(x_1, \ldots, x_n;\, q=1, t)}{P_\lambda^*(x_1, \ldots, x_n;\, q=1, t)}
@@ -1137,8 +1143,11 @@ $$K_i(\mu, \mu') = \frac{1}{1+t} \cdot \frac{t - \xi_i(\mu)}{1 - \xi_i(\mu)},
 \qquad
 K_i(\mu, \mu) = 1 - K_i(\mu, \mu').$$
 
-Each $K_i$ is stochastic: $K_i(\mu,\mu) + K_i(\mu,\mu') = 1$.
-The full transition matrix is
+By definition, $K_i(\mu,\mu) + K_i(\mu,\mu') = 1$.  Nonnegativity of
+$K_i(\mu,\mu')$ requires $(t - \xi_i)/(1 - \xi_i) \geq 0$, which holds
+when $\xi_i \leq t$ or $\xi_i \geq 1$; the parameter region where all
+transitions are nonnegative must be identified for any particular
+$(x_1, \ldots, x_n, t)$.  The full transition matrix is
 
 $$P(\mu, \nu) = \frac{1}{n-1}\sum_{i=1}^{n-1} K_i(\mu, \nu),$$
 
@@ -1185,17 +1194,26 @@ w(2,0,1) = w_0 \cdot \frac{t^2 b - 1}{t(1 - b)},$$
 
 $$w(0,2,1) = w_0 \cdot \frac{(t^2 b - 1)(t^3 a - 1)}{t^2(1-b)(1-ta)},
 \qquad
-w(1,0,2) = w_0 \cdot \frac{(t^2 a - 1)(t^3 b - 1)}{t^2(1-a)(1-tb)}.$$
+w(1,0,2) = w_0 \cdot \frac{(t^2 a - 1)(t^3 b - 1)}{t^2(1-a)(1-tb)},$$
+
+$$w(0,1,2) = w_0 \cdot \frac{(t^2 a - 1)^2(t^3 b - 1)}{t^3(1-a)^2(1-tb)}.$$
 
 The swap graph is the Cayley graph of $S_3$ with generators $\{s_1, s_2\}$,
 which is connected, ensuring irreducibility.
 
 ## What remains
 
-1. **Verification against Hall--Littlewood ratios:** the computed weight
-   ratios should match $E_\mu(x;t)/P_{(2,1,0)}^*(x;1,t)$ directly.
+The construction above defines a Markov chain and derives weight ratios
+from the Hecke intertwining relations.  The key unverified step ---
+essential for answering Question 3 --- is that these weights match the
+target stationary distribution:
+
+1. **Verification against Hall--Littlewood ratios:** the accumulated
+   weight ratios $w(\mu)/w_0$ must be shown to equal
+   $E_\mu(x;t)/P_{(2,1,0)}^*(x;1,t)$ for all $\mu \in S_3(\lambda)$.
+   This should be checkable by direct computation for $n = 3$.
 2. **Positivity region:** the parameter region in $(x_1, x_2, x_3, t)$
-   where all $K_i(\mu, \mu') \in [0,1]$ must be identified.
+   where all $K_i(\mu, \mu') \in [0,1]$ must be identified explicitly.
 3. **General $\lambda$:** the construction extends to arbitrary partitions
    with distinct parts via the same Hecke algebra structure; the restricted
    condition ($\lambda_i \geq 2$ for $i < n$, $\lambda_n = 0$) ensures
@@ -1363,6 +1381,10 @@ the full proofs in forthcoming work.
 
 12. J. Feldman. Equivalence and perpendicularity of Gaussian processes.
     *Pacific Journal of Mathematics*, 8(4):699--708, 1958.
+
+15. I. Shigekawa. Derivatives of Wiener functionals and absolute
+    continuity of induced measures. *Journal of Mathematics of Kyoto
+    University*, 20(2):263--289, 1980.
 
 13. F. Knop and S. Sahi. A recursion and a combinatorial formula for
     Jack polynomials. *Inventiones Mathematicae*, 128(1):9--22, 1997.
