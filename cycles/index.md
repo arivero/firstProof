@@ -11,7 +11,7 @@
 | Content (`Cnn`) | 1 | C01 |
 | Bibliography (`Bnn`) | 0 | — |
 | Study (`Snn`) | 4 | S04, S06, S09, S10 |
-| Quality (`Qnn`) | 0 | — |
+| Quality (`Qnn`) | 1 | Q01 |
 | Discovery triage (`Dnn`) | 11 | D00–D10 (all) |
 | Discovery explore (`DXnn`) | 0 | — |
 | Publication (`Pnn`) | 0 | — |
@@ -55,7 +55,7 @@
 
 ## Next Action
 
-C01 complete. Next steps:
-1. Run Q01 referee pass on the C01 promotion wave
-2. Deepen the four complete proofs (Q4 general n, Q6 universal constant)
-3. Start S-cycles for remaining questions (Q1, Q2, Q3, Q5, Q7, Q8)
+C01 + Q01 complete. Q4 n=4 biquadratic proved (blackboard). Next steps:
+1. Promote Q4 n=4 result into manuscript (C02)
+2. Start S-cycles for remaining questions (Q1, Q2, Q3, Q5, Q7, Q8)
+3. Deepen Q6 toward universal constant
