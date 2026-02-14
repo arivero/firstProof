@@ -50,8 +50,8 @@ active exploration, not archival memory (that's what notebooks and papers are fo
 ## Slot Index (update when overwriting)
 | Slot | Topic | Status |
 |------|-------|--------|
-| 0 | (empty) | Available |
-| 1 | (empty) | Available |
+| 0 | Q10: PCG for RKHS CP subproblem | Active (S10) |
+| 1 | Q4: Finite free Stam inequality | Active (S04) |
 | 2 | (empty) | Available |
 | 3 | (empty) | Available |
 | 4 | (empty) | Available |

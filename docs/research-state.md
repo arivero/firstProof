@@ -3,7 +3,7 @@
 This file is the durable "working memory" for continuing research across context resets.
 It is **not** a citable source.
 
-Date: (update at each session)
+Date: 2026-02-14
 
 ## North Star (Current Paper)
 - Manuscript: `paper/main.md` (survey connecting all ten questions).
@@ -30,13 +30,24 @@ Default to:
 5. Promote only "stable" results into manuscripts.
 6. **Content-cycle accountability:** for every `Cnn` cycle, record the diffstat.
 
-## Active Threads (Pick One)
-Ten threads, one per question in *First Proof*. Each thread maps to a
-satellite paper (`papers/q01/` … `papers/q10/`).
+## Active Threads
 
-(Threads not yet scoped — run a D-cycle on the source to enumerate them.)
+| Thread | Question | Field | Priority | Status |
+|--------|----------|-------|----------|--------|
+| Q01 | Φ₄³ measure equivalence under smooth shifts | Stochastic Analysis / QFT | 7 | Scoped (D00) |
+| Q02 | Universal Whittaker function for Rankin-Selberg integrals | Representation Theory / Number Theory | 6 | Scoped (D00) |
+| Q03 | Markov chain for interpolation ASEP/Macdonald ratios | Algebraic Combinatorics | 5 | Scoped (D00) |
+| Q04 | Superadditivity of 1/Φₙ under finite free convolution | Free Probability / Spectral Graph Theory | 2 | Scoped (D00) |
+| Q05 | O-slice filtration for incomplete transfer systems | Equivariant Algebraic Topology | 8 | Scoped (D00) |
+| Q06 | ε-light subsets in graphs | Spectral Graph Theory | 4 | Scoped (D00) |
+| Q07 | Lattices with 2-torsion as π₁ of rationally acyclic manifolds | Geometric Topology | 9 | Scoped (D00) |
+| Q08 | Lagrangian smoothing of 4-valent polyhedral surfaces | Symplectic Geometry | 10 | Scoped (D00) |
+| Q09 | Polynomial characterization of rank-1 tensor scaling | Algebraic Geometry / Tensor Analysis | 3 | Scoped (D00) |
+| Q10 | Preconditioned CG for RKHS-constrained CP decomposition | Numerical Linear Algebra | 1 | Scoped (D00) |
+
+Priority: 1 = highest tractability for AI-assisted proof, 10 = lowest.
 
 ## Immediate Next Actions
-1. Append a log entry via `scripts/log-entry.sh` at the start of each session.
-2. Run a `D00` discovery cycle to read and scope the ten questions.
-3. Create satellite paper directories as questions are picked up.
+1. Run D01–D10 discovery cycles (deep-dive into each question).
+2. Start with highest-priority threads: D10 (Q10), D04 (Q4), D09 (Q9).
+3. Create satellite paper directories as questions are picked up for S-cycles.
