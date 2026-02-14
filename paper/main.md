@@ -257,7 +257,7 @@ Two cases arise:
 In all cases, LHS $\geq$ RHS, with equality if and only if
 $e_3(p) = e_3(q) = 0$. $\square$
 
-## Structural observations for general $n$
+## The case $n = 4$: Biquadratic subcase
 
 For $n = 4$ and higher, the finite free convolution $\boxplus_n$ no longer
 acts additively on all elementary symmetric polynomials.  For centered
@@ -265,26 +265,96 @@ degree-4 polynomials:
 
 - $e_2(r) = e_2(p) + e_2(q)$ (additive),
 - $e_3(r) = e_3(p) + e_3(q)$ (additive),
-- $e_4(r) = e_4(p) + e_4(q) + \tfrac{1}{6}\,e_2(p)\,e_2(q)$ (cross-term appears).
+- $e_4(r) = e_4(p) + e_4(q) + \tfrac{1}{6}\,e_2(p)\,e_2(q)$ (cross-term).
 
 The correct additive quantities are the *finite free cumulants*
 $\kappa_k$, defined via the finite $R$-transform of Marcus--Spielman--Srivastava:
 $\kappa_2 = e_2$, $\kappa_3 = e_3$,
 $\kappa_4 = e_4 - \tfrac{1}{12}e_2^2$ (correcting for the cross-term).
 
-We conjecture that $1/\Phi_n$ is a concave function of the finite free
-cumulant vector $(\kappa_2, \ldots, \kappa_n)$, which would immediately
-imply the superadditivity inequality for all $n$.  A plausible path to
-the general proof proceeds through two ingredients:
+We prove the inequality for the *biquadratic* subcase ($e_3 = 0$), where
+$p(x) = x^4 - \sigma x^2 + e_4$ with roots $\pm a, \pm b$
+($\sigma = a^2 + b^2 > 0$, $e_4 = a^2 b^2 > 0$, $\sigma^2 > 4e_4$).
 
-1. A *finite de Bruijn identity* relating the derivative of the finite
-   free entropy $\chi_n$ along $\boxplus_n$-convolution to $1/\Phi_n$.
+**Explicit formula for $\Phi_4$.** A direct computation using
+$f_{\pm a} = \pm\tfrac{5a^2 - b^2}{2a(a^2-b^2)}$ (and similarly for
+$f_{\pm b}$) gives
 
-2. The *concavity of the log-discriminant* under $\boxplus_n$, accessible
-   through the theory of stable polynomials (Borcea--Brändén).
+$$\Phi_4 = \frac{\sigma(\sigma^2 + 12e_4)}{2e_4(\sigma^2 - 4e_4)},
+\qquad
+\frac{1}{\Phi_4} = \frac{2e_4(\sigma^2 - 4e_4)}{\sigma(\sigma^2 + 12e_4)}.$$
 
-Together, these would yield a finite free Cramér--Rao inequality, the
-exact finite-dimensional counterpart of Voiculescu's (1998) result.
+**Reparametrization by cumulants.** With $\kappa_4 = e_4 - \sigma^2/12$
+and the dimensionless ratio $u = \kappa_4/\sigma^2 \in (-1/12, 1/6)$:
+
+$$\frac{1}{\Phi_4}
+= \frac{\sigma}{18}\left(1 - \frac{72u^2}{1+6u}\right)
+= \frac{\sigma}{18} - 4\sigma\,\phi(u),$$
+
+where $\phi(u) = u^2/(1+6u)$.
+
+**Key convexity lemma.** The function $\phi(x) = x^2/(1+6x)$ is strictly
+convex on $(-1/6, \infty)$, with $\phi(0) = 0$.
+
+*Proof.* $\phi''(x) = 2/(1+6x)^3 > 0$ for $x > -1/6$. $\square$
+
+**Theorem (Biquadratic case).** For centered degree-4 biquadratic polynomials
+($e_3 = 0$) with simple roots:
+
+$$\frac{1}{\Phi_4(p \boxplus_4 q)} \geq \frac{1}{\Phi_4(p)} + \frac{1}{\Phi_4(q)}.$$
+
+Equality holds if and only if $\kappa_4(p) = \kappa_4(q) = 0$.
+
+*Proof.* Set $t = \sigma_p/(\sigma_p + \sigma_q) \in (0,1)$,
+$u = \kappa_{4,p}/\sigma_p^2$, $v = \kappa_{4,q}/\sigma_q^2$.
+By additivity of $\kappa_2 = -\sigma$ and $\kappa_4$:
+
+$$\sigma_r = \sigma_p + \sigma_q, \quad
+u_r = \frac{\kappa_{4,r}}{\sigma_r^2}
+= t^2\,u + (1-t)^2\,v.$$
+
+The inequality reduces to $\phi(u_r) \leq t\,\phi(u) + (1-t)\,\phi(v)$.
+Since $t^2 + (1-t)^2 + 2t(1-t) = 1$, the value $u_r$ is a convex
+combination of $u$, $v$, and $0$ with weights $t^2$, $(1-t)^2$, $2t(1-t)$.
+By convexity of $\phi$ and $\phi(0) = 0$:
+
+$$\phi(u_r) \leq t^2\,\phi(u) + (1-t)^2\,\phi(v).$$
+
+Since $t^2 \leq t$ and $(1-t)^2 \leq 1-t$ (strict for $t \in (0,1)$)
+and $\phi \geq 0$:
+
+$$\phi(u_r) \leq t^2\,\phi(u) + (1-t)^2\,\phi(v)
+\leq t\,\phi(u) + (1-t)\,\phi(v). \quad\square$$
+
+## Structural observations for general $n$
+
+The proofs for $n = 2, 3, 4$ share a common structure: express
+$1/\Phi_n$ in additive cumulant coordinates $(\kappa_2, \ldots, \kappa_n)$,
+decompose it as a linear (additive) part minus a nonnegative correction,
+and show the correction is subadditive.
+
+For general $n$, define the *finite free entropy*
+$\chi_n(p) = \frac{1}{n(n-1)}\log\Delta(p)$ and the *mixed information*
+$J_n(p) = \sum_i \frac{\lambda_i^2\,p''(\lambda_i)}{p'(\lambda_i)^2}$.
+A finite de Bruijn-type identity gives $d\chi_n/d\sigma = J_n/(n(n-1))$.
+However, $J_n$ is proportional to $\Phi_n$ only for $n = 2$ and $n = 3$;
+for general $n$, $J_n/\Phi_n$ is not constant.
+
+Three routes toward the general case are identified:
+
+1. **Direct (cumulant decomposition):** Express $1/\Phi_n$ in cumulant
+   coordinates, decompose as $L_n - Q_n$ where $L_n$ is additive and
+   $Q_n \geq 0$ is subadditive.  The $n = 3$ and $n = 4$ proofs are
+   instances of this strategy.
+
+2. **Structural (log-discriminant):** Establish superadditivity of
+   $\chi_n$ under $\boxplus_n$ (via Borcea--Brändén stable polynomial
+   theory), then derive a finite Cramér--Rao bound $\chi_n \leq F(1/\Phi_n)$
+   for a concave function $F$.
+
+3. **Schur convexity:** Show $1/\Phi_n$ is Schur-concave in the squared
+   differences $(\lambda_i - \lambda_j)^2$, then use the interlacing
+   / majorization properties of $\boxplus_n$.
 
 
 # $\varepsilon$-Light Subsets in Graphs
