@@ -624,18 +624,23 @@ $c = 1/(2d_{\max} + 2)$ suffices).  Since the total probability of failure
 is strictly less than 1, there exists a realization of $S$ satisfying both
 conditions simultaneously. $\square$
 
-**Remark (Toward a graph-independent constant).** The constant $c$ above
-depends on $d_{\max}$ through the Freedman inequality parameters.  This
-is an artifact of the direct martingale bound, not a fundamental limitation.
-For a universal (graph-independent) constant, one would apply an
-$\varepsilon$-net argument: discretize $S^{n-1}$ with a $\delta$-net
-of size at most $(3/\delta)^n$, apply the scalar concentration bound at
-each net point, then lift from the net to the full sphere with a
-standard factor-of-2 loss.  This reduces the problem to showing that the
-scalar Freedman exponent exceeds $n\log(3/\delta) + 1$ uniformly over net
-points, which is a tighter but tractable constraint.  We expect that this
-route yields a universal constant (the conjectured optimal value is
-$c = 1/2$), but the full argument is deferred to a subsequent revision.
+**Remark (On the $d_{\max}$ dependence).** The constant $c$ above depends
+on $d_{\max}$ through the Freedman inequality parameters.  Removing this
+dependence to obtain a universal (graph-independent) constant appears to
+be a genuinely hard problem.  The natural approach via $\varepsilon$-net
+discretization of $S^{n-1}$ fails: the net size $(3/\delta)^n$ overwhelms
+the scalar concentration exponent, which is at most $O(\varepsilon^2)$
+for star-like graphs (where the top Laplacian eigenvector localizes at the
+hub).  More refined probabilistic approaches --- degree-normalized sampling,
+the Lov\'{a}sz Local Lemma, refined matrix Freedman, random
+partitioning --- all encounter the same bottleneck: the quadratic form
+$x^\top L_S x$ is a degree-2 polynomial in the vertex indicators $\xi_v$,
+whose concentration rate is governed by the operator norm
+$\max_v \sum_{j \sim v}(x_v - x_j)^2$, which equals
+$\lambda_{\max}(L)$ for star-like graphs.  The most promising
+unexplored direction is a deterministic greedy construction modeled on the
+Batson--Spielman--Srivastava barrier-function framework for spectral
+sparsification, adapted from edge selection to vertex selection.
 
 
 # Polynomial Characterization of Rank-1 Tensor Scaling

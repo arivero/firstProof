@@ -54,8 +54,8 @@ active exploration, not archival memory (that's what notebooks and papers are fo
 | 1 | Q4: Finite free Stam inequality | Active (S04) |
 | 2 | Q4: General-n biquadratic Route A (n=6 cumulants, pattern) | Active (S04d) |
 | 3 | Q6: Universal constant investigation (7 routes, BSS open) | Active (S06b) |
-| 4 | Q3: ASEP/Macdonald Markov chain (n=3, Hecke approach) | Promoted (C03) |
-| 5 | Q1: Phi^4_3 measure singularity | Promoted (C03) |
+| 4 | Q7: Lattices with 2-torsion, rationally acyclic covers (S07) | Active (S07) |
+| 5 | Q8: Lagrangian smoothing 4-valent polyhedral surfaces | Active (S08) |
 | 6 | Q5: O-slice filtration for incomplete transfer systems | Promoted (C04) |
 
 ## Before Choosing Next Task: Read All Blackboards
