@@ -50,7 +50,7 @@ active exploration, not archival memory (that's what notebooks and papers are fo
 ## Slot Index (update when overwriting)
 | Slot | Topic | Status |
 |------|-------|--------|
-| 0 | Q2: Universal Whittaker function (Rankin-Selberg) | Promoted (C04) |
+| 0 | Q2: Conductor mismatch analysis, GL_2xGL_1 counterexample (S15) | Active (S15) |
 | 1 | Q4: Finite free Stam inequality | Active (S04) |
 | 2 | Q4: General-n biquadratic Route A (n=6 cumulants, pattern) | Active (S04d) |
 | 3 | Q6: Universal constant investigation (7 routes, BSS open) | Active (S06b) |
