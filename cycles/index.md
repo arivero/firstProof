@@ -8,7 +8,7 @@
 
 | Track | Count | Range |
 |-------|-------|-------|
-| Content (`Cnn`) | 2 | C01, C02 |
+| Content (`Cnn`) | 3 | C01, C02, C03 |
 | Bibliography (`Bnn`) | 0 | — |
 | Study (`Snn`) | 6 | S01, S03, S04, S06, S09, S10 |
 | Quality (`Qnn`) | 1 | Q01 |
@@ -55,6 +55,6 @@
 
 ## Next Action
 
-C01 + Q01 + C02 complete. Manuscript: 1134 lines, 4.5 proofs (Q4 n=2,3,4-biquad; Q6; Q9; Q10).
-Next: promote Q3 and Q1 into manuscript stubs → full sections (C03).
-6 of 7 blackboard slots used. Slot 6 available for Q2 or Q5.
+C03 complete. Manuscript: 1371 lines, 4 proofs + 2 detailed analyses.
+Proofs: Q4 (n=2,3,4-biquad), Q6, Q9, Q10. Analyses: Q1 (singularity), Q3 (Hecke chain).
+Next: S-cycles for Q2, Q5 (slot 6 available). Deepen Q4 general-n, Q6 universal constant.
