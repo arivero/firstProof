@@ -1004,8 +1004,6 @@ $b = \operatorname{vec}(V)$ for $V \in \mathbb{R}^{n \times r}$:
 
 **Step P1: Solve the kernel factor.**
 $W_1 = K^{-1}V = U_K \Lambda_K^{-1} U_K^\top V$ at cost $O(n^2 r)$.
-(If $K$ is singular, use the pseudoinverse $K^\dagger$ or add a small
-ridge.)
 
 **Step P2: Transform to eigenbasis.**
 $Y = U_K^\top W_1\,U_G \in \mathbb{R}^{n \times r}$ at cost
@@ -1037,11 +1035,10 @@ $W_{\mathrm{out}} = U_K \hat{Y} U_G^\top$ at cost $O(n^2 r + nr^2)$.
 | **Total per CG iteration** | **$O(n^2 r + qr + nr^2)$** |
 | **Direct solve (baseline)** | **$O(n^3 r^3)$** |
 
-Under the assumed regime $n, r < q \ll N$, all per-iteration costs are at
-most $O(qr)$.  Crucially, no computation of order $O(N)$ is required: the
-full tensor is never formed or traversed.  The scatter/gather operations
-over observed entries (Steps 2 and 4) represent the computational
-bottleneck at $O(qr)$.
+Crucially, no computation of order $O(N)$ is required: the
+full tensor is never formed or traversed.  When
+$q \gg \max(n^2, nr)$, the scatter/gather operations
+over observed entries (Steps 2 and 4) dominate at $O(qr)$.
 
 ## Summary of the PCG algorithm
 
