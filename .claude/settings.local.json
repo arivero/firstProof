@@ -54,7 +54,13 @@
       "Bash(git init:*)",
       "Bash(git -C:*)",
       "Bash(test:*)",
-      "Bash(/Users/arivero/firstProof/scripts/log-entry.sh:*)"
+      "Bash(/Users/arivero/firstProof/scripts/log-entry.sh:*)",
+      "Bash(curl:*)",
+      "Bash(file \"/Users/arivero/firstProof/sources/\"Jacquet-Piatetski-Shapiro-Shalika_*.pdf)",
+      "Bash(brew install:*)",
+      "Bash(pdftoppm:*)",
+      "Bash(pdftotext:*)",
+      "Bash(done)"
     ],
     "deny": [
       "WebSearch",

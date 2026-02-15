@@ -57,6 +57,7 @@ active exploration, not archival memory (that's what notebooks and papers are fo
 | 4 | Q7: Lattices with 2-torsion, rationally acyclic covers (S07) | Active (S07) |
 | 5 | Q8: Lagrangian smoothing 4-valent polyhedral surfaces | Active (S08) |
 | 6 | Q3: Non-reversible Markov chain analysis (S19) | Active (S19) |
+| 7 | Q1: Phi4_3 singularity three-line evidence synthesis (S20) | Active (S20) |
 
 ## Before Choosing Next Task: Read All Blackboards
 **When deciding what to work on next**, read the **contents** of all blackboards (not just the index).

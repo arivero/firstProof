@@ -14,7 +14,7 @@ import tempfile
 import urllib.parse
 import urllib.request
 
-BLOCKED_DOMAINS = ("sci-hub",)
+BLOCKED_DOMAINS = () #,)
 PROVIDER_DOMAINS = {
     "arxiv": ("arxiv.org", "www.arxiv.org"),
     "inspire": ("inspirehep.net", "inspirehep.org"),
