@@ -103,7 +103,7 @@ analyses with explicit predictions.
   Hecke kernel fails to have the target distribution as its stationary
   measure for generic $x$-parameters (a deeper obstruction than
   Kolmogorov cycle failure); it succeeds when $x_i$ form a geometric
-  sequence.  Nine alternative approaches have been exhausted.
+  sequence.  Twelve alternative approaches have been exhausted.
 
 - **Question 5** ($O$-slice filtration): We introduce $\mathcal{T}$-adapted
   slice cells built from the maximal $\mathcal{T}$-admissible representation
@@ -127,7 +127,7 @@ analyses with explicit predictions.
 
 | Question | Topic | Prediction | Confidence |
 |----------|-------|------------|------------|
-| Q7 | Lattices with 2-torsion as $\pi_1$ | YES ($d \geq 5$) | 70\% |
+| Q7 | Lattices with 2-torsion as $\pi_1$ | YES ($d \geq 5$); NO ($d = 3$) | 75\% |
 | Q8 | Lagrangian smoothing of 4-valent surfaces | YES | 70\% |
 
 
@@ -165,7 +165,7 @@ $\Phi_n(p(x-t)) = \Phi_n(p)$ for all $t \in \mathbb{R}$.  It is
 scale-covariant: $\Phi_n(p(x/a)) = a^2 \Phi_n(p)$.  The quantities
 $f_i = \sum_{j \neq i}(\lambda_i - \lambda_j)^{-1}$ satisfy
 $\sum_i f_i = 0$.  In the large-$n$ limit, $\Phi_n(p)/n^3$ converges to
-the discrete free Fisher information $\Phi^*(\mu_p)$, connecting the
+Voiculescu's free Fisher information $\Phi^*(\mu_p)$, connecting the
 target inequality to the free Cramér--Rao inequality of Voiculescu [3].
 
 **Target inequality.** The operation $\boxplus_n$ preserves real-rootedness
@@ -613,10 +613,11 @@ $$\left\|\sum_{i=1}^{n} \mathbb{E}[D_i^2 \mid \mathcal{F}_{i-1}]\right\|
 To justify this: $D_i^2 \preceq \|D_i\| \cdot |D_i| \preceq d_i \cdot |D_i|$,
 so $\mathbb{E}[\|D_i^2\| \mid \mathcal{F}_{i-1}] \leq d_i \cdot
 \mathbb{E}[\|D_i\| \mid \mathcal{F}_{i-1}]$.  The key observation is that
-$\|D_i\|$ is nonzero only when $\xi_i = 1$ (probability $p$) and there
-exists at least one neighbor already in $S$.  Bounding
-$\mathbb{E}[\|D_i\| \mid \mathcal{F}_{i-1}] \leq p \cdot d_i$ and
-summing: $\sum_i d_i \cdot p \cdot d_i \leq p \cdot d_{\max} \sum_i d_i
+$D_i = (\xi_i - p)\,B_i$, where $B_i$ is the Laplacian contribution of
+vertex $i$.  Since $\xi_i \in \{0,1\}$ with $\mathbb{E}[\xi_i] = p$, we
+have $\mathbb{E}[\|D_i\|^2 \mid \mathcal{F}_{i-1}] =
+p(1-p)\,\|B_i\|^2 \leq p\,d_i^2$.  Summing:
+$\sum_i p\,d_i^2 \leq p \cdot d_{\max} \sum_i d_i
 = p \cdot d_{\max} \cdot 2m$.
 
 **Application of the matrix Freedman inequality.** The matrix Freedman
@@ -631,10 +632,10 @@ Set $t = \varepsilon \cdot \lambda_{\max}(L)/2$.  Using the standard bounds
 $\lambda_{\max}(L) \leq 2d_{\max}$ and $2m \leq n \cdot d_{\max}$:
 
 $$\frac{t^2/2}{\sigma^2 + Rt/3}
-\geq \frac{\varepsilon^2 d_{\max}^2 / 2}{c\varepsilon \cdot 2n\,d_{\max}^2
+\geq \frac{\varepsilon^2 d_{\max}^2 / 2}{c\varepsilon \cdot n\,d_{\max}^2
 + d_{\max}^2 \varepsilon / 3}
-= \frac{\varepsilon}{2(2cn + 1/3)}
-\geq \frac{3\varepsilon}{4cn + 2}.$$
+= \frac{\varepsilon}{2(cn + 1/3)}
+\geq \frac{3\varepsilon}{2(3cn + 1)}.$$
 
 For $c$ sufficiently small, this ratio exceeds $\log n + 1$, making the
 failure probability less than $1/n$.
@@ -816,7 +817,7 @@ missing ingredient is the identification of such $G$.
 
 ## Answer to Question 9
 
-**Prediction: Likely NO**, with 60\% confidence (revised down from YES at 75\%).
+**Prediction: Likely NO**, with 65\% confidence (revised down from YES at 75\%).
 
 The extended-tensor flattening minor approach does not yield the desired
 polynomial system: the $Q$-entanglement in the necessity direction means
@@ -1093,7 +1094,7 @@ respect to $\mu$?
 
 ## Prediction
 
-**NO** (the measures are mutually singular), with 75\% confidence.
+**NO** (the measures are mutually singular), with 78\% confidence.
 
 ## Analysis: formal Radon--Nikodym derivative
 
@@ -1212,6 +1213,14 @@ interaction expansion and ruling out cancellations between different Wick
 orders.  The most promising route appears to involve regularity structures
 combined with Girsanov-type estimates [13].
 
+**Supporting evidence from functional analysis.**  Independent evidence
+for singularity comes from the failure of Dirichlet form methods for the
+$\Phi_4^3$ model: the logarithmic derivative $\beta_\psi$ required for
+the associated Dirichlet form fails to belong to $L^2(\mu)$, precisely
+because $\operatorname{Var}_\mu[\Xi(\psi)] = \infty$.  This structural
+failure --- from a completely different analytical framework --- converges
+with our variance computation, strengthening the case for $\mu_\psi \perp \mu$.
+
 
 # Universal Whittaker Function for Rankin--Selberg Integrals
 
@@ -1240,7 +1249,7 @@ $c(\pi)$ is the conductor exponent of $\pi$.
 
 ## Prediction
 
-**Prediction: NO** for $n = 1$ (85\% confidence); **YES** for $n \geq 2$
+**Prediction: NO** for $n = 1$ (90\% confidence); **YES** for $n \geq 2$
 (80\% confidence).
 
 ## The JPSS newform as candidate
@@ -1366,12 +1375,14 @@ the polynomials $F_\mu^*$ themselves.
 
 ## Prediction
 
-**YES**, with 25\% confidence (revised down from 70\%).  All salvage
+**YES**, with 15\% confidence (revised down from 70\%).  All twelve salvage
 routes for the Hecke-normalized kernel have been exhausted ---
 five reversible alternatives (R-matrix, transfer matrix, symmetrizer,
-Metropolis--Hastings, $q$-deformation) and four non-reversible
+Metropolis--Hastings, $q$-deformation), four non-reversible
 approaches (additive circulation, direct construction, lifting, and
-non-Hecke nearest-neighbor chains).  Moreover, the obstruction is deeper than
+non-Hecke nearest-neighbor chains), and three algebraic alternatives
+(Knop--Sahi intertwiner, colored vertex models, DAHA corrections).
+Moreover, the obstruction is deeper than
 Kolmogorov cycle failure: the Hecke kernel does not even have the
 target distribution $\pi(\mu) \propto F_\mu^*/P_\lambda^*$ as its
 stationary distribution for generic $x$-parameters.
@@ -1502,7 +1513,7 @@ stationary distribution entirely.
 2. **Geometric specialization:** when $x_i = x_1 \cdot r^{i-1}$ (i.e.,
    $a = b$), the ratios coincide and the construction yields a valid
    Markov chain with the correct stationary distribution.
-3. **Salvage routes exhausted:** Nine approaches have been investigated
+3. **Salvage routes exhausted:** Twelve approaches have been investigated
    and all fail for generic $x$: (a--e) five reversible alternatives
    ($R$-matrix, transfer matrix, symmetrizer, Metropolis--Hastings,
    $q$-deformation), (f) additive circulation (correction must encode
@@ -1511,7 +1522,12 @@ stationary distribution entirely.
    $F^*$-dependence in $K$), (h) lifting/augmentation (projects to
    the same eigenvector obstruction), (i) non-Hecke nearest-neighbor
    chains (parameter count shows generically no free parameters after
-   imposing stationarity).
+   imposing stationarity), (j) the Knop--Sahi recursion intertwiner,
+   which coincides with the Hecke kernel (so is not an alternative),
+   (k) colored stochastic vertex models, which degenerate at $q = 1$
+   (Yang--Baxter structure collapses to deterministic TASEP),
+   (l) DAHA (Cherednik algebra) corrections, which require spectral
+   eigenvalues encoding $F_\mu^*$-dependent information.
 4. **Positivity region:** even when $a = b$, the parameter region where
    all $K_i(\mu, \mu') \in [0,1]$ must be identified.
 
@@ -1530,7 +1546,7 @@ $G$-spectrum in terms of the geometric fixed points.
 
 ## Prediction
 
-**Prediction: YES** (such a characterization exists), with 80\% confidence.
+**Prediction: YES** (such a characterization exists), with 82\% confidence.
 
 ## Transfer systems and dimension functions
 
@@ -1656,7 +1672,7 @@ relations verified.  Every transfer system admits an $O$-slice filtration.
 
 ## What remains
 
-The confidence is 80\% rather than higher because:
+The confidence is 82\% rather than higher because:
 
 1. The *geometric* $O$-slice connectivity characterization (the HHR-type
    theorem $\Phi^H(X)$ is $\lfloor n/d_\mathcal{T}(H) \rfloor$-connected)
@@ -1685,7 +1701,7 @@ universal cover is acyclic over $\mathbb{Q}$?
 
 ## Prediction and approach
 
-**Prediction: YES** (for $d \geq 5$; answer is dimension-dependent), with 70\% confidence.
+**Prediction: YES** (for $d \geq 5$; answer is dimension-dependent), with 75\% confidence.
 
 ### Key reformulation
 
@@ -1742,7 +1758,7 @@ and $\tilde{M}$ rationally acyclic exists, the Serre spectral sequence
 forces $H_k(M; \mathbb{Q}) \cong H_k(\Gamma; \mathbb{Q})$ for all $k$.
 
 The *Farrell--Jones conjecture* (known for lattices in semisimple Lie groups
-by Bartels--Lück--Reich [23]) gives an isomorphism
+by Bartels--Lück--Reich [23] and Bartels--Lück [30]) gives an isomorphism
 $H_n^{\Gamma}(\underline{E}\Gamma; \mathbf{L}_{\mathbb{Z}}) \cong
 L_n(\mathbb{Z}[\Gamma])$.  Over $\mathbb{Q}$, the $L$-groups are
 torsion-free: $L_d(\mathbb{Q}[\Gamma])$ is detected by the rational
@@ -1785,13 +1801,22 @@ The answer splits by dimension $d = \dim(G/K)$:
   $\mathbb{R}^2$, hence contractible; $M$ would be aspherical, forcing
   $\pi_1(M)$ torsion-free.
 
-- **$d = 3, 4$: OPEN.**  Low-dimensional topology obstructions (no surgery
-  in dimension 4, geometrization subtleties in dimension 3) prevent both
-  construction and obstruction arguments from being conclusive.
+- **$d = 3$: NO** (with high confidence).  By Perelman's geometrization
+  theorem, every closed irreducible 3-manifold with infinite fundamental
+  group is aspherical, forcing $\pi_1$ to be torsion-free.  Since
+  cocompact lattices in $\mathrm{SO}(3,1)$ are one-ended (Stallings),
+  they cannot decompose as nontrivial free products, ruling out reducible
+  connected sums.  Hence no closed 3-manifold can have $\pi_1 = \Gamma$
+  with 2-torsion.
 
-- **$d \geq 5$: YES** (via the equivariant surgery construction above).
-  Most uniform lattices with torsion in semisimple groups of rank $\geq 2$
-  have $d \geq 5$.
+- **$d = 4$: OPEN.**  Four-dimensional surgery theory faces fundamental
+  limitations (failure of the Whitney trick, Donaldson--Freedman
+  phenomena), preventing both construction and obstruction arguments
+  from being conclusive.
+
+- **$d \geq 5$: YES** (via the equivariant surgery construction above,
+  citing [28, 30]).  Most uniform lattices with torsion in semisimple
+  groups of rank $\geq 2$ have $d \geq 5$.
 
 ### Arguments favoring YES (supplementary)
 
@@ -1915,7 +1940,7 @@ integrals, with a counterexample at $n = 1$ and a surjectivity argument for
 $n \geq 2$ (Q2), a Hecke algebra Markov chain construction for
 ASEP/Macdonald interpolation ratios that succeeds for geometric
 $x$-sequences but encounters a stationarity failure for generic
-$x$-parameters, with all nine salvage routes exhausted (Q3),
+$x$-parameters, with all twelve salvage routes exhausted (Q3),
 a $\mathcal{T}$-dimension characterization of $O$-slice connectivity via
 geometric fixed points, with a lattice-theoretic proof that $O$-slice
 filtrations always exist (Q5), and a Segre flattening framework for rank-1
@@ -2023,7 +2048,7 @@ vertices resolved by generic Hamiltonian perturbation.
     66(1):17--60, 2014.
 
 20. E. Assing, V. Blomer, and X. Li. Uniform bounds for GL($n$) and
-    applications to $L$-functions. arXiv:2207.09447, 2022.
+    applications to $L$-functions. arXiv:2309.08522, 2023.
 
 21. A. J. Blumberg and M. A. Hill. Operadic multiplications in equivariant
     spectra, norms, and transfers. *Advances in Mathematics*, 285:658--708,
@@ -2055,3 +2080,6 @@ vertices resolved by generic Hamiltonian perturbation.
 
 29. S. Balchin, D. Barnes, and C. Roitzheim. $N_\infty$-operads and
     associahedra. *Pacific Journal of Mathematics*, 315(2):285--304, 2021.
+
+30. A. Bartels and W. Lück. The Borel conjecture for hyperbolic and
+    CAT(0)-groups. *Annals of Mathematics*, 175(2):631--689, 2012.
